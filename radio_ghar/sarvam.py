@@ -2,6 +2,7 @@
 Saaras (speech to text), Sarvam 105B (chat) and Bulbul (text to speech)."""
 
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,8 +15,17 @@ CHAT_MODEL = "sarvam-105b"
 TTS_MODEL = "bulbul:v4-flash"
 
 
+CACHE_DIR = Path(__file__).resolve().parent.parent / "cache"
+
+
 class SarvamError(RuntimeError):
     pass
+
+
+def _cache_path(kind: str, body: dict, suffix: str) -> Path:
+    """Identical requests are answered from disk, so reruns don't spend credits."""
+    digest = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:24]
+    return CACHE_DIR / kind / f"{digest}{suffix}"
 
 
 def _load_dotenv() -> None:
@@ -74,16 +84,27 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
     }
     if reasoning_effort:
         body["reasoning_effort"] = reasoning_effort
-    data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
-                                headers=_headers(), json=body, timeout=120))
-    choice = data["choices"][0]
-    content = (choice["message"].get("content") or "").strip()
-    if not content:
-        # Reasoning tokens count towards max_tokens, so an empty answer usually means we ran out.
-        raise SarvamError(f"Empty reply (finish_reason={choice.get('finish_reason')}); raise max_tokens")
-    if content.startswith("```"):
-        content = content.strip("`").removeprefix("json").strip()
-    return json.loads(content)
+    cached = _cache_path("chat", body, ".json")
+    if cached.exists():
+        return json.loads(cached.read_text())
+    for attempt in range(2):
+        data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
+                                    headers=_headers(), json=body, timeout=180))
+        choice = data["choices"][0]
+        content = (choice["message"].get("content") or "").strip()
+        if content.startswith("```"):
+            content = content.strip("`").removeprefix("json").strip()
+        try:
+            result = json.loads(content)
+            break
+        except json.JSONDecodeError as e:
+            # Reasoning tokens count towards max_tokens, so a cut-off reply is the usual cause.
+            error = f"Reply is not valid JSON ({e}, finish_reason={choice.get('finish_reason')}):\n{content[:800]}"
+    else:
+        raise SarvamError(error)
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_text(json.dumps(result, ensure_ascii=False))
+    return result
 
 
 def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "hi-IN",
@@ -102,6 +123,12 @@ def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "h
         "speech_sample_rate": sample_rate,
         "output_audio_codec": "wav",
     }
+    cached = _cache_path("tts", body, ".wav")
+    if cached.exists():
+        return cached.read_bytes()
     data = _check(requests.post(f"{BASE_URL}/text-to-speech",
                                 headers=_headers(), json=body, timeout=60))
-    return base64.b64decode(data["audios"][0])
+    wav = base64.b64decode(data["audios"][0])
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_bytes(wav)
+    return wav

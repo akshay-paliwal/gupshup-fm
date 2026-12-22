@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-22",
+  "members": {"Mummy": "female", "Papa": "male", "Chhotu": "male", "Riya": "female"},
+  "names": {"Mummy": "मम्मी", "Papa": "पापा", "Chhotu": "छोटू", "Riya": "रिया"},
+  "notes": [
+    {"member": "Mummy", "text": "आज मैंने गाजर का हलवा बनाया था, पर dinner से पहले ही आधा गायब हो गया। पता नहीं कौन खा गया।"},
+    {"member": "Papa", "text": "हलवा? मैंने तो बस दो चम्मच खाया। और आज मैं walk पर भी गया था, बस रास्ते में समोसे की दुकान आ गई तो दो समोसे खा लिए।"},
+    {"member": "Chhotu", "text": "आज cricket खेलते हुए ball सीधा शर्मा जी की खिड़की में चली गई। Ball वापस नहीं मिली।"}
+  ],
+  "history": [
+    {"id": "H1", "member": "Papa", "text": "On Monday Papa promised to start walking every day.", "type": "promise"},
+    {"id": "H2", "member": "Chhotu", "text": "Chhotu had already lost 2 cricket balls at Sharma ji's house this week; today's is the 3rd.", "type": "running_joke"}
+  ],
+  "quiet": [
+    {"member": "Riya", "days": 2, "level": "nudge"}
+  ]
+}

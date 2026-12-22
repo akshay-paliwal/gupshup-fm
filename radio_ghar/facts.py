@@ -44,8 +44,26 @@ FACT_SCHEMA = {
 }
 
 
+def _clean(facts: list[dict], transcript: str) -> list[dict]:
+    """Drop placeholder facts, and quotes that are not really in the transcript."""
+    spoken = " ".join(transcript.split())
+    kept = []
+    for fact in facts:
+        if len(fact["text"].split()) < 3:
+            continue
+        if fact["quote"] and " ".join(fact["quote"].split()) not in spoken:
+            fact = {**fact, "quote": None}
+        kept.append(fact)
+    return kept
+
+
 def extract_facts(speaker: str, transcript: str, note_date: str) -> list[dict]:
     user = (f"Speaker: {speaker}\nDate of note: {note_date}\n"
             f"<transcript>\n{transcript}\n</transcript>")
-    result = sarvam.chat_json(SYSTEM_PROMPT, user, FACT_SCHEMA, "voice_note_facts")
-    return result["facts"]
+    for temperature in (0.2, 0.5):  # a different temperature is a fresh, uncached try
+        result = sarvam.chat_json(SYSTEM_PROMPT, user, FACT_SCHEMA, "voice_note_facts",
+                                  temperature=temperature, reasoning_effort="medium")
+        facts = _clean(result["facts"], transcript)
+        if facts or not transcript.strip():
+            return facts
+    return []
