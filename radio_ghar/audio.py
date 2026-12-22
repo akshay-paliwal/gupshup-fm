@@ -20,6 +20,7 @@ class Delivery:
     pitch: float
     loudness: float
     pause_before: float  # seconds of silence before the line
+    temperature: float = 0.6  # higher = more expressive, less predictable
 
 
 @dataclass(frozen=True)
@@ -66,7 +67,8 @@ def voice_for(role: str, member_voices: dict[str, Voice] | None = None) -> Voice
 def speak(text: str, voice: Voice, delivery: str) -> bytes:
     d = DELIVERIES[delivery]
     return sarvam.tts(text, speaker=voice.speaker, model=voice.model, pace=d.pace,
-                      pitch=d.pitch, loudness=d.loudness, sample_rate=SAMPLE_RATE)
+                      pitch=d.pitch, loudness=d.loudness, temperature=d.temperature,
+                      sample_rate=SAMPLE_RATE)
 
 
 def join_wavs(clips: list[tuple[bytes, float]]) -> bytes:

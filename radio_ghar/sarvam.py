@@ -88,7 +88,7 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
 
 def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "hi-IN",
         pace: float = 1.0, pitch: float = 0.0, loudness: float = 1.0,
-        sample_rate: int = 24000) -> bytes:
+        temperature: float = 0.6, sample_rate: int = 24000) -> bytes:
     """Return WAV bytes for one line (max 2,500 characters)."""
     body = {
         "text": text,
@@ -98,6 +98,7 @@ def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "h
         "pace": pace,
         "pitch": pitch,
         "loudness": loudness,
+        "temperature": temperature,
         "speech_sample_rate": sample_rate,
         "output_audio_codec": "wav",
     }
