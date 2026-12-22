@@ -13,7 +13,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from radio_ghar import sarvam
-from radio_ghar.audio import DELIVERIES, QUOTE_VOICES, Voice, join_wavs, speak, voice_for
+from radio_ghar.audio import (DELIVERIES, QUOTE_VOICES, Voice, howler_ramp, join_wavs,
+                              speak, voice_for)
 
 # (who says it, delivery, text)
 LINES = [
@@ -22,7 +23,11 @@ LINES = [
     ("papa", "excuse", "मैंने तो बस एक चम्मच खाया!"),
     ("host", "deadpan", "चम्मच का size अभी पता नहीं चला है।"),
     ("host", "host", "और अब... रिया। तीन दिन। कोई voice note नहीं। मम्मी, mic आपका है।"),
-    ("mummy", "howler", "रियाआआ! तीन दिन! Online दिखती हो, पर माँ को दिखती नहीं हो?!"),
+    ("mummy", "howler", "रिया!"),
+    ("mummy", "howler", "तीन दिन!"),
+    ("mummy", "howler", "तीन दिन से एक voice note नहीं!"),
+    ("mummy", "howler", "Online दिखती हो..."),
+    ("mummy", "howler", "पर माँ को? माँ को दिखती नहीं हो?!"),
     ("mummy", "soft", "अच्छा सुनो... बस एक voice note भेज दो, बेटा। आवाज़ सुननी है।"),
 ]
 
@@ -34,10 +39,17 @@ OUT_DIR = Path(__file__).resolve().parent.parent / "samples"
 def render(folder: Path, pick_voice) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     clips = []
+    n_bursts = sum(1 for _, delivery, _ in LINES if delivery == "howler")
+    burst = 0
     for i, (role, delivery, text) in enumerate(LINES, 1):
-        wav = speak(text, pick_voice(role), delivery)
+        if delivery == "howler":
+            settings = howler_ramp(burst, n_bursts)
+            burst += 1
+        else:
+            settings = DELIVERIES[delivery]
+        wav = speak(text, pick_voice(role), settings)
         (folder / f"{i:02d}_{role}_{delivery}.wav").write_bytes(wav)
-        clips.append((wav, DELIVERIES[delivery].pause_before))
+        clips.append((wav, settings.pause_before))
     out = folder / "full.wav"
     out.write_bytes(join_wavs(clips))
     return out

@@ -35,7 +35,9 @@ DELIVERIES = {
     "breaking": Delivery(pace=1.15, pitch=0.05, loudness=1.3, pause_before=0.5),
     "excuse": Delivery(pace=1.35, pitch=0.15, loudness=0.9, pause_before=0.2),
     "deadpan": Delivery(pace=0.85, pitch=-0.05, loudness=1.0, pause_before=0.7),
-    "howler": Delivery(pace=1.1, pitch=0.1, loudness=2.5, pause_before=0.8),
+    # Picked in howler_lab (variant 4). Write howlers as short bursts, one per line;
+    # howler_ramp() makes each burst a little faster and louder than the last.
+    "howler": Delivery(pace=1.2, pitch=0.1, loudness=2.0, pause_before=0.15, temperature=0.9),
     "reminder": Delivery(pace=1.05, pitch=0.05, loudness=1.4, pause_before=0.5),
     "soft": Delivery(pace=0.85, pitch=0.0, loudness=0.8, pause_before=1.0),
 }
@@ -43,7 +45,7 @@ DELIVERIES = {
 # The station's regulars. Mummy voices every reminder and howler.
 CAST = {
     "host": Voice("bulbul:v4-flash", "shubh_enhi_ads"),
-    "mummy": Voice("bulbul:v4-flash", "ishita_en_stories"),
+    "mummy": Voice("bulbul:v4-flash", "ishita_hi_ads"),
 }
 
 # Impression voices for quoting a member, picked so they differ from the host
@@ -64,8 +66,19 @@ def voice_for(role: str, member_voices: dict[str, Voice] | None = None) -> Voice
     raise KeyError(f"no voice cast for {role!r}")
 
 
-def speak(text: str, voice: Voice, delivery: str) -> bytes:
-    d = DELIVERIES[delivery]
+def howler_ramp(i: int, n: int) -> Delivery:
+    """Delivery for burst i of n: builds from the base howler to +0.15 pace, +0.5 loudness."""
+    base = DELIVERIES["howler"]
+    step = i / (n - 1) if n > 1 else 0.0
+    return Delivery(pace=base.pace + 0.15 * step, pitch=base.pitch,
+                    loudness=min(base.loudness + 0.5 * step, 2.5),
+                    # A dramatic beat before the first burst, quick gaps between the rest.
+                    pause_before=0.8 if i == 0 else base.pause_before,
+                    temperature=base.temperature)
+
+
+def speak(text: str, voice: Voice, delivery: str | Delivery) -> bytes:
+    d = DELIVERIES[delivery] if isinstance(delivery, str) else delivery
     return sarvam.tts(text, speaker=voice.speaker, model=voice.model, pace=d.pace,
                       pitch=d.pitch, loudness=d.loudness, temperature=d.temperature,
                       sample_rate=SAMPLE_RATE)
