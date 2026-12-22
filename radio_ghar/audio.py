@@ -1,4 +1,5 @@
-"""Voice acting: map delivery tags to Bulbul settings and stitch clips together.
+"""Voice acting: who says each line (the cast), how they say it (the delivery),
+and stitching the clips together.
 
 Joining is done with the standard-library wave module, so no ffmpeg is needed
 as long as every clip shares one sample rate and format (we always ask Bulbul
@@ -7,6 +8,10 @@ for 24 kHz WAV)."""
 import io
 import wave
 from dataclasses import dataclass
+
+from . import sarvam
+
+SAMPLE_RATE = 24000
 
 
 @dataclass(frozen=True)
@@ -17,15 +22,51 @@ class Delivery:
     pause_before: float  # seconds of silence before the line
 
 
+@dataclass(frozen=True)
+class Voice:
+    model: str
+    speaker: str
+
+
 # First guesses from the build spec. Tune by ear with scripts/voice_test.py.
 DELIVERIES = {
     "host": Delivery(pace=1.0, pitch=0.0, loudness=1.0, pause_before=0.3),
     "breaking": Delivery(pace=1.15, pitch=0.05, loudness=1.3, pause_before=0.5),
     "excuse": Delivery(pace=1.35, pitch=0.15, loudness=0.9, pause_before=0.2),
     "deadpan": Delivery(pace=0.85, pitch=-0.05, loudness=1.0, pause_before=0.7),
-    "howler": Delivery(pace=1.3, pitch=0.15, loudness=1.8, pause_before=0.8),
+    "howler": Delivery(pace=1.1, pitch=0.1, loudness=2.5, pause_before=0.8),
+    "reminder": Delivery(pace=1.05, pitch=0.05, loudness=1.4, pause_before=0.5),
     "soft": Delivery(pace=0.85, pitch=0.0, loudness=0.8, pause_before=1.0),
 }
+
+# The station's regulars. Mummy voices every reminder and howler.
+CAST = {
+    "host": Voice("bulbul:v4-flash", "shubh_enhi_ads"),
+    "mummy": Voice("bulbul:v4-flash", "ishita_en_stories"),
+}
+
+# Impression voices for quoting a member, picked so they differ from the host
+# and Mummy. A member's own voice (set at signup) overrides these.
+QUOTE_VOICES = {
+    "male": Voice("bulbul:v3", "aditya"),
+    "female": Voice("bulbul:v3", "ritu"),
+}
+
+
+def voice_for(role: str, member_voices: dict[str, Voice] | None = None) -> Voice:
+    """Resolve a script line's speaker: 'host', 'mummy', or a member's name."""
+    key = role.lower()
+    if key in CAST:
+        return CAST[key]
+    if member_voices and key in member_voices:
+        return member_voices[key]
+    raise KeyError(f"no voice cast for {role!r}")
+
+
+def speak(text: str, voice: Voice, delivery: str) -> bytes:
+    d = DELIVERIES[delivery]
+    return sarvam.tts(text, speaker=voice.speaker, model=voice.model, pace=d.pace,
+                      pitch=d.pitch, loudness=d.loudness, sample_rate=SAMPLE_RATE)
 
 
 def join_wavs(clips: list[tuple[bytes, float]]) -> bytes:

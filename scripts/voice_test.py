@@ -1,11 +1,10 @@
-"""Hear the pilot lines in several Bulbul voices, so you can pick the host and Mummy.
+"""Hear the pilot as a cast (host, Papa's quote, Mummy's howler), or compare voices.
 
-    python scripts/voice_test.py                       # default candidates
-    python scripts/voice_test.py v4:shubh_enhi_ads v3:ritu
+    python scripts/voice_test.py --cast                  # the pilot with the cast in audio.py
+    python scripts/voice_test.py v4:shubh_enhi_ads v3:ritu   # every line in each voice
 
 Each speaker is MODEL:NAME, where MODEL is v4 (bulbul:v4-flash) or v3 (bulbul:v3).
-Writes samples/<speaker>/full.wav (all lines joined with pauses) plus one file
-per line. Costs roughly ₹0.70 per speaker.
+Writes samples/<name>/full.wav plus one file per line. Costs roughly ₹0.70 per run.
 """
 
 import sys
@@ -14,43 +13,54 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from radio_ghar import sarvam
-from radio_ghar.audio import DELIVERIES, join_wavs
+from radio_ghar.audio import DELIVERIES, QUOTE_VOICES, Voice, join_wavs, speak, voice_for
 
+# (who says it, delivery, text)
 LINES = [
-    ("breaking", "Breaking news! गाजर का हलवा dinner से पहले ही आधा गायब!"),
-    ("host", "पापा का बयान आया है:"),
-    ("excuse", "मैंने तो बस एक चम्मच खाया!"),
-    ("deadpan", "चम्मच का size अभी पता नहीं चला है।"),
-    ("howler", "रियाआआ! तीन दिन! Online दिखती हो, पर माँ को दिखती नहीं हो?!"),
-    ("soft", "अच्छा सुनो... बस एक voice note भेज दो, बेटा। आवाज़ सुननी है।"),
+    ("host", "breaking", "Breaking news! गाजर का हलवा dinner से पहले ही आधा गायब!"),
+    ("host", "host", "पापा का बयान आया है:"),
+    ("papa", "excuse", "मैंने तो बस एक चम्मच खाया!"),
+    ("host", "deadpan", "चम्मच का size अभी पता नहीं चला है।"),
+    ("host", "host", "और अब... रिया। तीन दिन। कोई voice note नहीं। मम्मी, mic आपका है।"),
+    ("mummy", "howler", "रियाआआ! तीन दिन! Online दिखती हो, पर माँ को दिखती नहीं हो?!"),
+    ("mummy", "soft", "अच्छा सुनो... बस एक voice note भेज दो, बेटा। आवाज़ सुननी है।"),
 ]
 
-DEFAULT_SPEAKERS = ["v4:shubh_enhi_ads", "v4:ishita_hi_ads", "v3:ritu", "v3:aditya"]
+MEMBER_VOICES = {"papa": QUOTE_VOICES["male"]}
 MODELS = {"v4": "bulbul:v4-flash", "v3": "bulbul:v3"}
 OUT_DIR = Path(__file__).resolve().parent.parent / "samples"
 
 
-def render(spec: str) -> None:
-    model_key, name = spec.split(":", 1)
-    folder = OUT_DIR / f"{model_key}_{name}"
+def render(folder: Path, pick_voice) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     clips = []
-    for i, (tag, text) in enumerate(LINES, 1):
-        d = DELIVERIES[tag]
-        wav = sarvam.tts(text, speaker=name, model=MODELS[model_key],
-                         pace=d.pace, pitch=d.pitch, loudness=d.loudness)
-        (folder / f"{i:02d}_{tag}.wav").write_bytes(wav)
-        clips.append((wav, d.pause_before))
-    (folder / "full.wav").write_bytes(join_wavs(clips))
-    print(f"ok    {spec:28s} -> {folder / 'full.wav'}")
+    for i, (role, delivery, text) in enumerate(LINES, 1):
+        wav = speak(text, pick_voice(role), delivery)
+        (folder / f"{i:02d}_{role}_{delivery}.wav").write_bytes(wav)
+        clips.append((wav, DELIVERIES[delivery].pause_before))
+    out = folder / "full.wav"
+    out.write_bytes(join_wavs(clips))
+    return out
 
 
 def main() -> None:
-    for spec in sys.argv[1:] or DEFAULT_SPEAKERS:
+    args = sys.argv[1:]
+    if args == ["--cast"]:
+        jobs = [("cast", lambda role: voice_for(role, MEMBER_VOICES))]
+    elif args:
+        jobs = []
+        for spec in args:
+            model_key, name = spec.split(":", 1)
+            voice = Voice(MODELS[model_key], name)
+            jobs.append((f"{model_key}_{name}", lambda role, v=voice: v))
+    else:
+        sys.exit(__doc__)
+
+    for name, pick_voice in jobs:
         try:
-            render(spec)
+            print(f"ok    {name:28s} -> {render(OUT_DIR / name, pick_voice)}")
         except sarvam.SarvamError as e:
-            print(f"FAIL  {spec:28s} {e}")
+            print(f"FAIL  {name:28s} {e}")
 
 
 if __name__ == "__main__":
