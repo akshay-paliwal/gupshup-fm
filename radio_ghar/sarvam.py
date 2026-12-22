@@ -1,0 +1,106 @@
+"""Thin client for the three Sarvam APIs Radio Ghar uses:
+Saaras (speech to text), Sarvam 105B (chat) and Bulbul (text to speech)."""
+
+import base64
+import json
+import os
+from pathlib import Path
+
+import requests
+
+BASE_URL = "https://api.sarvam.ai"
+STT_MODEL = "saaras:v4"
+CHAT_MODEL = "sarvam-105b"
+TTS_MODEL = "bulbul:v4-flash"
+
+
+class SarvamError(RuntimeError):
+    pass
+
+
+def _load_dotenv() -> None:
+    """Read KEY=VALUE lines from the project's .env without overriding real env vars."""
+    env_file = Path(__file__).resolve().parent.parent / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def _headers() -> dict:
+    _load_dotenv()
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key:
+        raise SarvamError("SARVAM_API_KEY is not set. Put it in radio-ghar/.env")
+    return {"api-subscription-key": key}
+
+
+def _check(resp: requests.Response) -> dict:
+    if resp.status_code != 200:
+        raise SarvamError(f"{resp.status_code} from {resp.url}: {resp.text[:500]}")
+    return resp.json()
+
+
+def transcribe(audio_path: str | Path, mode: str = "codemix", language_code: str = "unknown") -> dict:
+    """Return {transcript, language_code, ...} for a voice note under 30 seconds."""
+    with open(audio_path, "rb") as f:
+        resp = requests.post(
+            f"{BASE_URL}/speech-to-text",
+            headers=_headers(),
+            files={"file": (Path(audio_path).name, f)},
+            data={"model": STT_MODEL, "mode": mode, "language_code": language_code},
+            timeout=60,
+        )
+    return _check(resp)
+
+
+def chat_json(system: str, user: str, schema: dict, schema_name: str,
+              max_tokens: int = 4096, temperature: float = 0.2,
+              reasoning_effort: str | None = "low") -> dict:
+    """Call Sarvam 105B with a strict JSON schema and return the parsed object."""
+    body = {
+        "model": CHAT_MODEL,
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": user}],
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": schema_name, "strict": True, "schema": schema},
+        },
+    }
+    if reasoning_effort:
+        body["reasoning_effort"] = reasoning_effort
+    data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
+                                headers=_headers(), json=body, timeout=120))
+    choice = data["choices"][0]
+    content = (choice["message"].get("content") or "").strip()
+    if not content:
+        # Reasoning tokens count towards max_tokens, so an empty answer usually means we ran out.
+        raise SarvamError(f"Empty reply (finish_reason={choice.get('finish_reason')}); raise max_tokens")
+    if content.startswith("```"):
+        content = content.strip("`").removeprefix("json").strip()
+    return json.loads(content)
+
+
+def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "hi-IN",
+        pace: float = 1.0, pitch: float = 0.0, loudness: float = 1.0,
+        sample_rate: int = 24000) -> bytes:
+    """Return WAV bytes for one line (max 2,500 characters)."""
+    body = {
+        "text": text,
+        "language_code": language_code,
+        "model": model,
+        "speaker": speaker,
+        "pace": pace,
+        "pitch": pitch,
+        "loudness": loudness,
+        "speech_sample_rate": sample_rate,
+        "output_audio_codec": "wav",
+    }
+    data = _check(requests.post(f"{BASE_URL}/text-to-speech",
+                                headers=_headers(), json=body, timeout=60))
+    return base64.b64decode(data["audios"][0])
