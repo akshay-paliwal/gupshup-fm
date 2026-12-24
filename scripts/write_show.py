@@ -62,9 +62,16 @@ def main() -> None:
     for line in lines:
         ids = ",".join(line["fact_ids"])
         print(f"  [{line['speaker']}/{line['delivery']}] {line['text']}   ({ids})")
-    print("\nANGLES")
-    for member, angle in report["angles"].items():
-        print(f"  {member}: {angle}")
+    print("\nSEGMENTS")
+    for member, notes in report["angles"].items():
+        print(f"  {member}: {notes['angle']}")
+        if "picked" in notes:
+            scores = "  ".join(f"#{s['candidate']} sense {s['sense']} faithful {s['faithful']} funny {s['funny']}"
+                               for s in notes["scores"])
+            print(f"    picked #{notes['picked']} of: {scores}")
+            print(f"    why: {notes['reason']}")
+            for text in notes["cut_by_judge"]:
+                print(f"    cut by judge: {text}")
     print("REMOVED AS UNSUPPORTED:" + ("" if report["removed"] else " none"))
     for r in report["removed"]:
         print(f"  {r['text']}  <- {r['reason']}")

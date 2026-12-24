@@ -48,3 +48,11 @@ def test_number_check_catches_counts_not_in_facts():
     assert wrong_numbers({"text": "आज गिनती पाँच Maggi हो गई।", "fact_ids": ["H2"]}, facts) == {5}
     assert wrong_numbers({"text": "चार Maggi, दो हफ्ते।", "fact_ids": ["H2"]}, facts) == set()
     assert wrong_numbers({"text": "Minus five, तीन jacket।", "fact_ids": ["F1"]}, facts) == set()
+
+
+def test_lead_in_without_its_quote_is_dropped():
+    from radio_ghar.show import drop_dangling_leadins
+    lines = [line(text="पापा का बयान आया है, सुनिए:"), line(text="और walk पर भी गए।"),
+             line(text="छोटू का बयान:"), line(speaker="Chhotu", kind="quote")]
+    texts = [l["text"] for l in drop_dangling_leadins(lines)]
+    assert texts == ["और walk पर भी गए।", "छोटू का बयान:", "..."]
