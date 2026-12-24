@@ -11,7 +11,8 @@ import requests
 
 BASE_URL = "https://api.sarvam.ai"
 STT_MODEL = "saaras:v4"
-CHAT_MODEL = "sarvam-105b"
+CHAT_MODEL = "sarvam-105b"     # facts, checks: where accuracy matters
+WRITER_MODEL = "glm5.3"        # comedy writing and judging; also served by Sarvam
 TTS_MODEL = "bulbul:v4-flash"
 
 
@@ -38,6 +39,13 @@ def _load_dotenv() -> None:
         if line and not line.startswith("#") and "=" in line:
             key, value = line.split("=", 1)
             os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def _log_usage(model: str, purpose: str, usage: dict) -> None:
+    """Append token counts per call to cache/usage.jsonl so spend is measured, not guessed."""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    with open(CACHE_DIR / "usage.jsonl", "a") as f:
+        f.write(json.dumps({"model": model, "purpose": purpose, **usage}) + "\n")
 
 
 def _headers() -> dict:
@@ -91,6 +99,7 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
     for attempt in range(2):
         data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
                                     headers=_headers(), json=request, timeout=300))
+        _log_usage(model, schema_name, data.get("usage", {}))
         choice = data["choices"][0]
         content = (choice["message"].get("content") or "").strip()
         if content.startswith("```"):

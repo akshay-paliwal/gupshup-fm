@@ -239,8 +239,8 @@ def _draft_segment(payload: dict, variant: int, mine: list[dict], used: set[str]
                                                          ensure_ascii=False, indent=1),
                               SEGMENT_SCHEMA, "show_segment", max_tokens=32000,
                               temperature=1.0,
-                              reasoning_effort=os.environ.get("RG_WRITER_EFFORT", "medium"),
-                              model=os.environ.get("RG_WRITER_MODEL", sarvam.CHAT_MODEL))
+                              reasoning_effort=os.environ.get("RG_WRITER_EFFORT", "high"),
+                              model=os.environ.get("RG_WRITER_MODEL", sarvam.WRITER_MODEL))
     quotes = {f["id"]: f for f in mine if f.get("quote")}  # a segment quotes only its own member
     lines = []
     for raw in result["lines"]:
@@ -267,8 +267,8 @@ def judge_segments(facts: dict, candidates: list[list[dict]]) -> dict:
                 for c, lines in enumerate(candidates)]
     user = json.dumps({"FACTS": facts, "CANDIDATES": rendered}, ensure_ascii=False, indent=1)
     return sarvam.chat_json(JUDGE_PROMPT, user, JUDGE_SCHEMA, "segment_judge", max_tokens=32000,
-                            temperature=0.0, reasoning_effort=os.environ.get("RG_JUDGE_EFFORT", "medium"),
-                            model=os.environ.get("RG_JUDGE_MODEL", sarvam.CHAT_MODEL))
+                            temperature=0.0, reasoning_effort=os.environ.get("RG_JUDGE_EFFORT", "high"),
+                            model=os.environ.get("RG_JUDGE_MODEL", sarvam.WRITER_MODEL))
 
 
 def write_segment(member: str, today: list[dict], history: list[dict], names: dict,
@@ -316,8 +316,8 @@ def write_reminder(quiet: dict, history: list[dict], names: dict) -> list[dict]:
     payload = {"MEMBER": quiet["member"], "NAMES": names, "DAYS": days, "LEVEL": quiet["level"],
                "HISTORY": [h for h in history if h["member"] == quiet["member"]]}
     result = sarvam.chat_json(REMINDER_PROMPT, json.dumps(payload, ensure_ascii=False, indent=1),
-                              REMINDER_SCHEMA, "reminder", max_tokens=8000,
-                              temperature=0.9, reasoning_effort="medium")
+                              REMINDER_SCHEMA, "reminder", max_tokens=16000,
+                              temperature=0.9, reasoning_effort="high", model=sarvam.WRITER_MODEL)
     day_word = "एक दिन" if days == 1 else f"{days} दिन"
     lines = [_line("host", "host", f"और अब... {name}। {day_word}, कोई voice note नहीं। मम्मी, mic आपका है।",
                    [quiet["id"]], "handover")]
