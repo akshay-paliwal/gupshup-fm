@@ -5,6 +5,7 @@ pastes quotes in word for word. The model only writes the comedy, one member's
 segment at a time, so each call has one small job."""
 
 import json
+import os
 import re
 
 from . import sarvam
@@ -185,7 +186,9 @@ def write_segment(member: str, today: list[dict], history: list[dict], names: di
     }
     result = sarvam.chat_json(SEGMENT_PROMPT, json.dumps(payload, ensure_ascii=False, indent=1),
                               SEGMENT_SCHEMA, "show_segment", max_tokens=16000,
-                              temperature=0.9, reasoning_effort="medium")
+                              temperature=0.9,
+                              reasoning_effort=os.environ.get("RG_WRITER_EFFORT", "medium"),
+                              model=os.environ.get("RG_WRITER_MODEL", sarvam.CHAT_MODEL))
     quotes = {f["id"]: f for f in mine if f.get("quote")}  # a segment quotes only its own member
     lines = []
     for raw in result["lines"]:

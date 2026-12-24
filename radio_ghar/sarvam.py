@@ -69,10 +69,10 @@ def transcribe(audio_path: str | Path, mode: str = "codemix", language_code: str
 
 def chat_json(system: str, user: str, schema: dict, schema_name: str,
               max_tokens: int = 12000, temperature: float = 0.2,
-              reasoning_effort: str | None = "low") -> dict:
-    """Call Sarvam 105B with a strict JSON schema and return the parsed object."""
+              reasoning_effort: str | None = "low", model: str = CHAT_MODEL) -> dict:
+    """Call a Sarvam-hosted chat model with a strict JSON schema and return the parsed object."""
     body = {
-        "model": CHAT_MODEL,
+        "model": model,
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": user}],
         "max_tokens": max_tokens,
