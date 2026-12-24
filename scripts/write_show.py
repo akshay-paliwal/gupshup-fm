@@ -39,14 +39,29 @@ def main() -> None:
     lines, report = write_show(today, day["history"], quiet, day["date"], day["names"],
                                  set(day["members"]))
 
+    names = day["names"]
+    who = lambda speaker: {"host": "Host", "mummy": "Mummy (reminder)"}.get(
+        speaker.lower(), f"{speaker} (own words)")
+
+    print(f"RADIO GHAR 98.3 · {day['date']}\n")
+    print("VOICE NOTES")
+    for note in day["notes"]:
+        print(f"  {note['member']}: {note['text']}")
+    if quiet:
+        print("QUIET: " + ", ".join(f"{q['member']} ({q['days']} days, {q['level']})" for q in quiet))
+
+    print("\nEPISODE SCRIPT")
+    for line in lines:
+        print(f"  {who(line['speaker']):18s} {line['text']}")
+
+    print("\n" + "-" * 70 + "\nDETAILS\n")
     print("FACTS")
     for f in today + day["history"]:
         print(f"  {f['id']:4s} {f['member']:8s} {f['text']}")
-    print("\nSCRIPT")
+    print("\nSCRIPT WITH SOURCES")
     for line in lines:
         ids = ",".join(line["fact_ids"])
         print(f"  [{line['speaker']}/{line['delivery']}] {line['text']}   ({ids})")
-
     print("\nANGLES")
     for member, angle in report["angles"].items():
         print(f"  {member}: {angle}")

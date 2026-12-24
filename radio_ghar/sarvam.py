@@ -87,9 +87,10 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
     cached = _cache_path("chat", body, ".json")
     if cached.exists():
         return json.loads(cached.read_text())
+    request = dict(body)
     for attempt in range(2):
         data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
-                                    headers=_headers(), json=body, timeout=180))
+                                    headers=_headers(), json=request, timeout=300))
         choice = data["choices"][0]
         content = (choice["message"].get("content") or "").strip()
         if content.startswith("```"):
@@ -100,6 +101,8 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
         except json.JSONDecodeError as e:
             # Reasoning tokens count towards max_tokens, so a cut-off reply is the usual cause.
             error = f"Reply is not valid JSON ({e}, finish_reason={choice.get('finish_reason')}):\n{content[:800]}"
+            if choice.get("finish_reason") == "length":
+                request["max_tokens"] = body["max_tokens"] * 2  # it ran out mid-answer; give it room
     else:
         raise SarvamError(error)
     cached.parent.mkdir(parents=True, exist_ok=True)
