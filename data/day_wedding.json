@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-23",
+  "members": {"Dadi": "female", "Chacha": "male", "Pinky": "female", "Bunty": "male"},
+  "names": {"Dadi": "दादी", "Chacha": "चाचा", "Pinky": "पिंकी", "Bunty": "बंटी"},
+  "notes": [
+    {"member": "Dadi", "text": "शादी के लिए पाँच किलो लड्डू का order दे दिया है। मेरे हिसाब से तो थोड़े कम ही हैं।"},
+    {"member": "Chacha", "text": "शादी का नया suit try किया, थोड़ा tight है। Tailor बोल रहा है suit ठीक है, आप ही बदल गए हो।"},
+    {"member": "Pinky", "text": "Sangeet के dance की practice कर रही थी, घूमते घूमते sofa पर गिर गई। Dance अभी आधा ही याद है।"}
+  ],
+  "history": [
+    {"id": "H1", "member": "Chacha", "text": "Last week Chacha said he would not eat sweets until the wedding.", "type": "promise"}
+  ],
+  "quiet": [{"member": "Bunty", "days": 2, "level": "nudge"}]
+}

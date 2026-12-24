@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-23",
+  "members": {"Akshay": "male", "Mummy": "female", "Papa": "male", "Chhotu": "male"},
+  "names": {"Akshay": "अक्षय", "Mummy": "मम्मी", "Papa": "पापा", "Chhotu": "छोटू"},
+  "notes": [
+    {"member": "Akshay", "text": "यहाँ आज minus five degree था। मैंने तीन jacket पहनी और फिर भी कांप रहा था। Dinner में आज फिर Maggi।"},
+    {"member": "Papa", "text": "आज India का match था, पर remote मिला ही नहीं। पूरा first innings radio पर सुनना पड़ा।"},
+    {"member": "Chhotu", "text": "Remote के बारे में मुझे कुछ नहीं पता। वैसे sofa के cushion के नीचे check किया किसी ने?"}
+  ],
+  "history": [
+    {"id": "H1", "member": "Akshay", "text": "Two weeks ago Akshay promised he would learn to cook proper dal.", "type": "promise"},
+    {"id": "H2", "member": "Akshay", "text": "Akshay has mentioned eating Maggi for dinner 4 times in the last two weeks, counting today.", "type": "running_joke"}
+  ],
+  "quiet": [{"member": "Mummy", "days": 1, "level": "tease"}]
+}

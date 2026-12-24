@@ -36,7 +36,7 @@ def main() -> None:
                           "text": fact["text"], "quote": fact["quote"], "mood": fact["mood"]})
 
     quiet = [{"id": f"Q{i}", **q} for i, q in enumerate(day["quiet"], 1)]
-    lines, problems = write_show(today, day["history"], quiet, day["date"], day["names"],
+    lines, report = write_show(today, day["history"], quiet, day["date"], day["names"],
                                  set(day["members"]))
 
     print("FACTS")
@@ -47,8 +47,14 @@ def main() -> None:
         ids = ",".join(line["fact_ids"])
         print(f"  [{line['speaker']}/{line['delivery']}] {line['text']}   ({ids})")
 
-    print("\nCHECKS: " + ("all passed" if not problems else ""))
-    for p in problems:
+    print("\nANGLES")
+    for member, angle in report["angles"].items():
+        print(f"  {member}: {angle}")
+    print("REMOVED AS UNSUPPORTED:" + ("" if report["removed"] else " none"))
+    for r in report["removed"]:
+        print(f"  {r['text']}  <- {r['reason']}")
+    print("PROBLEMS: " + ("none" if not report["problems"] else ""))
+    for p in report["problems"]:
         print("  " + p)
 
     if args.audio:

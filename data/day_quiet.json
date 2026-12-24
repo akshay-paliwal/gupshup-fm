@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-23",
+  "members": {"Dadi": "female", "Bhaiya": "male", "Didi": "female", "Chintu": "male"},
+  "names": {"Dadi": "दादी", "Bhaiya": "भैया", "Didi": "दीदी", "Chintu": "चिंटू"},
+  "notes": [
+    {"member": "Dadi", "text": "आज गेंदे का पहला फूल खिला। मैंने सबसे पहले भगवान जी को चढ़ाया, फिर उसकी photo खींची।"},
+    {"member": "Bhaiya", "text": "Office में आज promotion की खबर मिली। Team lead बन गया हूँ। अब meetings और ज़्यादा होंगी।"}
+  ],
+  "history": [],
+  "quiet": [
+    {"member": "Didi", "days": 2, "level": "nudge"},
+    {"member": "Chintu", "days": 4, "level": "plea"}
+  ]
+}

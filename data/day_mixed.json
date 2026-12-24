@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-23",
+  "members": {"Nani": "female", "Riya": "female", "Papa": "male", "Mummy": "female"},
+  "names": {"Nani": "नानी", "Riya": "रिया", "Papa": "पापा", "Mummy": "मम्मी"},
+  "notes": [
+    {"member": "Nani", "text": "आज doctor के पास गई थी, उन्होंने कहा घुटने का operation करवाना पड़ेगा। थोड़ा डर लग रहा है।"},
+    {"member": "Riya", "text": "मुझे job मिल गई! Offer letter आज आया। मैं तो सोच रही थी interview खराब गया था।"},
+    {"member": "Papa", "text": "नया phone लिया है। सब बढ़िया है, बस WhatsApp कहाँ है ये नहीं मिल रहा।"}
+  ],
+  "history": [
+    {"id": "H1", "member": "Riya", "text": "Last Tuesday Riya said, 'I messed up the interview.'", "type": "story"}
+  ],
+  "quiet": []
+}

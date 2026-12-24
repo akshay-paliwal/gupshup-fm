@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-23",
+  "members": {"Rohan": "male", "Aisha": "female", "Kabir": "male", "Meera": "female"},
+  "names": {"Rohan": "रोहन", "Aisha": "आयशा", "Kabir": "कबीर", "Meera": "मीरा"},
+  "notes": [
+    {"member": "Rohan", "text": "Bro आज alarm सात बार snooze किया और नौ बजे वाला lecture फिर से miss हो गया। Attendance अब 61 percent है।"},
+    {"member": "Aisha", "text": "मैंने kettle में Maggi बनाई, बहुत अच्छी बनी। बस अब kettle से चाय में भी Maggi का taste आ रहा है।"},
+    {"member": "Kabir", "text": "आज finally gym गया। Day one. Treadmill पर दस मिनट चला और फिर canteen में दो paratha खा लिए, protein के लिए।"}
+  ],
+  "history": [
+    {"id": "H1", "member": "Kabir", "text": "Last Monday Kabir said he would start going to the gym from that Monday.", "type": "promise"},
+    {"id": "H2", "member": "Rohan", "text": "Rohan has missed the 9 am lecture because of his alarm 3 times this week, counting today.", "type": "running_joke"}
+  ],
+  "quiet": [{"member": "Meera", "days": 1, "level": "tease"}]
+}
