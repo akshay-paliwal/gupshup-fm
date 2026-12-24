@@ -7,6 +7,7 @@ segment at a time, so each call has one small job."""
 import json
 import os
 import re
+from pathlib import Path
 
 from . import sarvam
 
@@ -31,11 +32,15 @@ contradictions), HISTORY (older facts, promises and running jokes about this
 member), PREVIOUS (the last line before this segment, or null) and USED (fact ids
 other segments already covered; do not repeat them).
 
-First fill `angle`: one English sentence naming what is funniest here. Look for a
-contradiction between people, an excuse the facts undermine, a promise from
-HISTORY that today breaks or keeps, an absurd number, or plain irony.
+First, in English, brainstorm 3 different joke `ideas`. For each give the angle
+(what is funny: a contradiction between people, an excuse the facts undermine, a
+promise from HISTORY that today breaks or keeps, an absurd number, irony), the
+punchline idea, and honest checks: would it make sense said aloud in Hindi to a
+grandparent, and is it fully true to the facts? Set `chosen` to the best idea that
+passes both checks. You will also receive EXAMPLES: segments from other families
+that worked. Match their length, rhythm and simplicity; never copy their content.
 
-Then write 3 to 5 lines that land that angle:
+Then, in `lines`, write 3 to 5 lines in Hindi that land the chosen idea:
 1. An opener. If this news has a real connection to PREVIOUS (same object, same
    place, a genuine contrast), link through it. Otherwise move on plainly:
    "अब बात कबीर की।" or "और अब, कबीर की खबर।" Never force a link.
@@ -69,31 +74,7 @@ Facts
 - Every host line lists the fact ids it relies on.
 
 {STYLE}
-
-Three example segments from other families, showing three devices.
-
-1. Excuse against evidence. FACTS: F1 Bua: the pressure cooker whistled 7 times and
-the dal burnt, quote "मैंने तो बस पाँच मिनट के लिए phone उठाया था". PREVIOUS: null.
-{{"angle": "Her five-minute excuse against seven whistles and burnt dal.", "lines": [
- {{"type": "host", "delivery": "breaking", "text": "Breaking news! बुआ के pressure cooker ने सात सीटियाँ मारीं, और दाल ने हार मान ली!", "fact_ids": ["F1"]}},
- {{"type": "host", "delivery": "host", "text": "बुआ का बयान आया है:", "fact_ids": ["F1"]}},
- {{"type": "quote", "delivery": "host", "text": "", "fact_ids": ["F1"]}},
- {{"type": "host", "delivery": "deadpan", "text": "पाँच मिनट। सात सीटियाँ। गणित आप खुद लगा लीजिए।", "fact_ids": ["F1"]}}]}}
-
-2. Promise against reality. FACTS: F1 Mama ji went for a morning walk and stopped at
-the jalebi shop. HISTORY: H1 Mama ji promised last week to give up sugar.
-PREVIOUS: "पाँच मिनट। सात सीटियाँ। गणित आप खुद लगा लीजिए।"
-{{"angle": "He kept the walk promise and broke the sugar one on the same trip.", "lines": [
- {{"type": "host", "delivery": "host", "text": "गणित से याद आया, मामा जी ने पिछले हफ्ते वादा किया था: चीनी बंद।", "fact_ids": ["H1"]}},
- {{"type": "host", "delivery": "host", "text": "आज सुबह वो walk पर निकले... और सीधा जलेबी की दुकान पर रुके।", "fact_ids": ["F1"]}},
- {{"type": "host", "delivery": "deadpan", "text": "Walk पूरी हुई। Direction थोड़ी अलग थी।", "fact_ids": ["F1"]}}]}}
-
-3. Two people's news side by side. FACTS: F1 Didi's charger has gone missing.
-OTHERS_TODAY: F2 Bunty: his phone stayed fully charged all day. PREVIOUS: a line about Mama ji.
-{{"angle": "Didi's charger vanished the same day Bunty's phone never ran out.", "lines": [
- {{"type": "host", "delivery": "breaking", "text": "अब एक गंभीर मामला। दीदी का charger गायब है!", "fact_ids": ["F1"]}},
- {{"type": "host", "delivery": "host", "text": "उधर बंटी का phone आज पूरे दिन full charge रहा।", "fact_ids": ["F2"]}},
- {{"type": "host", "delivery": "deadpan", "text": "हम कोई इल्ज़ाम नहीं लगा रहे। बस दो खबरें साथ-साथ पढ़ रहे हैं।", "fact_ids": ["F1", "F2"]}}]}}"""
+"""
 
 REMINDER_PROMPT = f"""You write Mummy's reminder on {STATION} for a family member who has
 sent no voice note. You receive MEMBER, NAMES, DAYS, LEVEL and HISTORY (older facts
@@ -144,10 +125,36 @@ def _line_schema(types: list[str]) -> dict:
 SEGMENT_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["angle", "lines"],
-    "properties": {"angle": {"type": "string"},
-                   "lines": {"type": "array", "items": _line_schema(["host", "quote"])}},
+    "required": ["ideas", "chosen", "lines"],
+    "properties": {
+        "ideas": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "required": ["angle", "punchline_idea", "makes_sense_in_hindi", "true_to_facts"],
+            "properties": {"angle": {"type": "string"}, "punchline_idea": {"type": "string"},
+                           "makes_sense_in_hindi": {"type": "boolean"},
+                           "true_to_facts": {"type": "boolean"}}}},
+        "chosen": {"type": "integer"},
+        "lines": {"type": "array", "items": _line_schema(["host", "quote"])},
+    },
 }
+
+with open(Path(__file__).resolve().parent.parent / "data" / "joke_bank.json") as _f:
+    JOKE_BANK = json.load(_f)
+
+
+def pick_examples(facts: list[dict], history: list[dict], k: int = 3) -> list[dict]:
+    """The k joke-bank segments whose tags best match this member's facts.
+    Sad or worried news always gets the 'one warm line, no joke' example."""
+    words = " ".join(f'{f.get("topic", "")} {f["text"]}' for f in facts + history).lower()
+    scored = sorted(JOKE_BANK, key=lambda ex: -sum(tag in words for tag in ex["tags"]))
+    picked = scored[:k]
+    if any(f.get("mood") in ("sad", "worried") for f in facts):
+        sad = next(ex for ex in JOKE_BANK if "sad" in ex["tags"])
+        if sad not in picked:
+            picked = picked[:k - 1] + [sad]
+    return [{"device": ex["device"], "facts": ex["facts"], "angle": ex["angle"],
+             "lines": [{"type": t, "delivery": d, "text": x, "fact_ids": ids} for t, d, x, ids in ex["lines"]]}
+            for ex in picked]
 
 REMINDER_SCHEMA = {
     "type": "object",
@@ -248,7 +255,10 @@ def _draft_segment(payload: dict, variant: int, mine: list[dict], used: set[str]
             if lines and raw["fact_ids"] and set(raw["fact_ids"]) <= used:
                 continue
             lines.append(_line("host", raw["delivery"], _clean_text(raw["text"]), raw["fact_ids"]))
-    return result["angle"], lines
+    ideas = result["ideas"]
+    chosen = ideas[result["chosen"]] if 0 <= result["chosen"] < len(ideas) else (ideas[0] if ideas else {})
+    angle = f'{chosen.get("angle", "")} -> {chosen.get("punchline_idea", "")}'
+    return angle, lines
 
 
 def judge_segments(facts: dict, candidates: list[list[dict]]) -> dict:
@@ -257,7 +267,7 @@ def judge_segments(facts: dict, candidates: list[list[dict]]) -> dict:
                 for c, lines in enumerate(candidates)]
     user = json.dumps({"FACTS": facts, "CANDIDATES": rendered}, ensure_ascii=False, indent=1)
     return sarvam.chat_json(JUDGE_PROMPT, user, JUDGE_SCHEMA, "segment_judge", max_tokens=32000,
-                            temperature=0.0, reasoning_effort="high",
+                            temperature=0.0, reasoning_effort=os.environ.get("RG_JUDGE_EFFORT", "medium"),
                             model=os.environ.get("RG_JUDGE_MODEL", sarvam.CHAT_MODEL))
 
 
@@ -273,6 +283,7 @@ def write_segment(member: str, today: list[dict], history: list[dict], names: di
         "MEMBER": member, "NAMES": names, "FACTS": mine,
         "OTHERS_TODAY": [f for f in today if f["member"] != member],
         "HISTORY": history_mine, "PREVIOUS": previous, "USED": sorted(used),
+        "EXAMPLES": pick_examples(mine, history_mine),
     }
     with ThreadPoolExecutor(CANDIDATES) as pool:
         drafts = list(pool.map(lambda v: _draft_segment(payload, v, mine, used), range(CANDIDATES)))

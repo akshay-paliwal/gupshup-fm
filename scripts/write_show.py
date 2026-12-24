@@ -33,7 +33,8 @@ def main() -> None:
             if fact["sensitive"]:
                 continue  # held back until the member approves (not built yet)
             today.append({"id": f"F{len(today) + 1}", "member": note["member"],
-                          "text": fact["text"], "quote": fact["quote"], "mood": fact["mood"]})
+                          "text": fact["text"], "quote": fact["quote"], "mood": fact["mood"],
+                          "topic": fact["topic"]})
 
     quiet = [{"id": f"Q{i}", **q} for i, q in enumerate(day["quiet"], 1)]
     lines, report = write_show(today, day["history"], quiet, day["date"], day["names"],

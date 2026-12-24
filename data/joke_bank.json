@@ -1,0 +1,180 @@
+[
+  {
+    "tags": ["food", "cooking", "excuse", "phone", "kitchen"],
+    "device": "excuse against evidence",
+    "facts": "F1 Bua: the pressure cooker whistled 7 times and the dal burnt. quote: \"मैंने तो बस पाँच मिनट के लिए phone उठाया था\"",
+    "angle": "Her five-minute excuse against seven whistles and burnt dal.",
+    "lines": [
+      ["host", "breaking", "Breaking news! बुआ के pressure cooker ने सात सीटियाँ मारीं, और दाल ने हार मान ली!", ["F1"]],
+      ["host", "host", "बुआ का बयान आया है:", ["F1"]],
+      ["quote", "host", "", ["F1"]],
+      ["host", "deadpan", "पाँच मिनट। सात सीटियाँ। गणित आप खुद लगा लीजिए।", ["F1"]]
+    ]
+  },
+  {
+    "tags": ["walk", "fitness", "promise", "sweets", "food", "health"],
+    "device": "promise against reality",
+    "facts": "F1 Mama ji went for a morning walk and stopped at the jalebi shop. HISTORY H1: Mama ji promised last week to give up sugar.",
+    "angle": "He kept the walk and broke the sugar promise on the same trip.",
+    "lines": [
+      ["host", "host", "अब बात मामा जी की। पिछले हफ्ते उन्होंने वादा किया था: चीनी बंद।", ["H1"]],
+      ["host", "host", "आज सुबह वो walk पर निकले... और सीधा जलेबी की दुकान पर रुके।", ["F1"]],
+      ["host", "deadpan", "Walk पूरी हुई। Direction थोड़ी अलग थी।", ["F1", "H1"]]
+    ]
+  },
+  {
+    "tags": ["phone", "charger", "missing", "contradiction", "siblings"],
+    "device": "two facts side by side",
+    "facts": "F1 Didi: her charger has gone missing. OTHERS_TODAY F2 Bunty: his phone stayed fully charged all day.",
+    "angle": "Didi's charger vanished the same day Bunty's phone never ran out.",
+    "lines": [
+      ["host", "breaking", "अब एक गंभीर मामला। दीदी का charger गायब है!", ["F1"]],
+      ["host", "host", "उधर बंटी का phone आज पूरे दिन full charge रहा।", ["F2"]],
+      ["host", "deadpan", "हम कोई इल्ज़ाम नहीं लगा रहे। बस दो खबरें साथ-साथ पढ़ रहे हैं।", ["F1", "F2"]]
+    ]
+  },
+  {
+    "tags": ["phone", "technology", "video call", "grandparents", "new gadget"],
+    "device": "the quote undercuts itself",
+    "facts": "F1 Nana ji learned video calling today. F2 He video-called Mausi 4 times by mistake from his pocket. quote: \"मैं तो बस photo देख रहा था\"",
+    "angle": "He was only looking at photos, and Mausi got to see him four times.",
+    "lines": [
+      ["host", "breaking", "Technology की दुनिया से बड़ी खबर! नाना जी ने video call सीख ली है।", ["F1"]],
+      ["host", "host", "और सीखते ही मौसी को चार बार call कर दी। जेब से।", ["F2"]],
+      ["host", "host", "नाना जी का बयान:", ["F2"]],
+      ["quote", "host", "", ["F2"]],
+      ["host", "deadpan", "Photo नाना जी देख रहे थे। दर्शन मौसी को चार बार हुए।", ["F2"]]
+    ]
+  },
+  {
+    "tags": ["cooking", "food", "first time", "roti", "living alone"],
+    "device": "flip a word",
+    "facts": "F1 Akshay made roti for the first time today. F2 Not one came out round. quote: \"शक्ल पर मत जाओ, taste अच्छा है\"",
+    "angle": "The rotis weren't round, but his confidence was.",
+    "lines": [
+      ["host", "breaking", "रसोई से live report! अक्षय ने आज पहली बार रोटी बनाई।", ["F1"]],
+      ["host", "host", "गोल एक भी नहीं बनी।", ["F2"]],
+      ["quote", "host", "", ["F2"]],
+      ["host", "deadpan", "रोटी गोल नहीं थी। आत्मविश्वास पूरा गोल था।", ["F2"]]
+    ]
+  },
+  {
+    "tags": ["cricket", "sports", "match", "tv", "contradiction", "denial"],
+    "device": "mock-serious investigation",
+    "facts": "F1 Chacha: he says he did not watch the match today. OTHERS_TODAY F2 Chachi: someone was shouting at the TV all evening.",
+    "angle": "Chacha didn't watch the match, yet someone shouted at the TV all evening.",
+    "lines": [
+      ["host", "host", "अब बात चाचा की। चाचा कहते हैं, आज उन्होंने match देखा ही नहीं।", ["F1"]],
+      ["host", "host", "उधर चाची की report: पूरी शाम कोई TV पर चिल्ला रहा था।", ["F2"]],
+      ["host", "deadpan", "हम कोई इल्ज़ाम नहीं लगा रहे। बस TV का बयान लेना बाकी है।", ["F1", "F2"]]
+    ]
+  },
+  {
+    "tags": ["pet", "dog", "slipper", "running joke", "count"],
+    "device": "running scoreboard",
+    "facts": "F1 Bruno the dog chewed Papa's slipper today. HISTORY H1: this is the 3rd slipper Bruno has chewed this month, counting today.",
+    "angle": "Bruno keeps winning the slipper scoreboard.",
+    "lines": [
+      ["host", "breaking", "Breaking news! Bruno ने आज फिर पापा की चप्पल चबा डाली।", ["F1"]],
+      ["host", "host", "इस महीने की ये तीसरी चप्पल है।", ["H1"]],
+      ["host", "deadpan", "Bruno: तीन। पापा की चप्पलें: गिनती जारी है।", ["F1", "H1"]]
+    ]
+  },
+  {
+    "tags": ["shopping", "market", "forgot", "mummy", "sarees"],
+    "device": "mission report",
+    "facts": "F1 Mummy went to the market to buy coriander. F2 She came back with a pressure cooker and two sarees. quote: \"धनिया तो भूल गई\"",
+    "angle": "She went for coriander and came back with everything except coriander.",
+    "lines": [
+      ["host", "breaking", "Market से बड़ी खबर! मम्मी धनिया लेने गई थीं।", ["F1"]],
+      ["host", "host", "वापस आईं, pressure cooker और दो साड़ियों के साथ।", ["F2"]],
+      ["quote", "host", "", ["F2"]],
+      ["host", "deadpan", "Mission धनिया: fail। बाकी सारे mission: बहुत successful।", ["F1", "F2"]]
+    ]
+  },
+  {
+    "tags": ["office", "work", "meeting", "laptop", "camera", "food"],
+    "device": "formal agenda vs reality",
+    "facts": "F1 Bhaiya ate an aloo paratha during an office video meeting. F2 His camera was on the whole time. quote: \"मुझे लगा camera off है\"",
+    "angle": "The meeting's real highlight was the paratha.",
+    "lines": [
+      ["host", "host", "अब office की खबर। भैया की आज video meeting थी।", ["F1"]],
+      ["host", "host", "Meeting में भैया ने आलू पराठा खाया। Camera पूरे समय on था।", ["F1", "F2"]],
+      ["quote", "host", "", ["F2"]],
+      ["host", "deadpan", "Agenda कुछ भी रहा हो। Highlight पराठा ही रहा।", ["F1", "F2"]]
+    ]
+  },
+  {
+    "tags": ["study", "college", "timetable", "procrastination", "hostel"],
+    "device": "plan vs execution",
+    "facts": "F1 Meera spent 3 hours making a study timetable. F2 She studied for 20 minutes.",
+    "angle": "Three hours of planning, twenty minutes of studying.",
+    "lines": [
+      ["host", "host", "अब बात मीरा की। मीरा ने आज तीन घंटे लगाकर study timetable बनाया।", ["F1"]],
+      ["host", "host", "पढ़ाई हुई बीस मिनट।", ["F2"]],
+      ["host", "deadpan", "Timetable शानदार है। अब बस कोई उसके हिसाब से पढ़ ले।", ["F1", "F2"]]
+    ]
+  },
+  {
+    "tags": ["sweets", "festival", "laddoo", "missing food", "denial", "count"],
+    "device": "the quote gives it away",
+    "facts": "F1 Dadi made 50 laddoos. F2 By evening only 12 were left. OTHERS_TODAY F3 Chhotu, quote: \"मैंने तो बस गिने थे\"",
+    "angle": "Chhotu only counted them, very efficiently downwards.",
+    "lines": [
+      ["host", "breaking", "दादी की रसोई से बड़ी खबर! दादी ने पचास लड्डू बनाए। शाम तक बचे बारह।", ["F1", "F2"]],
+      ["host", "deadpan", "जाँच जारी है।", ["F2"]]
+    ]
+  },
+  {
+    "tags": ["travel", "train", "station", "late", "early"],
+    "device": "obvious impossible exaggeration",
+    "facts": "F1 Papa reached the railway station 2 hours early, to be safe. F2 The train was 3 hours late.",
+    "angle": "Two hours early plus three hours late.",
+    "lines": [
+      ["host", "host", "अब पापा का travel update। पापा station दो घंटे पहले पहुँच गए, safety के लिए।", ["F1"]],
+      ["host", "host", "Train तीन घंटे लेट आई।", ["F2"]],
+      ["host", "deadpan", "पापा दो घंटे पहले। Train तीन घंटे बाद। Platform अब पापा को नाम से जानता है।", ["F1", "F2"]]
+    ]
+  },
+  {
+    "tags": ["sad", "missing home", "flight", "festival", "worried"],
+    "device": "sad news gets one warm line and no joke",
+    "facts": "F1 Mausi missed her flight and is sad she can't come home for Diwali this year (mood: sad).",
+    "angle": "Sad news: no joke, one warm line.",
+    "lines": [
+      ["host", "soft", "मौसी की flight छूट गई, और इस बार वो दिवाली पर घर नहीं आ पाएँगी। मौसी, हम सब आपको याद करेंगे।", ["F1"]]
+    ]
+  },
+  {
+    "tags": ["good news", "exam", "driving", "result", "self doubt"],
+    "device": "their own prediction was wrong",
+    "facts": "F1 Ankit passed his driving test today. HISTORY H1: Yesterday Ankit said, 'I will fail.'",
+    "angle": "Ankit's prediction failed, Ankit passed.",
+    "lines": [
+      ["host", "breaking", "Breaking news! अंकित का driving license आ गया!", ["F1"]],
+      ["host", "host", "वही अंकित, जिसने कल कहा था: मैं fail हो जाऊँगा।", ["H1"]],
+      ["host", "deadpan", "अंकित का अंदाज़ा fail हुआ। अंकित pass।", ["F1", "H1"]]
+    ]
+  },
+  {
+    "tags": ["forgot", "umbrella", "rain", "running joke", "count", "weather"],
+    "device": "running joke with a count",
+    "facts": "F1 Bunty forgot his umbrella again and got soaked. HISTORY H1: it is the 4th time this month, counting today.",
+    "angle": "The rain knows Bunty's schedule better than Bunty knows the rain's.",
+    "lines": [
+      ["host", "host", "अब मौसम विभाग की खबर। बंटी आज फिर छाता भूल गए, और पूरे भीग गए।", ["F1"]],
+      ["host", "host", "इस महीने चौथी बार।", ["H1"]],
+      ["host", "deadpan", "बारिश को बंटी का schedule पता है। बंटी को बारिश का नहीं।", ["F1", "H1"]]
+    ]
+  },
+  {
+    "tags": ["cold", "weather", "winter", "clothes", "living abroad"],
+    "device": "understatement",
+    "facts": "F1 Riya says it was so foggy in Delhi that her auto driver asked her for directions.",
+    "angle": "The passenger became the GPS.",
+    "lines": [
+      ["host", "host", "अब दिल्ली का मौसम। रिया बता रही हैं, आज इतना कोहरा था कि auto वाले भैया ने उन्हीं से रास्ता पूछ लिया।", ["F1"]],
+      ["host", "deadpan", "आज रिया सवारी भी थीं, और GPS भी।", ["F1"]]
+    ]
+  }
+]
