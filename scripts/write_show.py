@@ -3,8 +3,8 @@
     python scripts/write_show.py                       # uses data/pilot_day.json
     python scripts/write_show.py data/other_day.json --audio
 
-Text costs well under ₹1 per run. --audio voices the script (about ₹3) into out/.
-Repeated runs on the same input are served from cache/ for free.
+A new episode costs about 8 credits in text (see cache/usage.jsonl); --audio adds the
+voices. Repeated runs on the same input are served from cache/ for free.
 """
 
 import argparse
@@ -15,9 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from gupshup.audio import DELIVERIES, QUOTE_VOICES, join_wavs, speak, voice_for
-from gupshup.facts import extract_facts
-from gupshup.show import write_show
+from gupshup.pipeline import facts_for_notes, make_script, render_audio
 
 
 def main() -> None:
@@ -27,18 +25,10 @@ def main() -> None:
     args = parser.parse_args()
     day = json.loads(Path(args.day).read_text())
 
-    today = []
-    for note in day["notes"]:
-        for fact in extract_facts(note["member"], note["text"], day["date"]):
-            if fact["sensitive"]:
-                continue  # held back until the member approves (not built yet)
-            today.append({"id": f"F{len(today) + 1}", "member": note["member"],
-                          "text": fact["text"], "quote": fact["quote"], "mood": fact["mood"],
-                          "topic": fact["topic"]})
-
-    quiet = [{"id": f"Q{i}", **q} for i, q in enumerate(day["quiet"], 1)]
-    lines, report = write_show(today, day["history"], quiet, day["date"], day["names"],
-                                 set(day["members"]))
+    today = facts_for_notes(day["notes"], day["date"])
+    lines, report = make_script(today, day["history"], day["quiet"], day["date"], day["names"],
+                                set(day["members"]))
+    quiet = day["quiet"]
 
     names = day["names"]
     def who(line):
@@ -85,12 +75,9 @@ def main() -> None:
         print("  " + p)
 
     if args.audio:
-        member_voices = {m.lower(): QUOTE_VOICES[g] for m, g in day["members"].items()}
-        clips = [(speak(l["text"], voice_for(l["speaker"], member_voices), l["delivery"]),
-                  DELIVERIES[l["delivery"]].pause_before) for l in lines]
         out = ROOT / "out" / f"show_{day['date']}.wav"
         out.parent.mkdir(exist_ok=True)
-        out.write_bytes(join_wavs(clips))
+        out.write_bytes(render_audio(lines, day["members"]))
         print(f"\nAUDIO: {out}")
 
 

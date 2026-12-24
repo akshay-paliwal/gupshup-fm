@@ -23,6 +23,12 @@ class SarvamError(RuntimeError):
     pass
 
 
+def _spend_allowed(what: str) -> None:
+    """With GUPSHUP_OFFLINE=1, uncached requests fail instead of spending credits."""
+    if os.environ.get("GUPSHUP_OFFLINE") == "1":
+        raise SarvamError(f"offline mode: {what} is not in the cache, so it would cost credits")
+
+
 def _cache_path(kind: str, body: dict, suffix: str) -> Path:
     """Identical requests are answered from disk, so reruns don't spend credits."""
     digest = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:24]
@@ -100,6 +106,7 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
     cached = _cache_path("chat", body, ".json")
     if cached.exists():
         return json.loads(cached.read_text())
+    _spend_allowed(f"chat call '{schema_name}'")
     request = dict(body)
     for attempt in range(2):
         data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
@@ -144,6 +151,7 @@ def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "h
     cached = _cache_path("tts", body, ".wav")
     if cached.exists():
         return cached.read_bytes()
+    _spend_allowed("text-to-speech")
     data = _check(requests.post(f"{BASE_URL}/text-to-speech",
                                 headers=_headers(), json=body, timeout=60))
     wav = base64.b64decode(data["audios"][0])
