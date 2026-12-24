@@ -5,13 +5,16 @@ friends group sends a short voice note; once a day Radio Ghar turns them into on
 Hinglish radio show built only from real facts. The host remembers past episodes and
 calls out anyone who has gone quiet, up to a full Mummy's howler.
 
-Built for the Sarvam AI Year-End Hackathon (track: Call Family More) with Saaras,
-Sarvam 105B and Bulbul.
+Built for the Sarvam AI Year-End Hackathon (track: Call Family More), entirely on
+Sarvam's platform: Saaras transcribes, Sarvam 105B extracts and fact-checks, GLM 5.3
+(served by Sarvam) writes the comedy, and Bulbul voices the cast.
 
 > **Timeline note:** work started on Dec 22, before the Dec 25 kickoff (allowed by the
-> organisers; pre-kickoff commits don't count towards the streak). Done before kickoff:
-> Sarvam API client, voice test script, fact extraction. History, the howler and testing
-> are built during the hackathon.
+> organisers; pre-kickoff commits don't count towards the streak). Commit dates are real.
+> Done before kickoff: Sarvam API client, voice casting and tests, fact extraction, the
+> show writer (segment writing, joke bank, fact checks) and a writer-model comparison.
+> Built during the hackathon: the web app, history and callbacks, silence reminders and
+> the howler, the demo family, and the evaluation.
 
 ## Setup
 
