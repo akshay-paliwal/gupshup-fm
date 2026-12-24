@@ -42,6 +42,15 @@ Then write 3 to 5 lines that land that angle:
 3. Optionally one quote: type "quote" with the fact id whose quote best sets up
    the punchline (leave text empty; the member's real words are inserted).
 4. The punchline: short and deadpan (delivery deadpan), built on the angle.
+   Use one of these devices, which work when spoken in Hindi:
+   - Side by side: the facts in short fragments, letting the gap speak.
+     "पाँच मिनट। सात सीटियाँ।" / "Monday आया था। Gym आज आया।"
+   - Do the maths: "गणित आप खुद लगाइए।"
+   - Understatement: "Walk पूरी हुई। Direction थोड़ी अलग थी।"
+   - Mock-serious: "हम कोई इल्ज़ाम नहीं लगा रहे।" / "Case closed."
+   - Obvious impossible exaggeration of a real fact.
+   Never use wordplay that only works in English or needs explaining. Every line
+   must make sense to a Hindi-speaking grandparent hearing it once. If unsure, cut it.
 
 Stay on MEMBER: at least one line cites MEMBER's own facts. Use OTHERS_TODAY only for
 a link or a contradiction, never to retell their news. Never write the word "quote"
@@ -95,9 +104,12 @@ Use DAYS exactly. Do not claim anything not in HISTORY.
 
 {STYLE}"""
 
-CHECKER_PROMPT = """You fact-check a family radio script against its source facts.
-For every line, compare what it states with FACTS (TODAY, HISTORY, QUIET).
+CHECKER_PROMPT = """You are the editor of a Hindi family radio show. For every line, check two
+things: is it true to FACTS (TODAY, HISTORY, QUIET), and does it make sense?
 Verdicts:
+- nonsense: a Hindi-speaking family member hearing it once would not understand
+  it, the joke's logic does not hold, it is a translated English pun, or it is
+  awkward, broken Hindi. Judge strictly: when in doubt, it is nonsense.
 - supported: everything stated is in the facts.
 - joke: an obviously impossible exaggeration, a rhetorical question or wordplay
   that no listener would take literally, built on a real fact.
@@ -153,7 +165,7 @@ CHECKER_SCHEMA = {
                 "required": ["line", "verdict", "reason"],
                 "properties": {
                     "line": {"type": "integer"},
-                    "verdict": {"type": "string", "enum": ["supported", "joke", "unsupported"]},
+                    "verdict": {"type": "string", "enum": ["supported", "joke", "unsupported", "nonsense"]},
                     "reason": {"type": "string"},
                 },
             },
@@ -185,7 +197,7 @@ def write_segment(member: str, today: list[dict], history: list[dict], names: di
         "PREVIOUS": previous, "USED": sorted(used),
     }
     result = sarvam.chat_json(SEGMENT_PROMPT, json.dumps(payload, ensure_ascii=False, indent=1),
-                              SEGMENT_SCHEMA, "show_segment", max_tokens=16000,
+                              SEGMENT_SCHEMA, "show_segment", max_tokens=32000,
                               temperature=0.9,
                               reasoning_effort=os.environ.get("RG_WRITER_EFFORT", "medium"),
                               model=os.environ.get("RG_WRITER_MODEL", sarvam.CHAT_MODEL))
@@ -228,8 +240,34 @@ def write_reminder(quiet: dict, history: list[dict], names: dict) -> list[dict]:
     return lines
 
 
+HINDI_NUMBERS = {"एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5, "छह": 6, "छः": 6,
+                 "सात": 7, "आठ": 8, "नौ": 9, "दस": 10, "ग्यारह": 11, "बारह": 12, "बीस": 20}
+ENGLISH_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+                   "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "twenty": 20}
+ORDINALS = {"पहला": 1, "पहली": 1, "पहले": 1, "दूसरा": 2, "दूसरी": 2, "तीसरा": 3, "तीसरी": 3,
+            "चौथा": 4, "चौथी": 4, "first": 1, "second": 2, "third": 3, "fourth": 4}
+
+
+def numbers_in(text: str) -> set[int]:
+    """Numbers a line states, in digits, Hindi or English words, or ordinals."""
+    found = {int(n) for n in re.findall(r"\d+", text)}
+    for word in re.findall(r"[\w\u0900-\u097F]+", text.lower()):
+        for table in (HINDI_NUMBERS, ENGLISH_NUMBERS, ORDINALS):
+            if word in table:
+                found.add(table[word])
+    return found
+
+
+def wrong_numbers(line: dict, facts_by_id: dict[str, dict]) -> set[int]:
+    """Numbers in a host line that none of its cited facts (or quotes) contain.
+    'एक' is skipped: it is used as "a" far more often than as a count."""
+    source = " ".join(f'{f.get("text", "")} {f.get("quote") or ""} {f.get("days", "")}'
+                      for i in line["fact_ids"] if (f := facts_by_id.get(i)))
+    return numbers_in(line["text"]) - numbers_in(source) - {1}
+
+
 def fact_check(lines: list[dict], inputs: dict) -> dict[int, str]:
-    """Return {line number: reason} for lines the model judges unsupported.
+    """Return {line number: reason} for lines the model judges unsupported or nonsense.
     Quote lines are the member's own words, so they are never sent for checking."""
     script = [{"line": i, "speaker": l["speaker"], "text": l["text"], "cites": l["fact_ids"]}
               for i, l in enumerate(lines) if l["kind"] in ("host", "reminder")]
@@ -237,10 +275,10 @@ def fact_check(lines: list[dict], inputs: dict) -> dict[int, str]:
         return {}
     user = json.dumps({"FACTS": inputs, "SCRIPT": script}, ensure_ascii=False, indent=1)
     result = sarvam.chat_json(CHECKER_PROMPT, user, CHECKER_SCHEMA, "script_check",
-                              max_tokens=12000, temperature=0.0, reasoning_effort="medium")
+                              max_tokens=12000, temperature=0.0, reasoning_effort="high")
     checkable = {s["line"] for s in script}
-    return {v["line"]: v["reason"] for v in result["verdicts"]
-            if v["verdict"] == "unsupported" and v["line"] in checkable}
+    return {v["line"]: f'{v["verdict"]}: {v["reason"]}' for v in result["verdicts"]
+            if v["verdict"] in ("unsupported", "nonsense") and v["line"] in checkable}
 
 
 def write_show(today: list[dict], history: list[dict], quiet: list[dict], date: str,
@@ -261,6 +299,10 @@ def write_show(today: list[dict], history: list[dict], quiet: list[dict], date: 
 
     inputs = {"TODAY": today, "HISTORY": history, "QUIET": quiet}
     unsupported = fact_check(lines, inputs)
+    facts_by_id = {item["id"]: item for item in today + history + quiet}
+    for i, line in enumerate(lines):
+        if line["kind"] == "host" and (bad := wrong_numbers(line, facts_by_id)):
+            unsupported.setdefault(i, f"numbers not in the cited facts: {sorted(bad)}")
     removed = [{"text": lines[i]["text"], "reason": why} for i, why in sorted(unsupported.items())]
     lines = [l for i, l in enumerate(lines) if i not in unsupported]
     known_ids = {item["id"] for item in today + history + quiet}

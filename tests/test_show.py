@@ -39,3 +39,12 @@ def test_facts_cleaner_drops_placeholders_and_invented_quotes():
     ]
     kept = _clean(facts, transcript)
     assert [f["quote"] for f in kept] == ["मैंने तो बस दो चम्मच खाया", None]
+
+
+def test_number_check_catches_counts_not_in_facts():
+    from radio_ghar.show import wrong_numbers
+    facts = {"H2": {"text": "Akshay mentioned Maggi 4 times in two weeks."},
+             "F1": {"text": "It was minus five degrees.", "quote": "मैंने तीन jacket पहनी"}}
+    assert wrong_numbers({"text": "आज गिनती पाँच Maggi हो गई।", "fact_ids": ["H2"]}, facts) == {5}
+    assert wrong_numbers({"text": "चार Maggi, दो हफ्ते।", "fact_ids": ["H2"]}, facts) == set()
+    assert wrong_numbers({"text": "Minus five, तीन jacket।", "fact_ids": ["F1"]}, facts) == set()
