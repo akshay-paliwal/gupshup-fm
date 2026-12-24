@@ -3,7 +3,7 @@ import wave
 
 import pytest
 
-from radio_ghar.audio import join_wavs
+from gupshup.audio import join_wavs
 
 
 def make_wav(n_frames: int, rate: int = 24000, value: int = 1000) -> bytes:

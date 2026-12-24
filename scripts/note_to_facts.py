@@ -14,8 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from radio_ghar import sarvam
-from radio_ghar.facts import extract_facts
+from gupshup import sarvam
+from gupshup.facts import extract_facts
 
 
 def main() -> None:

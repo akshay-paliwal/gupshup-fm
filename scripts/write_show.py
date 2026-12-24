@@ -15,9 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from radio_ghar.audio import DELIVERIES, QUOTE_VOICES, join_wavs, speak, voice_for
-from radio_ghar.facts import extract_facts
-from radio_ghar.show import write_show
+from gupshup.audio import DELIVERIES, QUOTE_VOICES, join_wavs, speak, voice_for
+from gupshup.facts import extract_facts
+from gupshup.show import write_show
 
 
 def main() -> None:
@@ -46,7 +46,7 @@ def main() -> None:
             return f"{line['speaker']} (own words)"
         return {"host": "Host", "mummy": "Mummy (reminder)"}.get(line["speaker"].lower(), line["speaker"])
 
-    print(f"RADIO GHAR 98.3 · {day['date']}\n")
+    print(f"GUPSHUP FM · {day['date']}\n")
     print("VOICE NOTES")
     for note in day["notes"]:
         print(f"  {note['member']}: {note['text']}")

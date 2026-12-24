@@ -12,8 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from radio_ghar import sarvam
-from radio_ghar.audio import (DELIVERIES, QUOTE_VOICES, Voice, howler_ramp, join_wavs,
+from gupshup import sarvam
+from gupshup.audio import (DELIVERIES, QUOTE_VOICES, Voice, howler_ramp, join_wavs,
                               speak, voice_for)
 
 # (who says it, delivery, text)

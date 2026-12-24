@@ -1,7 +1,7 @@
-# Radio Ghar 98.3
+# Gupshup FM
 
-A family radio station where the listeners are also the news. Everyone in a family or
-friends group sends a short voice note; once a day Radio Ghar turns them into one funny
+A radio station for your family or friends group, where the listeners are also the news.
+Everyone sends a short voice note; once a day Gupshup FM turns them into one funny
 Hinglish radio show built only from real facts. The host remembers past episodes and
 calls out anyone who has gone quiet, up to a full Mummy's howler.
 

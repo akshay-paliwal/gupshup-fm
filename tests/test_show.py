@@ -1,4 +1,4 @@
-from radio_ghar.show import _clean_text, check_script
+from gupshup.show import _clean_text, check_script
 
 
 def line(speaker="host", kind="host", fact_ids=("F1",), text="..."):
@@ -26,11 +26,12 @@ def test_flags_missing_sender_and_repeated_quotes():
 
 
 def test_clean_text_strips_copied_tags_ids_and_fixes_station():
-    assert _clean_text("[host/breaking] खबर (F1, F2) Radio Ghar 98.0 पर") == "खबर Radio Ghar 98.3 पर"
+    assert _clean_text("[host/breaking] खबर (F1, F2) Gupshup FM 98.0 पर") == "खबर गपशप FM पर"
+    assert _clean_text("कल फिर मिलेंगे Radio Ghar पर") == "कल फिर मिलेंगे गपशप FM पर"
 
 
 def test_facts_cleaner_drops_placeholders_and_invented_quotes():
-    from radio_ghar.facts import _clean
+    from gupshup.facts import _clean
     transcript = "मैंने तो बस दो   चम्मच खाया"
     facts = [
         {"text": "...", "quote": "..."},
@@ -42,7 +43,7 @@ def test_facts_cleaner_drops_placeholders_and_invented_quotes():
 
 
 def test_number_check_catches_counts_not_in_facts():
-    from radio_ghar.show import wrong_numbers
+    from gupshup.show import wrong_numbers
     facts = {"H2": {"text": "Akshay mentioned Maggi 4 times in two weeks."},
              "F1": {"text": "It was minus five degrees.", "quote": "मैंने तीन jacket पहनी"}}
     assert wrong_numbers({"text": "आज गिनती पाँच Maggi हो गई।", "fact_ids": ["H2"]}, facts) == {5}
@@ -51,7 +52,7 @@ def test_number_check_catches_counts_not_in_facts():
 
 
 def test_lead_in_without_its_quote_is_dropped():
-    from radio_ghar.show import drop_dangling_leadins
+    from gupshup.show import drop_dangling_leadins
     lines = [line(text="पापा का बयान आया है, सुनिए:"), line(text="और walk पर भी गए।"),
              line(text="छोटू का बयान:"), line(speaker="Chhotu", kind="quote")]
     texts = [l["text"] for l in drop_dangling_leadins(lines)]
@@ -59,14 +60,14 @@ def test_lead_in_without_its_quote_is_dropped():
 
 
 def test_number_check_allows_counting_the_cited_facts():
-    from radio_ghar.show import wrong_numbers
+    from gupshup.show import wrong_numbers
     facts = {"F1": {"text": "Riya got a job."}, "F2": {"text": "Papa bought a new phone."}}
     assert wrong_numbers({"text": "घर में आज दो नई चीज़ें आईं।", "fact_ids": ["F1", "F2"]}, facts) == set()
     assert wrong_numbers({"text": "घर में आज तीन नई चीज़ें आईं।", "fact_ids": ["F1", "F2"]}, facts) == {3}
 
 
 def test_segment_problems_catch_unnamed_subject_and_borrowing():
-    from radio_ghar.show import segment_problems
+    from gupshup.show import segment_problems
     names = {"Mummy": "मम्मी", "Papa": "पापा"}
     facts = {"F1": {"member": "Mummy", "text": "Mummy made halwa."},
              "F2": {"member": "Papa", "text": "Papa ate two spoons."},

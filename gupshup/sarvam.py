@@ -1,4 +1,4 @@
-"""Thin client for the three Sarvam APIs Radio Ghar uses:
+"""Thin client for the three Sarvam APIs Gupshup FM uses:
 Saaras (speech to text), Sarvam 105B (chat) and Bulbul (text to speech)."""
 
 import base64
@@ -52,7 +52,7 @@ def _headers() -> dict:
     _load_dotenv()
     key = os.environ.get("SARVAM_API_KEY")
     if not key:
-        raise SarvamError("SARVAM_API_KEY is not set. Put it in radio-ghar/.env")
+        raise SarvamError("SARVAM_API_KEY is not set. Put it in gupshup-fm/.env")
     return {"api-subscription-key": key}
 
 

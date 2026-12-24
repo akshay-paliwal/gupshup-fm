@@ -12,8 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from radio_ghar import sarvam
-from radio_ghar.audio import join_wavs
+from gupshup import sarvam
+from gupshup.audio import join_wavs
 
 ONE_TAKE = "रिया! तीन दिन! Online दिखती हो, पर माँ को दिखती नहीं हो?!"
 # Same scolding as separate bursts, each a bit faster and louder than the last.
