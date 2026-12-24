@@ -251,9 +251,6 @@ def _draft_segment(payload: dict, variant: int, mine: list[dict], used: set[str]
             if fact:  # code inserts the member's real words; a bad id just drops the line
                 lines.append(_line(fact["member"], "excuse", fact["quote"], [fact["id"]], "quote"))
         elif raw["text"].strip():
-            # After the opening line, a line that only retells earlier segments' facts is a repeat.
-            if lines and raw["fact_ids"] and set(raw["fact_ids"]) <= used:
-                continue
             lines.append(_line("host", raw["delivery"], _clean_text(raw["text"]), raw["fact_ids"]))
     ideas = result["ideas"]
     chosen = ideas[result["chosen"]] if 0 <= result["chosen"] < len(ideas) else (ideas[0] if ideas else {})
@@ -271,10 +268,44 @@ def judge_segments(facts: dict, candidates: list[list[dict]]) -> dict:
                             model=os.environ.get("RG_JUDGE_MODEL", sarvam.WRITER_MODEL))
 
 
+def segment_problems(lines: list[dict], member: str, names: dict, facts_by_id: dict,
+                     used: set[str]) -> list[str]:
+    """Plain-code checks on one candidate segment. Any problem disqualifies it, so lines
+    are never cut out of a segment (cutting leaves lines without their context)."""
+    problems, named, borrowed = [], set(), 0
+    for i, line in enumerate(lines):
+        nxt = lines[i + 1] if i + 1 < len(lines) else None
+        owners = {facts_by_id[f]["member"] for f in line["fact_ids"] if f in facts_by_id}
+        if line["kind"] == "quote":
+            named |= owners
+            continue
+        text = line["text"]
+        named |= {m for m in names if m in text or names[m] in text}
+        for owner in owners - named:
+            problems.append(f"line {i} tells {owner}'s news before naming {owner}")
+            named.add(owner)
+        if any(facts_by_id[f]["member"] not in (member,) and not f.startswith("H")
+               for f in line["fact_ids"] if f in facts_by_id):
+            borrowed += 1
+        if bad := wrong_numbers(line, facts_by_id):
+            problems.append(f"line {i} has numbers not in its facts: {sorted(bad)}")
+        if text.rstrip().endswith(":") and not (nxt and nxt["kind"] == "quote"):
+            problems.append(f"line {i} introduces a quote that doesn't follow")
+        if i > 0 and line["fact_ids"] and set(line["fact_ids"]) <= used:
+            problems.append(f"line {i} only repeats earlier news")
+    if borrowed > 1:
+        problems.append(f"{borrowed} lines tell other members' news; at most 1 may")
+    if not any(f in facts_by_id and facts_by_id[f]["member"] == member
+               for l in lines for f in l["fact_ids"]):
+        problems.append(f"no line tells {member}'s own news")
+    return problems
+
+
 def write_segment(member: str, today: list[dict], history: list[dict], names: dict,
-                  previous: str | None, used: set[str]) -> tuple[dict, list[dict]]:
-    """Draft CANDIDATES versions of one member's segment in parallel, let the judge pick
-    the best and cut bad lines. Returns (notes for the report, lines)."""
+                  previous: str | None, used: set[str]) -> tuple[dict, list[list[dict]]]:
+    """Draft CANDIDATES versions of one member's segment in parallel. Versions failing the
+    code checks are dropped; the judge ranks the rest. Returns (notes, ranked versions):
+    the first is used, the others are fallbacks if the final fact check rejects it."""
     from concurrent.futures import ThreadPoolExecutor
 
     mine = [f for f in today if f["member"] == member]
@@ -287,21 +318,22 @@ def write_segment(member: str, today: list[dict], history: list[dict], names: di
     }
     with ThreadPoolExecutor(CANDIDATES) as pool:
         drafts = list(pool.map(lambda v: _draft_segment(payload, v, mine, used), range(CANDIDATES)))
-    candidates = [lines for _, lines in drafts]
-    if CANDIDATES == 1:
-        return {"angle": drafts[0][0]}, candidates[0]
 
-    verdict = judge_segments({"TODAY": today, "HISTORY": history_mine}, candidates)
-    best = verdict["best"] if 0 <= verdict["best"] < len(candidates) else 0
-    winner = candidates[best]
-    cut = {i for i in verdict["cut"] if 0 <= i < len(winner)}
-    if len(cut) > len(winner) // 3:
-        cut = set()  # a judge cutting most of the segment it just picked is not trustworthy
-    kept = [l for i, l in enumerate(winner) if i not in cut]
-    notes = {"angle": drafts[best][0], "picked": best, "reason": verdict["reason"],
-             "scores": verdict["scores"],
-             "cut_by_judge": [l["text"] for i, l in enumerate(winner) if i in cut]}
-    return notes, kept
+    facts_by_id = {f["id"]: f for f in today + history}
+    checked = [(angle, lines, segment_problems(lines, member, names, facts_by_id, used))
+               for angle, lines in drafts]
+    clean = [c for c in checked if not c[2]]
+    pool_ = clean or sorted(checked, key=lambda c: len(c[2]))[:1]  # nothing clean: least-bad one
+    notes = {"angle": pool_[0][0], "clean": f"{len(clean)} of {len(drafts)}",
+             "rejected": [p for c in checked if c[2] for p in c[2]]}
+    if len(pool_) == 1:
+        return notes, [pool_[0][1]]  # nothing to choose between: skip the judge call
+
+    verdict = judge_segments({"TODAY": today, "HISTORY": history_mine}, [c[1] for c in pool_])
+    score = {s["candidate"]: 2 * (s["sense"] + s["faithful"]) + s["funny"] for s in verdict["scores"]}
+    order = sorted(range(len(pool_)), key=lambda i: -score.get(i, 0))
+    notes.update(angle=pool_[order[0]][0], reason=verdict["reason"], scores=verdict["scores"])
+    return notes, [pool_[i][1] for i in order]
 
 
 def write_reminder(quiet: dict, history: list[dict], names: dict) -> list[dict]:
@@ -374,32 +406,47 @@ def write_show(today: list[dict], history: list[dict], quiet: list[dict], date: 
                names: dict[str, str], members: set[str]) -> tuple[list[dict], dict]:
     """today/history: [{id, member, text, quote?, mood?}]; quiet: [{id, member, days, level}].
     Returns (lines, report)."""
-    lines = [_line("host", "breaking", INTRO, kind="intro")]
+    parts = [{"kind": "fixed", "versions": [[_line("host", "breaking", INTRO, kind="intro")]]}]
     angles, used = {}, set()
     for member in dict.fromkeys(f["member"] for f in today):  # note order, each member once
-        cites = [i for l in lines for i in l["fact_ids"]]
-        if all(cites.count(f["id"]) >= 2 for f in today if f["member"] == member):
+        told = [i for part in parts for l in part["versions"][0] for i in l["fact_ids"]]
+        if all(told.count(f["id"]) >= 2 for f in today if f["member"] == member):
             continue  # an earlier segment already told this member's news properly
-        previous = lines[-1]["text"] if len(lines) > 1 else None
-        notes, segment = write_segment(member, today, history, names, previous, used)
+        previous = parts[-1]["versions"][0][-1]["text"] if len(parts) > 1 else None
+        notes, versions = write_segment(member, today, history, names, previous, used)
         angles[member] = notes
-        lines += segment
-        used |= {i for l in segment for i in l["fact_ids"]}
+        parts.append({"kind": "segment", "member": member, "versions": versions})
+        used |= {i for l in versions[0] for i in l["fact_ids"]}
     for q in quiet:
-        lines += write_reminder(q, history, names)
-    lines.append(_line("host", "host", OUTRO, kind="outro"))
+        parts.append({"kind": "reminder", "versions": [write_reminder(q, history, names)]})
+    parts.append({"kind": "fixed", "versions": [[_line("host", "host", OUTRO, kind="outro")]]})
 
+    def assemble():
+        lines, owner = [], []
+        for n, part in enumerate(parts):
+            lines += part["versions"][0]
+            owner += [n] * len(part["versions"][0])
+        return lines, owner
+
+    lines, owner = assemble()
     inputs = {"TODAY": today, "HISTORY": history, "QUIET": quiet}
     unsupported = fact_check(lines, inputs)
-    facts_by_id = {item["id"]: item for item in today + history + quiet}
-    for i, line in enumerate(lines):
-        if line["kind"] == "host" and (bad := wrong_numbers(line, facts_by_id)):
-            unsupported.setdefault(i, f"numbers not in the cited facts: {sorted(bad)}")
-    removed = [{"text": lines[i]["text"], "reason": why} for i, why in sorted(unsupported.items())]
-    lines = [l for i, l in enumerate(lines) if i not in unsupported]
+    removed = []
+    for i, why in sorted(unsupported.items()):
+        part = parts[owner[i]]
+        removed.append({"text": lines[i]["text"], "reason": why})
+        if part["kind"] == "segment" and len(part["versions"]) > 1:
+            part["versions"].pop(0)          # swap in the next-best whole version
+            part["swapped"] = True
+        elif part["kind"] == "reminder":
+            part["versions"][0] = [l for l in part["versions"][0] if l is not lines[i]]
+        else:
+            part["versions"][0] = [l for l in part["versions"][0] if l is not lines[i]]
+    lines, _ = assemble()
     lines = drop_dangling_leadins(lines)
     known_ids = {item["id"] for item in today + history + quiet}
     report = {"angles": angles, "removed": removed,
+              "swapped": [p["member"] for p in parts if p.get("swapped")],
               "problems": check_script(lines, known_ids, members, {f["member"] for f in today}, today)}
     return lines, report
 

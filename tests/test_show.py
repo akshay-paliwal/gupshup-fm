@@ -63,3 +63,20 @@ def test_number_check_allows_counting_the_cited_facts():
     facts = {"F1": {"text": "Riya got a job."}, "F2": {"text": "Papa bought a new phone."}}
     assert wrong_numbers({"text": "घर में आज दो नई चीज़ें आईं।", "fact_ids": ["F1", "F2"]}, facts) == set()
     assert wrong_numbers({"text": "घर में आज तीन नई चीज़ें आईं।", "fact_ids": ["F1", "F2"]}, facts) == {3}
+
+
+def test_segment_problems_catch_unnamed_subject_and_borrowing():
+    from radio_ghar.show import segment_problems
+    names = {"Mummy": "मम्मी", "Papa": "पापा"}
+    facts = {"F1": {"member": "Mummy", "text": "Mummy made halwa."},
+             "F2": {"member": "Papa", "text": "Papa ate two spoons."},
+             "F3": {"member": "Papa", "text": "Papa ate two samosas."}}
+    good = [line(text="मम्मी ने हलवा बनाया।", fact_ids=("F1",)),
+            line(text="पापा कहते हैं दो चम्मच।", fact_ids=("F2",))]
+    assert segment_problems(good, "Mummy", names, facts, set()) == []
+    bad = [line(text="मम्मी ने हलवा बनाया।", fact_ids=("F1",)),
+           line(text="और walk पर दो समोसे भी खाए।", fact_ids=("F3",)),
+           line(text="दो चम्मच भी।", fact_ids=("F2",))]
+    problems = segment_problems(bad, "Mummy", names, facts, set())
+    assert any("before naming Papa" in p for p in problems)
+    assert any("at most 1" in p for p in problems)

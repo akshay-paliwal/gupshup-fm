@@ -41,8 +41,10 @@ def main() -> None:
                                  set(day["members"]))
 
     names = day["names"]
-    who = lambda speaker: {"host": "Host", "mummy": "Mummy (reminder)"}.get(
-        speaker.lower(), f"{speaker} (own words)")
+    def who(line):
+        if line.get("kind") == "quote":
+            return f"{line['speaker']} (own words)"
+        return {"host": "Host", "mummy": "Mummy (reminder)"}.get(line["speaker"].lower(), line["speaker"])
 
     print(f"RADIO GHAR 98.3 · {day['date']}\n")
     print("VOICE NOTES")
@@ -53,7 +55,7 @@ def main() -> None:
 
     print("\nEPISODE SCRIPT")
     for line in lines:
-        print(f"  {who(line['speaker']):18s} {line['text']}")
+        print(f"  {who(line):18s} {line['text']}")
 
     print("\n" + "-" * 70 + "\nDETAILS\n")
     print("FACTS")
@@ -66,14 +68,16 @@ def main() -> None:
     print("\nSEGMENTS")
     for member, notes in report["angles"].items():
         print(f"  {member}: {notes['angle']}")
-        if "picked" in notes:
+        print(f"    clean versions: {notes['clean']}")
+        for problem in notes["rejected"]:
+            print(f"    rejected: {problem}")
+        if "scores" in notes:
             scores = "  ".join(f"#{s['candidate']} sense {s['sense']} faithful {s['faithful']} funny {s['funny']}"
                                for s in notes["scores"])
-            print(f"    picked #{notes['picked']} of: {scores}")
+            print(f"    judge: {scores}")
             print(f"    why: {notes['reason']}")
-            for text in notes["cut_by_judge"]:
-                print(f"    cut by judge: {text}")
-    print("REMOVED AS UNSUPPORTED:" + ("" if report["removed"] else " none"))
+    print("SWAPPED TO NEXT-BEST VERSION: " + (", ".join(report["swapped"]) or "none"))
+    print("FLAGGED BY FACT CHECK:" + ("" if report["removed"] else " none"))
     for r in report["removed"]:
         print(f"  {r['text']}  <- {r['reason']}")
     print("PROBLEMS: " + ("none" if not report["problems"] else ""))
