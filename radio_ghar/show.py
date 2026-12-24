@@ -352,7 +352,7 @@ def wrong_numbers(line: dict, facts_by_id: dict[str, dict]) -> set[int]:
     'एक' is skipped: it is used as "a" far more often than as a count."""
     source = " ".join(f'{f.get("text", "")} {f.get("quote") or ""} {f.get("days", "")}'
                       for i in line["fact_ids"] if (f := facts_by_id.get(i)))
-    return numbers_in(line["text"]) - numbers_in(source) - {1}
+    return numbers_in(line["text"]) - numbers_in(source) - {1, len(line["fact_ids"])}
 
 
 def fact_check(lines: list[dict], inputs: dict) -> dict[int, str]:
@@ -377,8 +377,9 @@ def write_show(today: list[dict], history: list[dict], quiet: list[dict], date: 
     lines = [_line("host", "breaking", INTRO, kind="intro")]
     angles, used = {}, set()
     for member in dict.fromkeys(f["member"] for f in today):  # note order, each member once
-        if all(f["id"] in used for f in today if f["member"] == member):
-            continue  # an earlier segment already told this member's news
+        cites = [i for l in lines for i in l["fact_ids"]]
+        if all(cites.count(f["id"]) >= 2 for f in today if f["member"] == member):
+            continue  # an earlier segment already told this member's news properly
         previous = lines[-1]["text"] if len(lines) > 1 else None
         notes, segment = write_segment(member, today, history, names, previous, used)
         angles[member] = notes

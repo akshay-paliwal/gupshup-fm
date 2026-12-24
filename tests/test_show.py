@@ -56,3 +56,10 @@ def test_lead_in_without_its_quote_is_dropped():
              line(text="छोटू का बयान:"), line(speaker="Chhotu", kind="quote")]
     texts = [l["text"] for l in drop_dangling_leadins(lines)]
     assert texts == ["और walk पर भी गए।", "छोटू का बयान:", "..."]
+
+
+def test_number_check_allows_counting_the_cited_facts():
+    from radio_ghar.show import wrong_numbers
+    facts = {"F1": {"text": "Riya got a job."}, "F2": {"text": "Papa bought a new phone."}}
+    assert wrong_numbers({"text": "घर में आज दो नई चीज़ें आईं।", "fact_ids": ["F1", "F2"]}, facts) == set()
+    assert wrong_numbers({"text": "घर में आज तीन नई चीज़ें आईं।", "fact_ids": ["F1", "F2"]}, facts) == {3}
