@@ -26,3 +26,13 @@ def test_join_adds_pauses_between_clips():
 def test_join_rejects_mismatched_sample_rates():
     with pytest.raises(ValueError):
         join_wavs([(make_wav(10, rate=24000), 0), (make_wav(10, rate=22050), 0)])
+
+
+def test_tags_added_for_expressive_model_and_stripped_for_others():
+    from gupshup import audio
+    d = audio.DELIVERIES["howler"]
+    plain = audio.Voice("bulbul:v4-flash", "x")
+    assert audio.prepare_text("<shout>रिया! [SIGH]", plain, d) == ("रिया!", d.temperature)
+    if audio.EXPRESSIVE_MODEL:
+        pro = audio.Voice(audio.EXPRESSIVE_MODEL, "x")
+        assert audio.prepare_text("रिया!", pro, d) == ("<shout>रिया!", None)

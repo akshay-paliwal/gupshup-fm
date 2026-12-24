@@ -6,12 +6,19 @@ as long as every clip shares one sample rate and format (we always ask Bulbul
 for 24 kHz WAV)."""
 
 import io
+import re
 import wave
 from dataclasses import dataclass
 
 from . import sarvam
 
 SAMPLE_RATE = 24000
+
+# Sarvam's latest TTS model (beta) supports emotion and sound tags. Its model id is
+# kept out of the code, as the beta terms ask: set GUPSHUP_EXPRESSIVE_TTS_MODEL in .env.
+# When it is not set, everything falls back to the public models below.
+EXPRESSIVE_MODEL = sarvam.env("GUPSHUP_EXPRESSIVE_TTS_MODEL")
+TAG = re.compile(r"</?(happy|sad|angry|fear|confused|lust|whisper|shout)>|\[(LAUGH|CRY|SIGH|COUGH)\]")
 
 
 @dataclass(frozen=True)
@@ -21,6 +28,7 @@ class Delivery:
     loudness: float
     pause_before: float  # seconds of silence before the line
     temperature: float = 0.6  # higher = more expressive, less predictable
+    emotion: str = ""  # emotion tag for the expressive model, e.g. "<shout>"
 
 
 @dataclass(frozen=True)
@@ -32,12 +40,13 @@ class Voice:
 # First guesses from the build spec. Tune by ear with scripts/voice_test.py.
 DELIVERIES = {
     "host": Delivery(pace=1.0, pitch=0.0, loudness=1.0, pause_before=0.3),
-    "breaking": Delivery(pace=1.15, pitch=0.05, loudness=1.3, pause_before=0.5),
-    "excuse": Delivery(pace=1.35, pitch=0.15, loudness=0.9, pause_before=0.2),
+    "breaking": Delivery(pace=1.15, pitch=0.05, loudness=1.3, pause_before=0.5, emotion="<happy>"),
+    "excuse": Delivery(pace=1.35, pitch=0.15, loudness=0.9, pause_before=0.2, emotion="<confused>"),
     "deadpan": Delivery(pace=0.85, pitch=-0.05, loudness=1.0, pause_before=0.7),
     # Picked in howler_lab (variant 4). Write howlers as short bursts, one per line;
     # howler_ramp() makes each burst a little faster and louder than the last.
-    "howler": Delivery(pace=1.2, pitch=0.1, loudness=2.0, pause_before=0.15, temperature=0.9),
+    "howler": Delivery(pace=1.2, pitch=0.1, loudness=2.0, pause_before=0.15, temperature=0.9,
+                       emotion="<shout>"),
     "reminder": Delivery(pace=1.05, pitch=0.05, loudness=1.4, pause_before=0.5),
     "soft": Delivery(pace=0.85, pitch=0.0, loudness=0.8, pause_before=1.0),
 }
@@ -48,12 +57,20 @@ CAST = {
     "mummy": Voice("bulbul:v4-flash", "ishita_hi_ads"),
 }
 
+# The same roles on the expressive model. First picks from its catalogue; confirm by ear.
+EXPRESSIVE_CAST = {"host": "aryaman_hi_ads", "mummy": "roopa_hi_recovery"}
+EXPRESSIVE_QUOTE_VOICES = {"male": "ashok_hi_character", "female": "shalini_hi_social"}
+if EXPRESSIVE_MODEL:
+    CAST = {role: Voice(EXPRESSIVE_MODEL, s) for role, s in EXPRESSIVE_CAST.items()}
+
 # Impression voices for quoting a member, picked so they differ from the host
 # and Mummy. A member's own voice (set at signup) overrides these.
 QUOTE_VOICES = {
     "male": Voice("bulbul:v3", "aditya"),
     "female": Voice("bulbul:v3", "ritu"),
 }
+if EXPRESSIVE_MODEL:
+    QUOTE_VOICES = {g: Voice(EXPRESSIVE_MODEL, s) for g, s in EXPRESSIVE_QUOTE_VOICES.items()}
 
 
 def voice_for(role: str, member_voices: dict[str, Voice] | None = None) -> Voice:
@@ -74,13 +91,23 @@ def howler_ramp(i: int, n: int) -> Delivery:
                     loudness=min(base.loudness + 0.5 * step, 2.5),
                     # A dramatic beat before the first burst, quick gaps between the rest.
                     pause_before=0.8 if i == 0 else base.pause_before,
-                    temperature=base.temperature)
+                    temperature=base.temperature, emotion=base.emotion)
+
+
+def prepare_text(text: str, voice: Voice, d: Delivery) -> tuple[str, float | None]:
+    """Add the delivery's emotion tag for the expressive model; strip tags for the others."""
+    if EXPRESSIVE_MODEL and voice.model == EXPRESSIVE_MODEL:
+        if d.emotion and not TAG.match(text):
+            text = d.emotion + text
+        return text, None  # temperature has no effect on the expressive model
+    return TAG.sub("", text).strip(), d.temperature
 
 
 def speak(text: str, voice: Voice, delivery: str | Delivery) -> bytes:
     d = DELIVERIES[delivery] if isinstance(delivery, str) else delivery
+    text, temperature = prepare_text(text, voice, d)
     return sarvam.tts(text, speaker=voice.speaker, model=voice.model, pace=d.pace,
-                      pitch=d.pitch, loudness=d.loudness, temperature=d.temperature,
+                      pitch=d.pitch, loudness=d.loudness, temperature=temperature,
                       sample_rate=SAMPLE_RATE)
 
 

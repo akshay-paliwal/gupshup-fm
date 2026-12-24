@@ -7,7 +7,8 @@ calls out anyone who has gone quiet, up to a full Mummy's howler.
 
 Built for the Sarvam AI Year-End Hackathon (track: Call Family More), entirely on
 Sarvam's platform: Saaras transcribes, Sarvam 105B extracts and fact-checks, GLM 5.3
-(served by Sarvam) writes the comedy, and Bulbul voices the cast.
+(served by Sarvam) writes the comedy, and Bulbul voices the cast. With beta access to
+Sarvam's latest TTS model, the cast also acts: the howler shouts and the host laughs.
 
 > **Timeline note:** work started on Dec 22, before the Dec 25 kickoff (allowed by the
 > organisers; pre-kickoff commits don't count towards the streak). Commit dates are real.

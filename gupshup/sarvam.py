@@ -48,6 +48,11 @@ def _log_usage(model: str, purpose: str, usage: dict) -> None:
         f.write(json.dumps({"model": model, "purpose": purpose, **usage}) + "\n")
 
 
+def env(name: str, default: str | None = None) -> str | None:
+    _load_dotenv()
+    return os.environ.get(name, default)
+
+
 def _headers() -> dict:
     _load_dotenv()
     key = os.environ.get("SARVAM_API_KEY")
@@ -121,7 +126,7 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
 
 def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "hi-IN",
         pace: float = 1.0, pitch: float = 0.0, loudness: float = 1.0,
-        temperature: float = 0.6, sample_rate: int = 24000) -> bytes:
+        temperature: float | None = 0.6, sample_rate: int = 24000) -> bytes:
     """Return WAV bytes for one line (max 2,500 characters)."""
     body = {
         "text": text,
@@ -131,10 +136,11 @@ def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "h
         "pace": pace,
         "pitch": pitch,
         "loudness": loudness,
-        "temperature": temperature,
         "speech_sample_rate": sample_rate,
         "output_audio_codec": "wav",
     }
+    if temperature is not None:  # the expressive model ignores it, so it is left out there
+        body["temperature"] = temperature
     cached = _cache_path("tts", body, ".wav")
     if cached.exists():
         return cached.read_bytes()

@@ -13,8 +13,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from gupshup import sarvam
-from gupshup.audio import (DELIVERIES, QUOTE_VOICES, Voice, howler_ramp, join_wavs,
-                              speak, voice_for)
+from gupshup.audio import (DELIVERIES, EXPRESSIVE_MODEL, QUOTE_VOICES, Voice, howler_ramp,
+                              join_wavs, speak, voice_for)
 
 # (who says it, delivery, text)
 LINES = [
@@ -32,7 +32,7 @@ LINES = [
 ]
 
 MEMBER_VOICES = {"papa": QUOTE_VOICES["male"]}
-MODELS = {"v4": "bulbul:v4-flash", "v3": "bulbul:v3"}
+MODELS = {"v4": "bulbul:v4-flash", "v3": "bulbul:v3", "x": EXPRESSIVE_MODEL}  # x = expressive (beta)
 OUT_DIR = Path(__file__).resolve().parent.parent / "samples"
 
 
