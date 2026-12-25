@@ -10,12 +10,7 @@ Sarvam's platform: Saaras transcribes, Sarvam 105B extracts and fact-checks, GLM
 (served by Sarvam) writes the comedy, and Bulbul voices the cast. With beta access to
 Sarvam's latest TTS model, the cast also acts: the howler shouts and the host laughs.
 
-> **Timeline note:** work started on Dec 22, before the Dec 25 kickoff (allowed by the
-> organisers; pre-kickoff commits don't count towards the streak). Commit dates are real.
-> Done before kickoff: Sarvam API client, voice casting and tests, fact extraction, the
-> show writer (segment writing, joke bank, fact checks) and a writer-model comparison.
-> Built during the hackathon: the web app, history and callbacks, silence reminders and
-> the howler, the demo family, and the evaluation.
+
 
 ## Setup
 
