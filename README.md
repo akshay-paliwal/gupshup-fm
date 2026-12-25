@@ -35,15 +35,14 @@ writes everything around them.
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Voice note] -->|Saaras| B[Transcript]
-    B -->|Sarvam 105B| C[Facts and quotes]
-    C --> D{Show writer}
-    H[(History)] --> D
-    D -->|GLM 5.3: 3 versions per person| E[Code checks]
-    E -->|judge picks best| F[Script]
-    F -->|Sarvam 105B fact check| G[Checked script]
-    G -->|TTS cast| I[Episode audio]
+flowchart TD
+    A["🎙️ <b>Voice notes</b><br/>one short note per person"] --> B["📝 <b>Transcribe</b><br/>Saaras"]
+    B --> C["🔍 <b>Facts and real quotes</b><br/>Sarvam 105B"]
+    C --> D["✍️ <b>Write 3 versions each</b><br/>GLM 5.3"]
+    H[("🧠 <b>History</b><br/>past episodes")] --> D
+    D --> E["✅ <b>Code checks + judge</b><br/>keep the best clean version"]
+    E --> F["🔎 <b>Fact check</b><br/>Sarvam 105B"]
+    F --> G["📻 <b>Voice the cast</b><br/>Sarvam TTS"]
 ```
 
 1. **Transcribe.** Saaras turns each note into code-mixed text.
