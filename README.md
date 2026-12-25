@@ -1,28 +1,135 @@
-# Gupshup FM
+# Gupshup FM 📻
 
-A radio station for your family or friends group, where the listeners are also the news.
-Everyone sends a short voice note; once a day Gupshup FM turns them into one funny
-Hinglish radio show built only from real facts. The host remembers past episodes and
-calls out anyone who has gone quiet, up to a full Mummy's howler.
+**A daily radio show for your family or friends group, where the listeners are also the news.**
 
-Built for the Sarvam AI Year-End Hackathon (track: Call Family More), entirely on
-Sarvam's platform: Saaras transcribes, Sarvam 105B extracts and fact-checks, GLM 5.3
-(served by Sarvam) writes the comedy, and Bulbul voices the cast. With beta access to
-Sarvam's latest TTS model, the cast also acts: the howler shouts and the host laughs.
+Everyone sends a 20-second voice note about their day, in any language. Every evening, an
+AI radio host turns them into one funny two-minute Hinglish show, with real quotes in each
+person's own words and a cast of voices. The show remembers past episodes, and if someone
+goes quiet for days, Mummy gets the mic.
 
+Built for the [Sarvam AI Year-End Hackathon](https://sarvam-year-end-hackathon.vercel.app/),
+track **Call Family More**.
 
+<p align="center"><img src="docs/main-screen-sketch.png" alt="Sketch of the Gupshup FM main screen" width="720"></p>
 
-## Setup
+## Why
+
+Group chats fill up with forwards nobody reads, and a call needs everyone free at the same
+time. A short show you listen to in the evening is easier, and funnier. Because the host
+remembers, staying in touch becomes a daily ritual: last week's promise gets followed up,
+the running joke gets a new number, and the person who went silent gets called out.
+
+## What an episode sounds like
+
+From one test day. The member lines are their real words, pasted in by code; the host
+writes everything around them.
+
+> **Host:** लेकिन dinner से पहले ही आधा हलवा गायब। मम्मी का बयान आया है:
+> **Mummy (own words):** पर dinner से पहले ही आधा गायब हो गया। पता नहीं कौन खा गया।
+> **Host:** वहीं पापा कह रहे हैं: उन्होंने बस दो चम्मच खाया।
+> **Host:** दो चम्मच। आधा हलवा। गणित आप खुद लगाइए।
+> …
+> **Host:** एक हफ्ता। एक ही घर। तीन गेंदें। शर्मा जी का घर अब cricket का godown है।
+> **Host:** और अब... रिया। 2 दिन, कोई voice note नहीं। मम्मी, mic आपका है।
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Voice note] -->|Saaras| B[Transcript]
+    B -->|Sarvam 105B| C[Facts and quotes]
+    C --> D{Show writer}
+    H[(History)] --> D
+    D -->|GLM 5.3: 3 versions per person| E[Code checks]
+    E -->|judge picks best| F[Script]
+    F -->|Sarvam 105B fact check| G[Checked script]
+    G -->|TTS cast| I[Episode audio]
+```
+
+1. **Transcribe.** Saaras turns each note into code-mixed text.
+2. **Extract facts.** Sarvam 105B lists what happened, the mood, any promise, and the
+   speaker's most quotable words. Health, money, arguments and similar topics are marked
+   sensitive and stay off air unless the member approves them.
+3. **Write the show.** Code builds the structure: intro, one segment per person, hand-overs
+   to Mummy, sign-off. For each segment the writer brainstorms joke angles, writes three
+   versions, and a judge picks the best one that passes every check.
+4. **Check it.** Plain code rejects versions that tell someone's news before naming them,
+   invent a number, or leave a quote lead-in without its quote. Sarvam 105B then
+   fact-checks the whole script; a rejected segment is swapped for the next-best version.
+5. **Voice it.** Each line carries a speaker and a delivery (breaking, excuse, deadpan,
+   howler, soft). Code maps those to voices and settings, and joins the clips.
+
+## Engineering decisions
+
+- **Every joke must come from something someone said.** Quotes are inserted by code, word
+  for word from the transcript, and a quote that isn't really in the transcript is dropped.
+  Numbers are checked against the facts in code, not by a model.
+- **Each model gets the job it's best at.** On identical inputs, Sarvam 105B was precise but
+  rarely funny, and GLM 5.3 (also served by Sarvam) wrote far better comedy but sometimes
+  invented details. So 105B extracts and checks facts, and GLM writes and judges the jokes.
+- **Pick whole segments, never cut lines.** Cutting a bad line left the next line without
+  its subject ("…and went for a walk" — who?). Choosing between complete versions keeps every
+  segment readable.
+- **A joke bank teaches by example.** Sixteen short example segments show joke devices that
+  work when spoken in Hindi (two facts side by side, understatement, mock-serious
+  investigation). Each segment gets the three most relevant examples.
+- **Spend is measured, not guessed.** Every API response is cached on disk, token use is
+  logged per call, and an offline mode refuses any request that isn't already cached.
+
+## The cast
+
+| Role | Says |
+|---|---|
+| Host | Everything except quotes and reminders |
+| Mummy | Reminders, the plea to call, and the howler |
+| Impression voices (male, female) | Each member's real quotes |
+
+With beta access to Sarvam's latest TTS model, the cast also acts through emotion and
+sound tags: the howler is shouted, breaking news is cheerful, excuses sound guilty. Without
+it, the app falls back to Bulbul and expresses the same deliveries through pace, pitch and
+loudness.
+
+## Status
+
+| Part | State |
+|---|---|
+| Fact extraction, quotes, sensitive-topic hold | Done |
+| Show writer with checks, judge and fact check | Done |
+| Voice cast and episode audio | Done |
+| Web app: groups, members, record or type notes, make an episode | Done |
+| History: callbacks, promises, running jokes | Building (Dec 26) |
+| Silence reminders and Mummy's howler | Building (Dec 27) |
+| Demo family with seven days of history | Building (Dec 27) |
+| Evaluation results | Building (Dec 28) |
+
+## Run it
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env   # then paste your Sarvam API key into .env
+cp .env.example .env      # add your Sarvam API key
+python -m uvicorn gupshup.app:app --port 8000
 ```
 
-## Try it
+Open <http://localhost:8000>, create a group, add members, and send a note.
+
+Other useful commands:
 
 ```bash
-python scripts/voice_test.py                     # hear the pilot lines in several voices
-python scripts/note_to_facts.py --speaker Mummy note.ogg
-python -m pytest
+python scripts/write_show.py data/day_remote.json   # write a show from a typed test day
+python -m pytest                                     # tests
+GUPSHUP_OFFLINE=1 python scripts/write_show.py       # replay from cache only, no spend
+```
+
+## Project layout
+
+```
+gupshup/
+  sarvam.py     API client: Saaras, chat models, TTS; disk cache and usage log
+  facts.py      voice note -> facts and quotes
+  show.py       segment writer, judge, code checks, fact check
+  audio.py      cast, deliveries, emotion tags, joining clips
+  pipeline.py   notes -> facts -> script -> audio
+  app.py, db.py web app and database
+data/           typed test days and the joke bank
+scripts/        command-line tools for testing
 ```
