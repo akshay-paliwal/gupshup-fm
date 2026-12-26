@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import select
 
-from . import sarvam
+from . import history, sarvam
 from .db import VAR_DIR, Episode, Fact, Group, Member, Session, VoiceNote
 from .facts import extract_facts
 from .pipeline import make_script, render_audio
@@ -180,11 +180,16 @@ def make_episode(slug: str, body: EpisodeRequest):
                   "quote": f.quote, "mood": f.mood, "topic": f.topic}
                  for i, f in enumerate(rows, 1)]
         names = {m.name: m.spoken_name for m in members.values()}
-        # History and silence reminders are added on Dec 26-27; until then they are empty.
+        fmap = {f"F{i}": f for i, f in enumerate(rows, 1)}
+        # Silence reminders arrive on Dec 27; until then nobody is marked quiet.
         try:
-            lines, report = make_script(today, [], [], day.isoformat(), names, set(names))
+            recalls, hmap = history.prepare(s, group, day, today, fmap)
+            lines, report = make_script(today, recalls, [], day.isoformat(), names, set(names))
         except sarvam.SarvamError as e:
+            s.rollback()
             raise HTTPException(502, f"Writing the episode failed: {e}")
+        report["history"] = recalls
+        report["aired_threads"] = history.record_aired(s, day, lines, hmap)
         episode = Episode(group_id=group.id, day=day, script=lines, report=report)
         if body.audio:
             try:

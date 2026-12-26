@@ -1,0 +1,55 @@
+import datetime as dt
+
+from gupshup.history import choose_recalls, recall_text
+
+MON, THU = dt.date(2026, 12, 21), dt.date(2026, 12, 24)
+
+
+def thread(**kw):
+    base = {"id": 1, "kind": "recurring", "started_on": MON, "due_on": None, "last_aired_on": None,
+            "days": 1, "linked_today": False, "closed": False}
+    return {**base, **kw}
+
+
+def test_running_joke_text_has_exact_count():
+    text = recall_text("recurring", "Chhotu's ball goes into Sharma ji's house", "Chhotu", MON, THU,
+                       days=3, linked_today=True, first_fact="...")
+    assert "3 different days, counting today" in text
+
+
+def test_promise_text_says_when():
+    text = recall_text("promise", "", "Papa", MON, THU, days=1, linked_today=False,
+                       first_fact="Papa will walk every day.")
+    assert text == "On Monday (3 days ago), Papa promised: Papa will walk every day."
+
+
+def test_threads_that_continued_today_come_first_most_repeated_first():
+    picked = choose_recalls([thread(id=1, linked_today=True, days=2),
+                             thread(id=2, linked_today=True, days=4),
+                             thread(id=3, kind="promise", started_on=MON)], THU)
+    assert [t["id"] for t in picked] == [2, 1, 3]
+
+
+def test_promise_waits_until_due_and_rests_after_airing():
+    not_due = thread(kind="promise", started_on=dt.date(2026, 12, 23))           # 1 day old, no date
+    aired = thread(id=2, kind="promise", last_aired_on=dt.date(2026, 12, 23))    # aired yesterday
+    due = thread(id=3, kind="promise", due_on=THU)
+    assert [t["id"] for t in choose_recalls([not_due, aired, due], THU)] == [3]
+
+
+def test_todays_new_threads_and_closed_threads_are_not_history():
+    picked = choose_recalls([thread(id=1, started_on=THU, linked_today=True),
+                             thread(id=2, closed=True, linked_today=True)], THU)
+    assert picked == []
+
+
+def test_at_most_three_recalls():
+    many = [thread(id=i, linked_today=True, days=2) for i in range(6)]
+    assert len(choose_recalls(many, THU)) == 3
+
+
+def test_similar_titles():
+    from gupshup.history import similar_titles
+    assert similar_titles("Chhotu's cricket ball goes into Sharma ji's house",
+                          "Chhotu's ball going into Sharma ji's house again")
+    assert not similar_titles("Chhotu's cricket ball goes into Sharma ji's house", "Riya's upcoming interview")

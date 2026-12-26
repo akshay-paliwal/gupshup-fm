@@ -4,8 +4,8 @@ import datetime as dt
 import os
 from pathlib import Path
 
-from sqlalchemy import (JSON, Boolean, Date, DateTime, ForeignKey, String, Text, create_engine,
-                        func)
+from sqlalchemy import (JSON, Boolean, Date, DateTime, ForeignKey, String, Text, UniqueConstraint,
+                        create_engine, func)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
 from . import sarvam
@@ -81,6 +81,33 @@ class Episode(Base):
     report: Mapped[dict] = mapped_column(JSON)
     audio_path: Mapped[str | None] = mapped_column(String(200), nullable=True)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class Thread(Base):
+    """Something the show remembers: a promise, a story to follow up, or a running joke.
+    Its count is the number of different days with linked facts, so it is always exact."""
+    __tablename__ = "threads"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    group_id: Mapped[int] = mapped_column(ForeignKey("groups.id"))
+    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"))
+    kind: Mapped[str] = mapped_column(String(12))       # promise | story (becomes a running joke at 2 days)
+    title: Mapped[str] = mapped_column(Text)            # English, e.g. "Chhotu's ball goes into Sharma ji's house"
+    started_on: Mapped[dt.date] = mapped_column(Date)
+    due_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)  # promises: when to follow up
+    closed: Mapped[bool] = mapped_column(Boolean, default=False)
+    last_aired_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    member: Mapped[Member] = relationship()
+    links: Mapped[list["ThreadFact"]] = relationship(back_populates="thread", cascade="all, delete-orphan")
+
+
+class ThreadFact(Base):
+    __tablename__ = "thread_facts"
+    __table_args__ = (UniqueConstraint("thread_id", "fact_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    thread_id: Mapped[int] = mapped_column(ForeignKey("threads.id", ondelete="CASCADE"))
+    fact_id: Mapped[int] = mapped_column(ForeignKey("facts.id", ondelete="CASCADE"))
+    day: Mapped[dt.date] = mapped_column(Date)
+    thread: Mapped[Thread] = relationship(back_populates="links")
 
 
 Base.metadata.create_all(engine)
