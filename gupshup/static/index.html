@@ -5,51 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gupshup FM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fff8ef; --card: #ffffff; --ink: #2b1d14; --muted: #7a6a5d; --line: #eadfce;
-    --accent: #e4572e; --accent-ink: #ffffff; --soft: #fdeee2; --on-air: #d62828;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #1b1410; --card: #261c16; --ink: #f6ece2; --muted: #b9a797; --line: #3a2c22;
-      --accent: #ff7a50; --accent-ink: #1b1410; --soft: #33241b; --on-air: #ff5a5a;
-    }
+    --bg: #060608; --card: #121219; --card-2: #1b1b26; --line: #24243a;
+    --ink: #eef0ff; --muted: #9aa0c8; --accent: #7c5cff; --accent-ink: #ffffff;
+    --on-air: #ff3b6b; --quote: #ffb84d; --mummy: #ff5c8a; --ok: #6ee7b7;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 24px 16px 64px; }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 16px 64px; }
   h1 { font-family: "Baloo 2", sans-serif; font-size: 40px; line-height: 1; margin: 0; }
   h1 span { color: var(--accent); }
-  h2 { font-family: "Baloo 2", sans-serif; font-size: 22px; margin: 0 0 12px; }
-  .tag { color: var(--muted); margin: 6px 0 24px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+  h2 { font-family: "Baloo 2", sans-serif; font-size: 21px; margin: 0 0 10px; }
+  .tag { color: var(--muted); margin: 6px 0 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  input, select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
-    border-radius: 10px; padding: 10px 12px; min-width: 0; }
-  textarea { width: 100%; min-height: 70px; resize: vertical; }
+  input, select, textarea { font: inherit; color: var(--ink); background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  input::placeholder, textarea::placeholder { color: #6b6f93; }
+  textarea { width: 100%; min-height: 70px; resize: vertical; margin: 10px 0 8px; }
   input { flex: 1 1 140px; }
   button { font: 600 15px Inter, sans-serif; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer;
     background: var(--accent); color: var(--accent-ink); }
-  button.ghost { background: var(--soft); color: var(--ink); }
-  button:disabled { opacity: .5; cursor: wait; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 500; }
-  .chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button.ghost { background: var(--card-2); color: var(--ink); border: 1px solid var(--line); }
+  button:disabled { opacity: .55; cursor: wait; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .err { color: var(--mummy); font-size: 14px; min-height: 1em; margin-top: 8px; }
+
+  .station { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .share { font-size: 13px; color: var(--muted); word-break: break-all; }
+  .copy { padding: 4px 12px; font-size: 13px; }
+
+  .onair { display: inline-flex; align-items: center; gap: 6px; font: 700 11px Inter; letter-spacing: .12em;
+    padding: 4px 10px; border-radius: 7px; background: var(--on-air); color: #fff; margin-bottom: 12px; }
+  .onair.off { background: var(--card-2); color: var(--muted); }
+  .onair .dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pulse 1.6s infinite; }
+  .onair.off .dot { animation: none; background: var(--muted); }
+  @keyframes pulse { 50% { opacity: .3; } }
+  audio { width: 100%; margin: 4px 0 12px; }
+  .script p { margin: 0 0 9px; font-size: 15px; }
+  .who { display: inline-block; min-width: 76px; font: 600 11px Inter; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--muted); }
+  .who.quote, .line.quote { color: var(--quote); }
+  .who.mummy, .line.mummy { color: var(--mummy); }
+  .empty { color: var(--muted); padding: 6px 0 12px; }
+  .ep-actions { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .older { margin-top: 10px; }
+  .older .ep { padding: 10px 0; border-top: 1px solid var(--line); }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: var(--card-2); color: var(--ink); border: 1.5px solid transparent; border-radius: 999px;
+    padding: 6px 14px; font-weight: 500; }
+  .chip.sent::after { content: " ✓"; color: var(--ok); }
+  .chip.me { border-color: var(--accent); background: #241d4d; }
+
   .rec { width: 100%; padding: 16px; font-size: 17px; }
   .rec.live { background: var(--on-air); }
-  .muted { color: var(--muted); font-size: 14px; }
-  .note { padding: 10px 0; border-top: 1px solid var(--line); }
+  .note { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .note:first-child { border-top: 0; }
-  .script p { margin: 0 0 10px; }
-  .who { display: inline-block; min-width: 92px; font-size: 12px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: .04em; color: var(--muted); }
-  .who.quote { color: var(--accent); }
-  .who.mummy { color: var(--on-air); }
-  audio { width: 100%; margin: 8px 0 12px; }
-  .err { color: var(--on-air); font-size: 14px; min-height: 1em; margin-top: 8px; }
-  .share { word-break: break-all; }
 </style>
 </head>
 <body>
@@ -68,15 +84,37 @@
 
   <div id="station" hidden>
     <section class="card">
-      <h2 id="stationName"></h2>
-      <p class="muted share">Share this link with your group: <span id="shareLink"></span></p>
+      <div class="station">
+        <h2 id="stationName" style="margin:0"></h2>
+        <button class="ghost copy" id="copyLink">Copy invite link</button>
+      </div>
+      <p class="share" id="shareLink"></p>
     </section>
 
     <section class="card">
-      <h2>Who are you?</h2>
+      <div id="onair" class="onair off"><span class="dot"></span><span id="onairText">OFF AIR</span></div>
+      <h2>Tonight's show</h2>
+      <div id="latest"></div>
+      <div class="ep-actions">
+        <div class="row">
+          <button id="makeEp">Make today's episode</button>
+          <label class="muted"><input type="checkbox" id="withAudio"> with voices</label>
+        </div>
+        <p class="muted" style="margin:8px 0 0">Writing takes about a minute. Voices take a little longer.</p>
+        <div class="err" id="epErr"></div>
+      </div>
+      <details class="older" id="olderWrap" hidden>
+        <summary>Earlier episodes</summary>
+        <div id="older"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Who's on air today</h2>
+      <p class="muted" style="margin:-4px 0 10px">Tap your name. ✓ means they've sent today's note.</p>
       <div class="chips" id="memberChips"></div>
-      <details>
-        <summary class="muted">Add a member</summary>
+      <details style="margin-top:12px">
+        <summary>Add a member</summary>
         <div class="row" style="margin-top:10px">
           <input id="mName" placeholder="Name (Papa)" maxlength="40">
           <input id="mSpoken" placeholder="As the host says it (पापा)" maxlength="40">
@@ -87,26 +125,15 @@
     </section>
 
     <section class="card">
-      <h2>Today's voice note</h2>
+      <h2>Your note for today</h2>
       <button id="recBtn" class="rec">● Record (up to 25 seconds)</button>
       <details style="margin-top:12px">
-        <summary class="muted">Or type it instead</summary>
+        <summary>Or type it instead</summary>
         <textarea id="typed" placeholder="आज क्या हुआ?" maxlength="600"></textarea>
         <button id="sendTyped" class="ghost">Send</button>
       </details>
       <div class="err" id="noteErr"></div>
-      <div id="notes" style="margin-top:12px"></div>
-    </section>
-
-    <section class="card">
-      <h2>Tonight's episode</h2>
-      <div class="row">
-        <button id="makeEp">Make today's episode</button>
-        <label class="muted"><input type="checkbox" id="withAudio"> with voices</label>
-      </div>
-      <p class="muted">Writing takes about a minute. Voices take a little longer.</p>
-      <div class="err" id="epErr"></div>
-      <div id="episodes"></div>
+      <div id="notes" style="margin-top:8px"></div>
     </section>
   </div>
 </main>
@@ -114,6 +141,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const slug = new URLSearchParams(location.search).get("g");
+const inviteLink = `${location.origin}/?g=${slug}`;
 let me = null, state = null;
 try { me = JSON.parse(localStorage.getItem("gupshup-me-" + slug)); } catch (e) {}
 
@@ -125,37 +153,56 @@ async function api(path, opts = {}) {
 }
 const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function setMe(id) { me = id; try { localStorage.setItem("gupshup-me-" + slug, id); } catch (e) {} }
+
+function renderEpisode(e) {
+  const lines = e.script.map(l => {
+    const isQuote = l.kind === "quote", isMummy = !isQuote && l.speaker.toLowerCase() === "mummy";
+    const cls = isQuote ? "quote" : isMummy ? "mummy" : "";
+    const who = isQuote ? l.speaker : isMummy ? "Mummy" : "Host";
+    return `<p><span class="who ${cls}">${esc(who)}</span><span class="line ${cls}">${esc(l.text)}</span></p>`;
+  }).join("");
+  const audio = e.has_audio ? `<audio controls preload="none" src="/api/episodes/${e.id}/audio"></audio>` : "";
+  return `${audio}<div class="script">${lines}</div>`;
+}
 
 async function load() {
   state = await api(`/api/groups/${slug}`);
   $("stationName").textContent = state.name;
-  $("shareLink").textContent = location.href;
+  $("shareLink").textContent = inviteLink;
+
+  const [latest, ...older] = state.episodes;
+  const live = latest && latest.day === state.day;
+  $("onair").className = "onair" + (live ? "" : " off");
+  $("onairText").textContent = live ? "ON AIR" : "OFF AIR";
+  $("latest").innerHTML = latest
+    ? `<p class="muted" style="margin:-4px 0 8px">${live ? "Today's episode" : "Last episode · " + latest.day}</p>${renderEpisode(latest)}`
+    : '<p class="empty">No episode yet. Once people send their notes, make today\'s show below.</p>';
+  $("olderWrap").hidden = !older.length;
+  $("older").innerHTML = older.map(e => `<div class="ep"><strong>${e.day}</strong>${renderEpisode(e)}</div>`).join("");
+
+  const sent = new Set(state.notes.map(n => n.member));
   $("memberChips").innerHTML = "";
   for (const m of state.members) {
     const b = document.createElement("button");
-    b.className = "chip" + (me === m.id ? " on" : "");
-    b.textContent = m.name;
-    b.onclick = () => { me = m.id; try { localStorage.setItem("gupshup-me-" + slug, m.id); } catch (e) {} load(); };
+    b.className = "chip" + (sent.has(m.name) ? " sent" : "") + (me === m.id ? " me" : "");
+    b.textContent = m.name + (me === m.id ? " (you)" : "");
+    b.onclick = () => { setMe(m.id); load(); };
     $("memberChips").append(b);
   }
   if (!state.members.length) $("memberChips").innerHTML = '<span class="muted">Add the first member below.</span>';
+
   $("notes").innerHTML = state.notes.map(n =>
-    `<div class="note"><strong>${esc(n.member)}</strong> <span class="muted">${n.has_audio ? "voice note" : "typed"}</span><br>${esc(n.transcript)}</div>`).join("")
+    `<div class="note"><strong>${esc(n.member)}</strong> <span class="muted">· ${n.has_audio ? "voice note" : "typed"}</span><br>${esc(n.transcript)}</div>`).join("")
     || '<p class="muted">No notes yet today.</p>';
-  $("episodes").innerHTML = state.episodes.map(renderEpisode).join("");
 }
 
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-
-function renderEpisode(e) {
-  const lines = e.script.map(l => {
-    const cls = l.kind === "quote" ? "quote" : (l.speaker.toLowerCase() === "mummy" ? "mummy" : "");
-    const who = l.kind === "quote" ? l.speaker : (l.speaker.toLowerCase() === "mummy" ? "Mummy" : "Host");
-    return `<p><span class="who ${cls}">${esc(who)}</span>${esc(l.text)}</p>`;
-  }).join("");
-  const audio = e.has_audio ? `<audio controls src="/api/episodes/${e.id}/audio"></audio>` : "";
-  return `<div class="note"><strong>${e.day}</strong>${audio}<div class="script">${lines}</div></div>`;
-}
+$("copyLink").onclick = async () => {
+  try { await navigator.clipboard.writeText(inviteLink); $("copyLink").textContent = "Copied!"; }
+  catch (e) { $("copyLink").textContent = "Copy failed"; }
+  setTimeout(() => $("copyLink").textContent = "Copy invite link", 1500);
+};
 
 $("createGroup").onclick = async () => {
   const name = $("groupName").value.trim();
@@ -169,13 +216,13 @@ $("addMember").onclick = async () => {
   if (!name) return;
   try {
     const { id } = await post(`/api/groups/${slug}/members`, { name, spoken_name: $("mSpoken").value.trim(), gender: $("mGender").value });
-    me = id; try { localStorage.setItem("gupshup-me-" + slug, id); } catch (e) {}
+    setMe(id);
     $("mName").value = $("mSpoken").value = "";
     load();
   } catch (e) { $("noteErr").textContent = e.message; }
 };
 
-function needMe() { if (!me) { $("noteErr").textContent = "Pick who you are first."; return false; } $("noteErr").textContent = ""; return true; }
+function needMe() { if (!me) { $("noteErr").textContent = "Tap your name under \"Who's on air today\" first."; return false; } $("noteErr").textContent = ""; return true; }
 
 $("sendTyped").onclick = async () => {
   if (!needMe() || !$("typed").value.trim()) return;

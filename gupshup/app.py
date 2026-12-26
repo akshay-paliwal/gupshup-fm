@@ -26,6 +26,15 @@ MAX_NOTE_BYTES = 2_000_000  # a 25-second browser recording is far smaller than 
 app = FastAPI(title="Gupshup FM")
 
 
+@app.middleware("http")
+async def always_fresh_page(request, call_next):
+    """Browsers must re-check the page on every visit, so nobody sees a stale version."""
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 class NewGroup(BaseModel):
     name: str
 
