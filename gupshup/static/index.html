@@ -91,6 +91,30 @@
       <p class="share" id="shareLink"></p>
     </section>
 
+
+
+    <section class="card">
+      <h2>Your note for today</h2>
+      <p class="muted" style="margin:-4px 0 10px">Who are you? Tap your name. ✓ means they've sent today's note.</p>
+      <div class="chips" id="memberChips"></div>
+      <details style="margin:10px 0 14px">
+        <summary>Add a member</summary>
+        <div class="row" style="margin-top:10px">
+          <input id="mName" placeholder="Name (Papa)" maxlength="40">
+          <input id="mSpoken" placeholder="As the host says it (पापा)" maxlength="40">
+          <select id="mGender"><option value="male">Male voice</option><option value="female">Female voice</option></select>
+          <button id="addMember" class="ghost">Add</button>
+        </div>
+      </details>
+      <button id="recBtn" class="rec">● Record (up to 25 seconds)</button>
+      <details style="margin-top:12px">
+        <summary>Or type it instead</summary>
+        <textarea id="typed" placeholder="आज क्या हुआ?" maxlength="600"></textarea>
+        <button id="sendTyped" class="ghost">Send</button>
+      </details>
+      <div class="err" id="noteErr"></div>
+      <div id="notes" style="margin-top:8px"></div>
+    </section>
     <section class="card">
       <div id="onair" class="onair off"><span class="dot"></span><span id="onairText">OFF AIR</span></div>
       <h2>Tonight's show</h2>
@@ -107,33 +131,6 @@
         <summary>Earlier episodes</summary>
         <div id="older"></div>
       </details>
-    </section>
-
-    <section class="card">
-      <h2>Who's on air today</h2>
-      <p class="muted" style="margin:-4px 0 10px">Tap your name. ✓ means they've sent today's note.</p>
-      <div class="chips" id="memberChips"></div>
-      <details style="margin-top:12px">
-        <summary>Add a member</summary>
-        <div class="row" style="margin-top:10px">
-          <input id="mName" placeholder="Name (Papa)" maxlength="40">
-          <input id="mSpoken" placeholder="As the host says it (पापा)" maxlength="40">
-          <select id="mGender"><option value="male">Male voice</option><option value="female">Female voice</option></select>
-          <button id="addMember" class="ghost">Add</button>
-        </div>
-      </details>
-    </section>
-
-    <section class="card">
-      <h2>Your note for today</h2>
-      <button id="recBtn" class="rec">● Record (up to 25 seconds)</button>
-      <details style="margin-top:12px">
-        <summary>Or type it instead</summary>
-        <textarea id="typed" placeholder="आज क्या हुआ?" maxlength="600"></textarea>
-        <button id="sendTyped" class="ghost">Send</button>
-      </details>
-      <div class="err" id="noteErr"></div>
-      <div id="notes" style="margin-top:8px"></div>
     </section>
   </div>
 </main>
@@ -222,7 +219,7 @@ $("addMember").onclick = async () => {
   } catch (e) { $("noteErr").textContent = e.message; }
 };
 
-function needMe() { if (!me) { $("noteErr").textContent = "Tap your name under \"Who's on air today\" first."; return false; } $("noteErr").textContent = ""; return true; }
+function needMe() { if (!me) { $("noteErr").textContent = "Tap your name first."; return false; } $("noteErr").textContent = ""; return true; }
 
 $("sendTyped").onclick = async () => {
   if (!needMe() || !$("typed").value.trim()) return;
