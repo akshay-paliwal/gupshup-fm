@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gupshup FM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&family=Bungee&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&family=Bungee&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #060608; --card: #121219; --card-2: #1b1b26; --line: #24243a;
@@ -67,23 +67,39 @@
   .note { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .note:first-child { border-top: 0; }
 
-  .memory h3 { font: 600 13px Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-    margin: 18px 0 10px; }
-  .scores { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-  .score { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
-  .score .icons { font-size: 15px; letter-spacing: 2px; min-height: 20px; }
-  .score .num { font: 40px Bungee, "Baloo 2", sans-serif; color: var(--quote); line-height: 1.1; }
-  .score .num small { font: 600 12px Inter; color: var(--muted); letter-spacing: .08em; margin-left: 4px; }
-  .score .t { font-size: 14px; margin-top: 4px; }
-  .score .l, .vaada .l, .soon .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
-  .vaada, .soon { display: flex; gap: 12px; align-items: center; background: var(--card-2); border: 1px solid var(--line);
-    border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-  .vaada .day, .soon .day { flex: 0 0 64px; text-align: center; font: 15px Bungee, sans-serif; color: var(--accent); }
-  .vaada .body, .soon .body { flex: 1; min-width: 0; font-size: 14px; }
-  .who-tag { font: 600 11px Inter; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .stamp { flex: 0 0 auto; font: 700 11px Inter; letter-spacing: .1em; padding: 4px 8px; border: 2px solid currentColor;
-    border-radius: 6px; transform: rotate(-6deg); color: var(--mummy); white-space: nowrap; }
-  .stamp.kept { color: var(--ok); } .stamp.fresh { color: var(--quote); } .stamp.closed { color: var(--accent); }
+  .board { position: relative; margin-top: 14px; padding: 26px 12px 18px; border-radius: 14px;
+    background-color: #2b2018;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.5px),
+                      radial-gradient(rgba(0,0,0,.35) 1px, transparent 1.5px);
+    background-size: 14px 14px, 9px 9px; background-position: 0 0, 5px 7px;
+    box-shadow: inset 0 0 0 6px #1d150f, inset 0 0 30px rgba(0,0,0,.6);
+    display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: flex-start; gap: 22px 10px; }
+  .sticky { position: relative; width: var(--w); min-height: 140px; padding: 22px 14px 14px; color: #1d1a16;
+    font-family: Kalam, "Patrick Hand", cursive; font-size: 16px; line-height: 1.25;
+    box-shadow: 0 10px 18px rgba(0,0,0,.45), 0 2px 0 rgba(0,0,0,.15);
+    transform: rotate(var(--tilt)) translateY(var(--drop)); transition: transform .2s, box-shadow .2s; }
+  .sticky:hover { transform: rotate(0deg) translateY(-4px) scale(1.04); z-index: 2; box-shadow: 0 16px 26px rgba(0,0,0,.5); }
+  .sticky::before { content: ""; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px;
+    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #c1121f 60%, #6d0b12);
+    box-shadow: 0 3px 4px rgba(0,0,0,.5); }
+  .sticky.score { background: #ffd166; } .sticky.promise { background: #ffafc5; } .sticky.soon { background: #9fd8f0; }
+  .sticky.promise::before { background: radial-gradient(circle at 35% 35%, #b9a8ff, #5b3fe0 60%, #2b1b80); }
+  .sticky.soon::before { background: radial-gradient(circle at 35% 35%, #9df5c8, #149a5e 60%, #0b4d30); }
+  .sticky .label { font: 700 10px Inter, sans-serif; letter-spacing: .1em; opacity: .6; margin-bottom: 6px; }
+  .sticky .num { font: 42px Bungee, sans-serif; line-height: 1; }
+  .sticky .num small { font: 700 11px Inter, sans-serif; letter-spacing: .1em; margin-left: 4px; }
+  .sticky .icons { font-size: 14px; letter-spacing: 2px; margin: 4px 0; }
+  .sticky .title { font-weight: 700; margin: 4px 0; }
+  .sticky .line { font-size: 14px; opacity: .8; }
+  .sticky .who { font: 700 10px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .sticky .day { font: 18px Bungee, sans-serif; color: #5b3fe0; }
+  .sticky .stamp { position: absolute; right: 8px; bottom: 10px; font: 700 10px Inter, sans-serif; letter-spacing: .1em;
+    padding: 3px 6px; border: 2px solid currentColor; border-radius: 5px; transform: rotate(-12deg);
+    color: #c1121f; background: rgba(255,255,255,.35); white-space: nowrap; }
+  .sticky .stamp.kept { color: #0b7a4b; } .sticky .stamp.fresh { color: #a15c00; } .sticky .stamp.closed { color: #4b2fd0; }
+  .sticky.promise { padding-bottom: 40px; }
+  .board .empty { color: #d9c9b8; font-family: Kalam, cursive; font-size: 17px; text-align: center; padding: 10px; }
+  @media (max-width: 420px) { .sticky { width: calc(50% - 10px) !important; min-height: 130px; font-size: 15px; } }
 </style>
 </head>
 <body>
@@ -152,7 +168,7 @@
     </section>
 
     <section class="card memory">
-      <h2>📁 Ghar Ka Record Room</h2>
+      <h2>📌 Ghar Ka Notice Board</h2>
       <p class="muted" style="margin:-6px 0 0">Hum kuch nahi bhoolte. Station sabka hisaab rakhta hai.</p>
       <div id="memory"></div>
     </section>
@@ -190,23 +206,29 @@ function renderEpisode(e) {
   return `${audio}<div class="script">${lines}</div>`;
 }
 
+function hash(text) { let h = 7; for (const ch of text) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); }
+
 function renderMemory(cards) {
-  if (!cards.length) return '<p class="empty">Record room abhi khaali hai. Do-teen din gupshup karo, phir yahan sabke kaarname dikhenge 😏</p>';
-  const by = (sec) => cards.filter(c => c.section === sec);
+  if (!cards.length) return '<div class="board"><p class="empty">Board abhi khaali hai. Do-teen din gupshup karo, phir yahan sabke kaarname pin honge 📌</p></div>';
   const stampClass = { "KUCH HUA HAI": "kept", "FRESH": "fresh", "CASE CLOSED": "closed" };
-  let out = "";
-  if (by("score").length) out += '<h3>🏏 Scoreboard</h3><div class="scores">' + by("score").map(c => `
-    <div class="score"><div class="icons">${c.icon.repeat(Math.min(c.count, 7))}</div>
-      <div class="num">${c.count}<small>DIN</small></div>
-      <div class="t">${esc(c.title)}</div><div class="l">${esc(c.line)}</div></div>`).join("") + "</div>";
-  if (by("promise").length) out += "<h3>🤞 Vaada Meter</h3>" + by("promise").map(c => `
-    <div class="vaada"><div class="day">${esc(c.headline)}</div>
-      <div class="body"><span class="who-tag">${esc(c.member)} ne kaha tha</span><br>${c.icon} ${esc(c.title)}<div class="l">${esc(c.line)}</div></div>
-      <span class="stamp ${stampClass[c.stamp] || ""}">${esc(c.stamp)}</span></div>`).join("");
-  if (by("soon").length) out += "<h3>📡 Breaking Soon</h3>" + by("soon").map(c => `
-    <div class="soon"><div class="day">${c.icon}</div>
-      <div class="body"><span class="who-tag">${esc(c.member)}</span><br>${esc(c.title)}<div class="l">${esc(c.line)}</div></div></div>`).join("");
-  return out;
+  const notes = cards.map(c => {
+    let inner;
+    if (c.section === "score") inner = `<div class="label">🏏 SCOREBOARD</div>
+      <div class="num">${c.count}<small>DIN</small></div><div class="icons">${c.icon.repeat(Math.min(c.count, 7))}</div>
+      <div class="title">${esc(c.title)}</div><div class="line">${esc(c.line)}</div>`;
+    else if (c.section === "promise") inner = `<div class="label">🤞 VAADA METER</div>
+      <div class="day">${esc(c.headline)}</div><div class="who">${esc(c.member)} ne kaha tha</div>
+      <div class="title">${c.icon} ${esc(c.title)}</div><div class="line">${esc(c.line)}</div>
+      <span class="stamp ${stampClass[c.stamp] || ""}">${esc(c.stamp)}</span>`;
+    else inner = `<div class="label">📡 BREAKING SOON</div><div class="who">${esc(c.member)}</div>
+      <div class="title">${c.icon} ${esc(c.title)}</div><div class="line">${esc(c.line)}</div>`;
+    const h = hash(c.title + c.member);
+    // Same tilt, drop and width every time for the same note, so the board doesn't reshuffle on reload.
+    const tilt = ((h % 11) - 5) * 1.1, drop = (h >> 4) % 26, width = 150 + ((h >> 8) % 46);
+    return { order: (h >> 3) % 997,
+             html: `<div class="sticky ${c.section}" style="--tilt:${tilt}deg;--drop:${drop}px;--w:${width}px">${inner}</div>` };
+  });
+  return '<div class="board">' + notes.sort((a, b) => a.order - b.order).map(n => n.html).join("") + "</div>";
 }
 
 async function load() {
