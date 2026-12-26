@@ -78,8 +78,10 @@ Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi and Odia 
   GLM 5.3 via Sarvam, keeping the jokes, names and dish names intact. Each translation is
   saved, so it's paid for once.
 
-All 10 languages were checked end to end (spoken note → Saaras → facts → translated
-punchline): **10 of 10 passed**. See [docs/languages.md](docs/languages.md).
+All 10 languages were checked end to end (spoken note → Saaras → facts → translated host
+line): Saaras detected the right language **10 of 10** times, and **9 of 10** passed every step.
+The miss is Gujarati, where ગોળ means both "round" and "jaggery" and Sarvam 105B picked the wrong
+one. See [docs/languages.md](docs/languages.md).
 
 Translation needed care: Mayura read "हलवा" (halwa) as "cone" in every mode, and Sarvam
 105B often returned the lines untranslated. GLM translating the whole script with context
@@ -110,7 +112,7 @@ Every check below was run on the real pipeline; the numbers are what came out, n
 | Test | What it checks | Result |
 |---|---|---|
 | **Unit tests** (`python -m pytest`) | The plain-code guards: number check, unnamed subjects, invented quotes, repeated quotes, ids read aloud, recall rules, notice-board statuses, script detection, voice switching, audio joining | **22 of 22 pass** |
-| **Languages** (`scripts/language_check.py`) | For each language: Bulbul speaks a note, Saaras transcribes it on auto-detect, Sarvam 105B extracts the facts, GLM translates a punchline | **10 of 10 languages pass every step** ([results](docs/languages.md)) |
+| **Languages** (`scripts/language_check.py`) | For each language: Bulbul speaks a note, Saaras transcribes it on auto-detect, Sarvam 105B extracts the facts, GLM translates a fixed host line | Language detected **10 of 10**; **9 of 10** pass every step. Gujarati ગોળ ("round" or "jaggery") was read as jaggery ([results](docs/languages.md)) |
 | **Memory over three days** (`scripts/history_check.py`) | A test family where Papa makes a promise on day 1, Chhotu's ball goes next door three days running, and Riya has an interview | Day 3 recalls all three: the running joke with the exact count ("3 different days"), the promise, and the interview follow-up. The written episode uses all three. Same result on repeat runs |
 | **Real recording** | A voice note recorded in Chrome on a laptop mic, through the app | Saaras detected Hindi and transcribed it accurately; Sarvam 105B extracted 6 facts, each with the speaker's exact words, none invented or wrongly held back |
 | **Writer models** (same prompt, same 3 test days) | Which model writes the funniest script that stays true to the facts | **GLM 5.3** clearly funniest; Sarvam 105B accurate but flat; DeepSeek in between. GLM invents details more often, so 105B fact-checks it |
