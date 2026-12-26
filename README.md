@@ -12,6 +12,13 @@ track **Call Family More**.
 
 <p align="center"><img src="docs/main-screen-sketch.png" alt="Sketch of the Gupshup FM main screen" width="720"></p>
 
+## Demo
+
+[![Watch the Gupshup FM demo](https://img.youtube.com/vi/ZzoF0Zu5IVY/hqdefault.jpg)](https://youtu.be/ZzoF0Zu5IVY)
+
+**[Watch the demo on YouTube](https://youtu.be/ZzoF0Zu5IVY)** (86 seconds): three family voice notes go in,
+and the first episode plays with each line lighting up as it's spoken.
+
 ## Why
 
 Group chats fill up with forwards nobody reads, and a call needs everyone free at the same
