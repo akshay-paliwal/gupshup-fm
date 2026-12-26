@@ -396,8 +396,9 @@ def fact_check(lines: list[dict], inputs: dict) -> dict[int, str]:
     if not script:
         return {}
     user = json.dumps({"FACTS": inputs, "SCRIPT": script}, ensure_ascii=False, indent=1)
+    # No reasoning: with it, Sarvam 105B often spends its whole budget thinking and never answers.
     result = sarvam.chat_json(CHECKER_PROMPT, user, CHECKER_SCHEMA, "script_check",
-                              max_tokens=16000, temperature=0.0, reasoning_effort="medium")
+                              max_tokens=8000, temperature=0.0, reasoning_effort=None)
     checkable = {s["line"] for s in script}
     return {v["line"]: f'{v["verdict"]}: {v["reason"]}' for v in result["verdicts"]
             if v["verdict"] in ("unsupported", "nonsense") and v["line"] in checkable}
