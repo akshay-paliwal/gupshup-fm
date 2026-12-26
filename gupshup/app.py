@@ -113,6 +113,7 @@ def get_group(slug: str, day: dt.date | None = None):
                        "has_audio": bool(n.audio_path)} for n in notes],
             "episodes": [{"id": e.id, "day": e.day.isoformat(), "script": e.script,
                           "has_audio": bool(e.audio_path)} for e in episodes],
+            "memory": history.memory_board(s, group, day),
         }
 
 

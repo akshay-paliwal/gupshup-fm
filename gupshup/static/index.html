@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gupshup FM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&family=Bungee&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #060608; --card: #121219; --card-2: #1b1b26; --line: #24243a;
@@ -66,6 +66,24 @@
   .rec.live { background: var(--on-air); }
   .note { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .note:first-child { border-top: 0; }
+
+  .memory h3 { font: 600 13px Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    margin: 18px 0 10px; }
+  .scores { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .score { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .score .icons { font-size: 15px; letter-spacing: 2px; min-height: 20px; }
+  .score .num { font: 40px Bungee, "Baloo 2", sans-serif; color: var(--quote); line-height: 1.1; }
+  .score .num small { font: 600 12px Inter; color: var(--muted); letter-spacing: .08em; margin-left: 4px; }
+  .score .t { font-size: 14px; margin-top: 4px; }
+  .score .l, .vaada .l, .soon .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .vaada, .soon { display: flex; gap: 12px; align-items: center; background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .vaada .day, .soon .day { flex: 0 0 64px; text-align: center; font: 15px Bungee, sans-serif; color: var(--accent); }
+  .vaada .body, .soon .body { flex: 1; min-width: 0; font-size: 14px; }
+  .who-tag { font: 600 11px Inter; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .stamp { flex: 0 0 auto; font: 700 11px Inter; letter-spacing: .1em; padding: 4px 8px; border: 2px solid currentColor;
+    border-radius: 6px; transform: rotate(-6deg); color: var(--mummy); white-space: nowrap; }
+  .stamp.kept { color: var(--ok); } .stamp.fresh { color: var(--quote); } .stamp.closed { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -132,6 +150,12 @@
         <div id="older"></div>
       </details>
     </section>
+
+    <section class="card memory">
+      <h2>📁 Ghar Ka Record Room</h2>
+      <p class="muted" style="margin:-6px 0 0">Hum kuch nahi bhoolte. Station sabka hisaab rakhta hai.</p>
+      <div id="memory"></div>
+    </section>
   </div>
 </main>
 
@@ -166,6 +190,25 @@ function renderEpisode(e) {
   return `${audio}<div class="script">${lines}</div>`;
 }
 
+function renderMemory(cards) {
+  if (!cards.length) return '<p class="empty">Record room abhi khaali hai. Do-teen din gupshup karo, phir yahan sabke kaarname dikhenge 😏</p>';
+  const by = (sec) => cards.filter(c => c.section === sec);
+  const stampClass = { "KUCH HUA HAI": "kept", "FRESH": "fresh", "CASE CLOSED": "closed" };
+  let out = "";
+  if (by("score").length) out += '<h3>🏏 Scoreboard</h3><div class="scores">' + by("score").map(c => `
+    <div class="score"><div class="icons">${c.icon.repeat(Math.min(c.count, 7))}</div>
+      <div class="num">${c.count}<small>DIN</small></div>
+      <div class="t">${esc(c.title)}</div><div class="l">${esc(c.line)}</div></div>`).join("") + "</div>";
+  if (by("promise").length) out += "<h3>🤞 Vaada Meter</h3>" + by("promise").map(c => `
+    <div class="vaada"><div class="day">${esc(c.headline)}</div>
+      <div class="body"><span class="who-tag">${esc(c.member)} ne kaha tha</span><br>${c.icon} ${esc(c.title)}<div class="l">${esc(c.line)}</div></div>
+      <span class="stamp ${stampClass[c.stamp] || ""}">${esc(c.stamp)}</span></div>`).join("");
+  if (by("soon").length) out += "<h3>📡 Breaking Soon</h3>" + by("soon").map(c => `
+    <div class="soon"><div class="day">${c.icon}</div>
+      <div class="body"><span class="who-tag">${esc(c.member)}</span><br>${esc(c.title)}<div class="l">${esc(c.line)}</div></div></div>`).join("");
+  return out;
+}
+
 async function load() {
   state = await api(`/api/groups/${slug}`);
   $("stationName").textContent = state.name;
@@ -196,6 +239,8 @@ async function load() {
     $("memberChips").append(b);
   }
   if (!state.members.length) $("memberChips").innerHTML = '<span class="muted">Add the first member below.</span>';
+
+  $("memory").innerHTML = renderMemory(state.memory || []);
 
   $("notes").innerHTML = state.notes.map(n =>
     `<div class="note"><strong>${esc(n.member)}</strong> <span class="muted">· ${n.has_audio ? "voice note" : "typed"}</span><br>${esc(n.transcript)}</div>`).join("")

@@ -100,6 +100,70 @@ def choose_recalls(threads: list[dict], today: dt.date, limit: int = MAX_RECALLS
     return [t for *_, t in sorted(picked, key=lambda x: x[:2])][:limit]
 
 
+def board_card(kind: str, title: str, member: str, started_on: dt.date, today: dt.date, days: int,
+               acted: bool, closed: bool, last_aired_on: dt.date | None) -> dict:
+    """One card for the Memory board, with its joke status worked out in code (no model call)."""
+    since = (today - started_on).days
+    if kind == "promise":
+        if closed:
+            stamp, line = "CASE CLOSED", "On air ho chuka hai. Ab bachne ka koi rasta nahi. 📻"
+        elif acted:
+            stamp, line = "KUCH HUA HAI", "Vaade pe kuch action hua hai. Poori kahani episode mein. 👀"
+        elif since >= PROMISE_GRACE_DAYS:
+            stamp, line = "PENDING", f"Day {since}. Vaada abhi bhi hawa mein hai. 🎈"
+        else:
+            stamp, line = "FRESH", "Vaada abhi fresh hai. Dekhte hain kitne din chalta hai."
+        return {"section": "promise", "stamp": stamp, "line": line, "title": title, "member": member,
+                "headline": f"Day {since}" if since else "Aaj"}
+    if kind == "recurring" and days >= 2:
+        if last_aired_on and 0 < (today - last_aired_on).days <= REST_DAYS:
+            line = "😴 Aaram pe hai. Agli baar hua toh phir se on air."
+        elif days == 2:
+            line = "Dobara! Ab ye pattern hai."
+        elif days == 3:
+            line = "Hat-trick! 🎩"
+        elif days < 7:
+            line = f"{days} baar. Station ab record rakh raha hai."
+        else:
+            line = f"{days} baar. Ab toh family tradition hai."
+        return {"section": "score", "count": days, "line": line, "title": title, "member": member}
+    line = "Update aa gaya! Episode sun lijiye. 📻" if days >= 2 else "Hum nazar rakhe hue hain. 👀"
+    return {"section": "soon", "line": line, "title": title, "member": member,
+            "headline": "Update!" if days >= 2 else "Stay tuned"}
+
+
+ICONS = [("ball", "⚾"), ("cricket", "🏏"), ("maggi", "🍜"), ("noodle", "🍜"), ("halwa", "🥣"), ("samosa", "🥟"),
+         ("walk", "🚶"), ("gym", "🏋️"), ("alarm", "⏰"), ("snooze", "⏰"), ("lecture", "🎓"), ("interview", "💼"),
+         ("job", "💼"), ("exam", "📚"), ("phone", "📱"), ("remote", "📺"), ("cook", "🍳"), ("roti", "🫓"),
+         ("dal", "🍲"), ("trip", "🧳"), ("train", "🚆"), ("rain", "☔"), ("umbrella", "☂️"), ("dog", "🐕"),
+         ("sleep", "😴"), ("chai", "☕"), ("tea", "☕")]
+
+
+def icon_for(title: str) -> str:
+    lower = title.lower()
+    return next((icon for word, icon in ICONS if word in lower), "📌")
+
+
+def memory_board(session, group, today: dt.date) -> list[dict]:
+    """Every thread worth showing: open ones, plus anything closed in the last week."""
+    names = {m.id: m.name for m in group.members}
+    cards = []
+    for t in session.scalars(select(Thread).where(Thread.group_id == group.id)).all():
+        days = {l.day for l in t.links if l.day <= today}
+        if not days or (t.closed and (t.last_aired_on is None or (today - t.last_aired_on).days > 7)):
+            continue
+        acted = any(d > t.started_on for d in days)
+        card = board_card(t.kind, t.title, names[t.member_id], t.started_on, today, len(days), acted,
+                          t.closed, t.last_aired_on)
+        if t.kind == "followup" or (t.kind == "recurring" and len(days) < 2):
+            card = board_card("followup", t.title, names[t.member_id], t.started_on, today, len(days),
+                              acted, t.closed, t.last_aired_on)
+        card["icon"] = icon_for(t.title)
+        cards.append(card)
+    order = {"score": 0, "promise": 1, "soon": 2}
+    return sorted(cards, key=lambda c: (order[c["section"]], -c.get("count", 0)))
+
+
 # ---------- database and model ----------
 
 def _parse_date(value: str | None) -> dt.date | None:

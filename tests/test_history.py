@@ -53,3 +53,19 @@ def test_similar_titles():
     assert similar_titles("Chhotu's cricket ball goes into Sharma ji's house",
                           "Chhotu's ball going into Sharma ji's house again")
     assert not similar_titles("Chhotu's cricket ball goes into Sharma ji's house", "Riya's upcoming interview")
+
+
+def test_board_cards_get_funny_status_from_the_data():
+    from gupshup.history import board_card
+    score = board_card("recurring", "Chhotu's ball", "Chhotu", MON, THU, days=3, acted=True,
+                       closed=False, last_aired_on=None)
+    assert score["section"] == "score" and score["count"] == 3 and "Hat-trick" in score["line"]
+    pending = board_card("promise", "walk daily", "Papa", MON, THU, days=1, acted=False,
+                         closed=False, last_aired_on=None)
+    assert pending["stamp"] == "PENDING" and "Day 3" in pending["line"]
+    acted = board_card("promise", "walk daily", "Papa", MON, THU, days=2, acted=True,
+                       closed=False, last_aired_on=None)
+    assert acted["stamp"] == "KUCH HUA HAI"
+    resting = board_card("recurring", "Chhotu's ball", "Chhotu", MON, THU, days=4, acted=True,
+                         closed=False, last_aired_on=dt.date(2026, 12, 23))
+    assert "Aaram" in resting["line"]
