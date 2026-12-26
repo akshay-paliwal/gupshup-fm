@@ -37,6 +37,7 @@ def render_audio(lines: list[dict], genders: dict[str, str]) -> bytes:
             burst += 1
         else:
             settings = DELIVERIES[line["delivery"]]
-        clips.append((speak(line["text"], voice_for(line["speaker"], member_voices), settings),
+        gender = genders.get(line["speaker"], "female" if line["speaker"].lower() == "mummy" else "male")
+        clips.append((speak(line["text"], voice_for(line["speaker"], member_voices), settings, gender),
                       settings.pause_before))
     return join_wavs(clips)

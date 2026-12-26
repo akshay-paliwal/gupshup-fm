@@ -65,6 +65,27 @@ flowchart TD
 5. **Voice it.** Each line carries a speaker and a delivery (breaking, excuse, deadpan,
    howler, soft). Code maps those to voices and settings, and joins the clips.
 
+## Languages
+
+Families are spread across languages, so Gupshup FM works in **10 Indian languages**: Hindi,
+Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi and Odia (plus English).
+
+- **Send a note in your own language.** Saaras detects the language on its own, and each
+  person's quote stays in their own words; the host explains it in Hinglish around it.
+- **Quotes are voiced in their own language.** Code detects the script of each line and
+  switches to a voice that speaks it.
+- **Read the episode in your language.** A "Read in" picker translates the script with
+  GLM 5.3 via Sarvam, keeping the jokes, names and dish names intact. Each translation is
+  saved, so it's paid for once.
+
+All 10 languages were checked end to end (spoken note → Saaras → facts → translated
+punchline): **10 of 10 passed**. See [docs/languages.md](docs/languages.md).
+
+Translation needed care: Mayura read "हलवा" (halwa) as "cone" in every mode, and Sarvam
+105B often returned the lines untranslated. GLM translating the whole script with context
+got the jokes right, with a code check that every line really comes back in the target
+script.
+
 ## Engineering decisions
 
 - **Every joke must come from something someone said.** Quotes are inserted by code, word
@@ -103,7 +124,9 @@ loudness.
 | Show writer with checks, judge and fact check | Done |
 | Voice cast and episode audio | Done |
 | Web app: groups, members, record or type notes, make an episode | Done |
-| History: callbacks, promises, running jokes | Building (Dec 26) |
+| 10 Indian languages: notes, voiced quotes, translated scripts | Done |
+| Notice board of running jokes and promises | Done |
+| History: callbacks, promises, running jokes | Done |
 | Silence reminders and Mummy's howler | Building (Dec 27) |
 | Demo family with seven days of history | Building (Dec 27) |
 | Evaluation results | Building (Dec 28) |

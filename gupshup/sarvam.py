@@ -73,13 +73,23 @@ def _check(resp: requests.Response) -> dict:
     return resp.json()
 
 
+AUDIO_TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".webm": "audio/webm", ".ogg": "audio/ogg",
+               ".opus": "audio/opus", ".m4a": "audio/mp4", ".mp4": "audio/mp4", ".aac": "audio/aac",
+               ".flac": "audio/flac", ".amr": "audio/amr"}
+
+
+def _audio_type(path) -> str:
+    """Saaras rejects uploads without a content type, so name it from the file extension."""
+    return AUDIO_TYPES.get(Path(path).suffix.lower(), "application/octet-stream")
+
+
 def transcribe(audio_path: str | Path, mode: str = "codemix", language_code: str = "unknown") -> dict:
     """Return {transcript, language_code, ...} for a voice note under 30 seconds."""
     with open(audio_path, "rb") as f:
         resp = requests.post(
             f"{BASE_URL}/speech-to-text",
             headers=_headers(),
-            files={"file": (Path(audio_path).name, f)},
+            files={"file": (Path(audio_path).name, f, _audio_type(audio_path))},
             data={"model": STT_MODEL, "mode": mode, "language_code": language_code},
             timeout=60,
         )
@@ -129,6 +139,20 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps(result, ensure_ascii=False))
     return result
+
+
+def translate(text: str, target: str, source: str = "hi-IN", mode: str = "modern-colloquial") -> str:
+    """Translate one line with Mayura. Casual spoken style suits a radio script."""
+    body = {"input": text, "source_language_code": source, "target_language_code": target,
+            "model": "mayura:v1", "mode": mode}
+    cached = _cache_path("translate", body, ".json")
+    if cached.exists():
+        return json.loads(cached.read_text())["translated_text"]
+    _spend_allowed("translation")
+    data = _check(requests.post(f"{BASE_URL}/translate", headers=_headers(), json=body, timeout=60))
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_text(json.dumps({"translated_text": data["translated_text"]}, ensure_ascii=False))
+    return data["translated_text"]
 
 
 def tts(text: str, speaker: str, model: str = TTS_MODEL, language_code: str = "hi-IN",

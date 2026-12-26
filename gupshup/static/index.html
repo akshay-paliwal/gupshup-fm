@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gupshup FM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&family=Bungee&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&family=Bungee&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #060608; --card: #121219; --card-2: #1b1b26; --line: #24243a;
@@ -14,7 +14,7 @@
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif; }
   main { max-width: 640px; margin: 0 auto; padding: 28px 16px 64px; }
   h1 { font-family: "Baloo 2", sans-serif; font-size: 40px; line-height: 1; margin: 0; }
   h1 span { color: var(--accent); }
@@ -151,7 +151,10 @@
     </section>
     <section class="card">
       <div id="onair" class="onair off"><span class="dot"></span><span id="onairText">OFF AIR</span></div>
-      <h2>Tonight's show</h2>
+      <div class="station">
+        <h2 style="margin:0 0 10px">Tonight's show</h2>
+        <label class="muted">Read in <select id="readIn"></select></label>
+      </div>
       <div id="latest"></div>
       <div class="ep-actions">
         <div class="row">
@@ -179,7 +182,8 @@
 const $ = (id) => document.getElementById(id);
 const slug = new URLSearchParams(location.search).get("g");
 const inviteLink = `${location.origin}/?g=${slug}`;
-let me = null, state = null;
+let me = null, state = null, readIn = "hi-IN";
+try { readIn = localStorage.getItem("gupshup-lang") || "hi-IN"; } catch (e) {}
 try { me = JSON.parse(localStorage.getItem("gupshup-me-" + slug)); } catch (e) {}
 
 async function api(path, opts = {}) {
@@ -193,12 +197,13 @@ function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function setMe(id) { me = id; try { localStorage.setItem("gupshup-me-" + slug, id); } catch (e) {} }
 
-function renderEpisode(e) {
-  const lines = e.script.map(l => {
+function renderEpisode(e, translated) {
+  const lines = e.script.map((l, i) => {
     const isQuote = l.kind === "quote", isMummy = !isQuote && l.speaker.toLowerCase() === "mummy";
     const cls = isQuote ? "quote" : isMummy ? "mummy" : "";
     const who = isQuote ? l.speaker : isMummy ? "Mummy" : "Host";
-    return `<p><span class="who ${cls}">${esc(who)}</span><span class="line ${cls}">${esc(l.text)}</span></p>`;
+    const text = translated ? translated[i] : l.text;
+    return `<p><span class="who ${cls}">${esc(who)}</span><span class="line ${cls}">${esc(text)}</span></p>`;
   }).join("");
   const audio = e.has_audio
     ? `<audio controls preload="none" src="/api/episodes/${e.id}/audio"></audio>`
@@ -237,11 +242,17 @@ async function load() {
   $("shareLink").textContent = inviteLink;
 
   const [latest, ...older] = state.episodes;
+  let translated = null;
+  if (latest && readIn !== "hi-IN") {
+    $("latest").innerHTML = '<p class="muted">Translating…</p>';
+    try { translated = (await api(`/api/episodes/${latest.id}/translate?lang=${readIn}`)).lines; }
+    catch (e) { $("epErr").textContent = e.message; }
+  }
   const live = latest && latest.day === state.day;
   $("onair").className = "onair" + (live ? "" : " off");
   $("onairText").textContent = live ? "ON AIR" : "OFF AIR";
   $("latest").innerHTML = latest
-    ? `<p class="muted" style="margin:-4px 0 8px">${live ? "Today's episode" : "Last episode · " + latest.day}</p>${renderEpisode(latest)}`
+    ? `<p class="muted" style="margin:-4px 0 8px">${live ? "Today's episode" : "Last episode · " + latest.day}</p>${renderEpisode(latest, translated)}`
     : '<p class="empty">No episode yet. Once people send their notes, make today\'s show below.</p>';
   $("olderWrap").hidden = !older.length;
   $("older").innerHTML = older.map(e => `<div class="ep"><strong>${e.day}</strong>${renderEpisode(e)}</div>`).join("");
@@ -339,6 +350,11 @@ $("makeEp").onclick = async () => {
   catch (e) { $("epErr").textContent = e.message; }
   busy(btn, false, "Make today's episode");
 };
+
+api("/api/languages").then(list => {
+  $("readIn").innerHTML = list.map(l => `<option value="${l.code}"${l.code === readIn ? " selected" : ""}>${l.native}</option>`).join("");
+  $("readIn").onchange = () => { readIn = $("readIn").value; try { localStorage.setItem("gupshup-lang", readIn); } catch (e) {} load(); };
+});
 
 if (slug) { $("station").hidden = false; load().catch(e => { $("station").hidden = true; $("start").hidden = false; $("startErr").textContent = e.message; }); }
 else { $("start").hidden = false; }

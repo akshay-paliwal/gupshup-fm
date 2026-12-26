@@ -11,6 +11,7 @@ import wave
 from dataclasses import dataclass
 
 from . import sarvam
+from .languages import script_language
 
 SAMPLE_RATE = 24000
 
@@ -103,11 +104,25 @@ def prepare_text(text: str, voice: Voice, d: Delivery) -> tuple[str, float | Non
     return TAG.sub("", text).strip(), d.temperature
 
 
-def speak(text: str, voice: Voice, delivery: str | Delivery) -> bytes:
+# Bulbul v3 voices speak every supported language, so they voice quotes in other languages.
+MULTILINGUAL_VOICES = {"male": Voice("bulbul:v3", "aditya"), "female": Voice("bulbul:v3", "ritu")}
+
+
+def voice_in_language(voice: Voice, language: str, gender: str) -> Voice:
+    """The cast's Hindi voices can't read Tamil or Bengali; swap in a multilingual voice."""
+    if language in ("hi-IN", "en-IN") or voice.model == "bulbul:v3":
+        return voice
+    return MULTILINGUAL_VOICES[gender]
+
+
+def speak(text: str, voice: Voice, delivery: str | Delivery, gender: str = "male") -> bytes:
     d = DELIVERIES[delivery] if isinstance(delivery, str) else delivery
+    language = script_language(text)
+    language = "hi-IN" if language == "en-IN" else language  # Hinglish lines read best as Hindi
+    voice = voice_in_language(voice, language, gender)
     text, temperature = prepare_text(text, voice, d)
-    return sarvam.tts(text, speaker=voice.speaker, model=voice.model, pace=d.pace,
-                      pitch=d.pitch, loudness=d.loudness, temperature=temperature,
+    return sarvam.tts(text, speaker=voice.speaker, model=voice.model, language_code=language,
+                      pace=d.pace, pitch=d.pitch, loudness=d.loudness, temperature=temperature,
                       sample_rate=SAMPLE_RATE)
 
 

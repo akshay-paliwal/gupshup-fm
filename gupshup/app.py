@@ -17,6 +17,8 @@ from sqlalchemy import select
 from . import history, sarvam
 from .db import VAR_DIR, Episode, Fact, Group, Member, Session, VoiceNote
 from .facts import extract_facts
+from .languages import LANGUAGES
+from .translate import translate_script
 from .pipeline import make_script, render_audio
 
 AUDIO_DIR = VAR_DIR / "audio"
@@ -224,6 +226,34 @@ def voice_episode(episode_id: int):
         episode.audio_path = str(path)
         s.commit()
         return {"id": episode.id, "has_audio": True}
+
+
+@app.get("/api/languages")
+def languages():
+    return [{"code": c, "name": n, "native": native} for c, (n, native) in LANGUAGES.items()]
+
+
+@app.get("/api/episodes/{episode_id}/translate")
+def translate_episode(episode_id: int, lang: str):
+    """The script in a listener's language. Each translation is stored, so it's paid for once."""
+    if lang not in LANGUAGES:
+        raise HTTPException(400, "Unsupported language")
+    with Session() as s:
+        episode = s.get(Episode, episode_id)
+        if not episode:
+            raise HTTPException(404, "No such episode")
+        saved = (episode.report or {}).get("translations", {})
+        if lang == "hi-IN":
+            return {"lang": lang, "lines": [l["text"] for l in episode.script]}
+        if lang not in saved:
+            try:
+                lines = translate_script([l["text"] for l in episode.script], lang)
+            except sarvam.SarvamError as e:
+                raise HTTPException(502, f"Translation failed: {e}")
+            episode.report = {**(episode.report or {}), "translations": {**saved, lang: lines}}
+            s.commit()
+            saved = episode.report["translations"]
+        return {"lang": lang, "lines": saved[lang]}
 
 
 @app.get("/api/episodes/{episode_id}/audio")
