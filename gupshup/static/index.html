@@ -160,7 +160,9 @@ function renderEpisode(e) {
     const who = isQuote ? l.speaker : isMummy ? "Mummy" : "Host";
     return `<p><span class="who ${cls}">${esc(who)}</span><span class="line ${cls}">${esc(l.text)}</span></p>`;
   }).join("");
-  const audio = e.has_audio ? `<audio controls preload="none" src="/api/episodes/${e.id}/audio"></audio>` : "";
+  const audio = e.has_audio
+    ? `<audio controls preload="none" src="/api/episodes/${e.id}/audio"></audio>`
+    : `<button class="ghost voice-btn" data-id="${e.id}" style="margin:2px 0 12px">🔊 Voice this episode</button>`;
   return `${audio}<div class="script">${lines}</div>`;
 }
 
@@ -178,6 +180,11 @@ async function load() {
     : '<p class="empty">No episode yet. Once people send their notes, make today\'s show below.</p>';
   $("olderWrap").hidden = !older.length;
   $("older").innerHTML = older.map(e => `<div class="ep"><strong>${e.day}</strong>${renderEpisode(e)}</div>`).join("");
+  document.querySelectorAll(".voice-btn").forEach(btn => btn.onclick = async () => {
+    busy(btn, true, "The cast is recording…"); $("epErr").textContent = "";
+    try { await api(`/api/episodes/${btn.dataset.id}/audio`, { method: "POST" }); load(); }
+    catch (e) { $("epErr").textContent = e.message; busy(btn, false, "🔊 Voice this episode"); }
+  });
 
   const sent = new Set(state.notes.map(n => n.member));
   $("memberChips").innerHTML = "";

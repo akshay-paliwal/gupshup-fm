@@ -199,6 +199,27 @@ def make_episode(slug: str, body: EpisodeRequest):
         return {"id": episode.id, "script": lines, "has_audio": bool(episode.audio_path)}
 
 
+@app.post("/api/episodes/{episode_id}/audio")
+def voice_episode(episode_id: int):
+    """Voice an episode whose script already exists, so the script is never paid for twice."""
+    with Session() as s:
+        episode = s.get(Episode, episode_id)
+        if not episode:
+            raise HTTPException(404, "No such episode")
+        if episode.audio_path:
+            return {"id": episode.id, "has_audio": True}
+        group = s.get(Group, episode.group_id)
+        try:
+            wav = render_audio(episode.script, {m.name: m.gender for m in group.members})
+        except sarvam.SarvamError as e:
+            raise HTTPException(502, f"Voicing the episode failed: {e}")
+        path = AUDIO_DIR / f"episode-{group.id}-{episode.day.isoformat()}-{secrets.token_hex(4)}.wav"
+        path.write_bytes(wav)
+        episode.audio_path = str(path)
+        s.commit()
+        return {"id": episode.id, "has_audio": True}
+
+
 @app.get("/api/episodes/{episode_id}/audio")
 def episode_audio(episode_id: int):
     with Session() as s:
