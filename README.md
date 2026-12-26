@@ -103,6 +103,40 @@ script.
 - **Spend is measured, not guessed.** Every API response is cached on disk, token use is
   logged per call, and an offline mode refuses any request that isn't already cached.
 
+## Testing
+
+Every check below was run on the real pipeline; the numbers are what came out, not targets.
+
+| Test | What it checks | Result |
+|---|---|---|
+| **Unit tests** (`python -m pytest`) | The plain-code guards: number check, unnamed subjects, invented quotes, repeated quotes, ids read aloud, recall rules, notice-board statuses, script detection, voice switching, audio joining | **22 of 22 pass** |
+| **Languages** (`scripts/language_check.py`) | For each language: Bulbul speaks a note, Saaras transcribes it on auto-detect, Sarvam 105B extracts the facts, GLM translates a punchline | **10 of 10 languages pass every step** ([results](docs/languages.md)) |
+| **Memory over three days** (`scripts/history_check.py`) | A test family where Papa makes a promise on day 1, Chhotu's ball goes next door three days running, and Riya has an interview | Day 3 recalls all three: the running joke with the exact count ("3 different days"), the promise, and the interview follow-up. The written episode uses all three. Same result on repeat runs |
+| **Real recording** | A voice note recorded in Chrome on a laptop mic, through the app | Saaras detected Hindi and transcribed it accurately; Sarvam 105B extracted 6 facts, each with the speaker's exact words, none invented or wrongly held back |
+| **Writer models** (same prompt, same 3 test days) | Which model writes the funniest script that stays true to the facts | **GLM 5.3** clearly funniest; Sarvam 105B accurate but flat; DeepSeek in between. GLM invents details more often, so 105B fact-checks it |
+| **Translation** (4 approaches on the same lines) | Whether jokes, names and dish names survive translation | Mayura read "हलवा" (halwa) as "cone" in every mode; Sarvam Translate changed meanings; Sarvam 105B often returned lines untranslated; **GLM with the whole script as context** kept the jokes |
+| **Six typed test days** (`data/day_*.json`) | Hostel friends, a wedding, sensitive plus good news, a contradiction, a quiet day | Used to tune the writer; each fix was re-run on all six days |
+| **Voices** (`scripts/voice_test.py`, `scripts/howler_lab.py`) | Picking the cast, and making the howler sound angry rather than just loud | 8 howler versions compared by ear; short shouted bursts that get louder won. With Sarvam's latest TTS model, `<shout>` made it sound genuinely angry |
+| **Demo video sync** | Whether each script line lights up when it's spoken | Every line within 0.02 s of its audio |
+
+**Findings that changed the design**
+
+- **Sarvam 105B works best with reasoning off for structured tasks.** With reasoning on, fact
+  extraction sometimes returned placeholder facts (`"..."`), the memory linker returned empty
+  answers, and the fact checker spent its whole token budget thinking. All three now run
+  without reasoning and are reliable.
+- **Cutting single lines breaks a script.** Removing a bad line left the next one without its
+  subject ("…and went for a walk": who?). Choosing between whole versions fixed it.
+- **Testing caught a real bug before users did:** transcription calls weren't sending the
+  audio file's type, so voice notes recorded in the browser would have been rejected.
+- **Cost:** a new episode costs about 8 credits (three versions per person, a judge and a fact
+  check), measured from the token log. Translating an episode costs well under 1 credit and is
+  saved after the first time.
+
+**Still to measure (Dec 28):** across 20 typed days, how often an invented fact reaches the
+final show, whether everyone who sent a note is included, and whether sensitive facts are
+held back.
+
 ## The cast
 
 | Role | Says |
