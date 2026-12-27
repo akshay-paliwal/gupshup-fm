@@ -67,11 +67,15 @@ def _clean(facts: list[dict], transcript: str) -> list[dict]:
 def extract_facts(speaker: str, transcript: str, note_date: str) -> list[dict]:
     user = (f"Speaker: {speaker}\nDate of note: {note_date}\n"
             f"<transcript>\n{transcript}\n</transcript>")
-    for temperature in (0.2, 0.5):  # a different temperature is a fresh, uncached try
-        # No reasoning: with reasoning on, Sarvam 105B sometimes fills the schema with "..." placeholders.
-        result = sarvam.chat_json(SYSTEM_PROMPT, user, FACT_SCHEMA, "voice_note_facts",
-                                  temperature=temperature, reasoning_effort=None)
-        facts = _clean(result["facts"], transcript)
-        if facts or not transcript.strip():
+    if not transcript.strip():
+        return []
+    # No reasoning on 105B: with reasoning on, it sometimes fills the schema with "..." placeholders.
+    # Some notes still come back as one empty fact on every try; GLM catches those, so nobody's
+    # news silently drops out of the show. A different temperature is a fresh, uncached try.
+    tries = [(sarvam.CHAT_MODEL, 0.2, None), (sarvam.CHAT_MODEL, 0.5, None), (sarvam.WRITER_MODEL, 0.2, "low")]
+    for model, temperature, effort in tries:
+        result = sarvam.chat_json(SYSTEM_PROMPT, user, FACT_SCHEMA, "voice_note_facts", max_tokens=4000,
+                                  temperature=temperature, reasoning_effort=effort, model=model)
+        if facts := _clean(result["facts"], transcript):
             return facts
     return []
