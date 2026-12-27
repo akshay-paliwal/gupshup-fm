@@ -25,6 +25,7 @@ from sqlalchemy import select  # noqa: E402
 
 from gupshup.audio import DELIVERIES, QUOTE_VOICES, howler_ramp, speak, voice_for  # noqa: E402
 from gupshup.db import Episode, Group, Session, VoiceNote, Member  # noqa: E402
+from gupshup.storage import load_audio  # noqa: E402
 
 W, H = 1280, 720
 TITLE_SECONDS, NOTES_SECONDS, END_SECONDS = 3.5, 6.0, 4.0
@@ -132,7 +133,8 @@ def main() -> None:
         notes = [(n.member.name, n.transcript) for n in s.scalars(
             select(VoiceNote).join(Member).where(Member.group_id == group.id, VoiceNote.day == ep.day)
             .order_by(VoiceNote.id))]
-        lines, audio, name = ep.script, ep.audio_path, group.name
+        lines, name = ep.script, group.name
+        audio_bytes, audio_mime = load_audio(s, ep.audio_path)
 
     spans, total = line_timings(lines, genders)
     out_dir = ROOT / "out"
@@ -154,11 +156,13 @@ def main() -> None:
         listing.append(f"file '{tmp / f'f{len(frames) - 1:03d}.png'}'")  # concat needs the last frame twice
         (tmp / "frames.txt").write_text("\n".join(listing))
 
+        audio = tmp / ("episode.mp3" if audio_mime == "audio/mpeg" else "episode.wav")
+        audio.write_bytes(audio_bytes)
         delay_ms = int((TITLE_SECONDS + NOTES_SECONDS) * 1000)
         length = TITLE_SECONDS + NOTES_SECONDS + total + END_SECONDS
         out = out_dir / f"demo_episode_{episode_id}.mp4"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
-                        "-i", str(tmp / "frames.txt"), "-i", audio,
+                        "-i", str(tmp / "frames.txt"), "-i", str(audio),
                         "-filter_complex", f"[1:a]adelay={delay_ms}|{delay_ms},apad[a]",
                         "-map", "0:v", "-map", "[a]", "-t", f"{length:.2f}",  # the concat demuxer overruns the last image
                         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",

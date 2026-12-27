@@ -1,0 +1,19 @@
+# Render blueprint: New + -> Blueprint -> pick this repo. Render asks for the three secret values.
+services:
+  - type: web
+    name: gupshup-fm
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn gupshup.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/languages
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GUPSHUP_EXPRESSIVE_TTS_MODEL
+        sync: false

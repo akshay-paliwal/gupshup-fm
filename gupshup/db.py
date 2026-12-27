@@ -4,8 +4,8 @@ import datetime as dt
 import os
 from pathlib import Path
 
-from sqlalchemy import (JSON, Boolean, Date, DateTime, ForeignKey, String, Text, UniqueConstraint,
-                        create_engine, func)
+from sqlalchemy import (JSON, Boolean, Date, DateTime, ForeignKey, Integer, LargeBinary, String, Text,
+                        UniqueConstraint, create_engine, func)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
 from . import sarvam
@@ -13,9 +13,16 @@ from . import sarvam
 VAR_DIR = Path(__file__).resolve().parent.parent / "var"
 VAR_DIR.mkdir(exist_ok=True)
 DATABASE_URL = sarvam.env("DATABASE_URL") or f"sqlite:///{VAR_DIR / 'gupshup.db'}"
+# Supabase hands out "postgresql://..." URLs; SQLAlchemy needs to be told to use psycopg 3.
+for prefix in ("postgresql://", "postgres://"):
+    if DATABASE_URL.startswith(prefix):
+        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(prefix):]
 
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False}
-                       if DATABASE_URL.startswith("sqlite") else {})
+if DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+else:
+    # pool_pre_ping: a free server sleeps, and stale connections must be replaced on wake.
+    engine = create_engine(DATABASE_URL, pool_pre_ping=True, pool_size=3, max_overflow=2)
 Session = sessionmaker(engine, expire_on_commit=False)
 
 
@@ -108,6 +115,27 @@ class ThreadFact(Base):
     fact_id: Mapped[int] = mapped_column(ForeignKey("facts.id", ondelete="CASCADE"))
     day: Mapped[dt.date] = mapped_column(Date)
     thread: Mapped[Thread] = relationship(back_populates="links")
+
+
+class AudioFile(Base):
+    """Voice notes and episode audio live in the database, because free hosts wipe their disk
+    on every restart. Rows elsewhere point here with an audio_path of "blob:<id>"."""
+    __tablename__ = "audio_files"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    mime: Mapped[str] = mapped_column(String(40))
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class DailyUsage(Base):
+    """How many paid actions ran each day, to enforce the spending caps."""
+    __tablename__ = "daily_usage"
+    __table_args__ = (UniqueConstraint("day", "kind", "scope"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    day: Mapped[dt.date] = mapped_column(Date)
+    kind: Mapped[str] = mapped_column(String(20))    # episode | voice | translate
+    scope: Mapped[str] = mapped_column(String(40))   # "all" or a group slug
+    count: Mapped[int] = mapped_column(Integer, default=0)
 
 
 Base.metadata.create_all(engine)

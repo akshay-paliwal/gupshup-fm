@@ -6,23 +6,23 @@
 import datetime as dt
 import re
 import secrets
+import tempfile
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import select
 
 from . import history, sarvam
-from .db import VAR_DIR, Episode, Fact, Group, Member, Session, VoiceNote
+from .db import Episode, Fact, Group, Member, Session, VoiceNote
 from .facts import extract_facts
 from .languages import LANGUAGES
 from .translate import translate_script
 from .pipeline import make_script, render_audio
+from .storage import count_use, load_audio, over_cap, save_audio, to_mp3
 
-AUDIO_DIR = VAR_DIR / "audio"
-AUDIO_DIR.mkdir(exist_ok=True)
 MAX_NOTE_BYTES = 2_000_000  # a 25-second browser recording is far smaller than this
 
 app = FastAPI(title="Gupshup FM")
@@ -145,15 +145,17 @@ async def upload_note(slug: str, member_id: int = Form(...), file: UploadFile = 
         group = _group(s, slug)
         member = _member(s, group, member_id)
         suffix = Path(file.filename or "note.webm").suffix or ".webm"
-        path = AUDIO_DIR / f"note-{group.id}-{member.id}-{secrets.token_hex(4)}{suffix}"
-        path.write_bytes(data)
-        try:
-            stt = sarvam.transcribe(path)
-        except sarvam.SarvamError as e:
-            raise HTTPException(502, f"Transcription failed: {e}")
+        with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:  # Saaras wants a file
+            tmp.write(data)
+            tmp.flush()
+            try:
+                stt = sarvam.transcribe(tmp.name)
+            except sarvam.SarvamError as e:
+                raise HTTPException(502, f"Transcription failed: {e}")
         if not stt["transcript"].strip():
             raise HTTPException(400, "Couldn't hear anything in that note. Try again?")
-        return _save_note(s, member, day, stt["transcript"], str(path), stt.get("language_code"))
+        ref = save_audio(s, data, file.content_type or "audio/webm")
+        return _save_note(s, member, day, stt["transcript"], ref, stt.get("language_code"))
 
 
 @app.post("/api/groups/{slug}/notes/text")
@@ -179,6 +181,9 @@ def make_episode(slug: str, body: EpisodeRequest):
         rows = [f for f in rows if not f.sensitive or f.approved]
         if not rows:
             raise HTTPException(400, "No voice notes for this day yet")
+        for kind in ("episode", "voice") if body.audio else ("episode",):
+            if msg := over_cap(s, kind, slug):
+                raise HTTPException(429, msg)
         today = [{"id": f"F{i}", "member": members[f.member_id].name, "text": f.text,
                   "quote": f.quote, "mood": f.mood, "topic": f.topic}
                  for i, f in enumerate(rows, 1)]
@@ -194,14 +199,14 @@ def make_episode(slug: str, body: EpisodeRequest):
         report["history"] = recalls
         report["aired_threads"] = history.record_aired(s, day, lines, hmap)
         episode = Episode(group_id=group.id, day=day, script=lines, report=report)
+        count_use(s, "episode", slug)
         if body.audio:
             try:
                 wav = render_audio(lines, {m.name: m.gender for m in members.values()})
             except sarvam.SarvamError as e:
                 raise HTTPException(502, f"Voicing the episode failed: {e}")
-            path = AUDIO_DIR / f"episode-{group.id}-{day.isoformat()}-{secrets.token_hex(4)}.wav"
-            path.write_bytes(wav)
-            episode.audio_path = str(path)
+            episode.audio_path = save_audio(s, to_mp3(wav), "audio/mpeg")
+            count_use(s, "voice", slug)
         s.add(episode)
         s.commit()
         return {"id": episode.id, "script": lines, "has_audio": bool(episode.audio_path)}
@@ -217,13 +222,14 @@ def voice_episode(episode_id: int):
         if episode.audio_path:
             return {"id": episode.id, "has_audio": True}
         group = s.get(Group, episode.group_id)
+        if msg := over_cap(s, "voice", group.slug):
+            raise HTTPException(429, msg)
         try:
             wav = render_audio(episode.script, {m.name: m.gender for m in group.members})
         except sarvam.SarvamError as e:
             raise HTTPException(502, f"Voicing the episode failed: {e}")
-        path = AUDIO_DIR / f"episode-{group.id}-{episode.day.isoformat()}-{secrets.token_hex(4)}.wav"
-        path.write_bytes(wav)
-        episode.audio_path = str(path)
+        episode.audio_path = save_audio(s, to_mp3(wav), "audio/mpeg")
+        count_use(s, "voice", group.slug)
         s.commit()
         return {"id": episode.id, "has_audio": True}
 
@@ -246,6 +252,10 @@ def translate_episode(episode_id: int, lang: str):
         if lang == "hi-IN":
             return {"lang": lang, "lines": [l["text"] for l in episode.script]}
         if lang not in saved:
+            group = s.get(Group, episode.group_id)
+            if msg := over_cap(s, "translate", group.slug):
+                raise HTTPException(429, msg)
+            count_use(s, "translate", group.slug)
             try:
                 lines = translate_script([l["text"] for l in episode.script], lang)
             except sarvam.SarvamError as e:
@@ -262,7 +272,8 @@ def episode_audio(episode_id: int):
         episode = s.get(Episode, episode_id)
         if not episode or not episode.audio_path:
             raise HTTPException(404, "This episode has no audio")
-        return FileResponse(episode.audio_path, media_type="audio/wav")
+        data, mime = load_audio(s, episode.audio_path)
+        return Response(data, media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True), name="static")
