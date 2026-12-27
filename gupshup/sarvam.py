@@ -119,8 +119,15 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
     _spend_allowed(f"chat call '{schema_name}'")
     request = dict(body)
     for attempt in range(2):
-        data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
-                                    headers=_headers(), json=request, timeout=300))
+        try:
+            data = _check(requests.post(f"{BASE_URL}/v2/chat/completions",
+                                        headers=_headers(), json=request, timeout=180))
+        except requests.Timeout:
+            if attempt:
+                raise SarvamError("The model took too long to answer, twice. Try again in a minute.")
+            continue  # one slow request shouldn't sink a whole episode
+        except requests.ConnectionError as e:
+            raise SarvamError(f"Couldn't reach Sarvam: {e}") from None
         _log_usage(model, schema_name, data.get("usage", {}))
         choice = data["choices"][0]
         content = (choice["message"].get("content") or "").strip()
@@ -129,7 +136,7 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str,
         try:
             result = json.loads(content)
             break
-        except json.JSONDecodeError as e:
+        except json.JSONDecodeError as e:  # noqa: PERF203
             # Reasoning tokens count towards max_tokens, so a cut-off reply is the usual cause.
             error = f"Reply is not valid JSON ({e}, finish_reason={choice.get('finish_reason')}):\n{content[:800]}"
             if choice.get("finish_reason") == "length":

@@ -69,3 +69,11 @@ def test_board_cards_get_funny_status_from_the_data():
     resting = board_card("recurring", "Chhotu's ball", "Chhotu", MON, THU, days=4, acted=True,
                          closed=False, last_aired_on=dt.date(2026, 12, 23))
     assert "Aaram" in resting["line"]
+
+
+def test_one_memory_per_person_before_anyone_gets_a_second():
+    picked = choose_recalls([thread(id=1, member_id="papa", kind="promise", started_on=MON),
+                             thread(id=2, member_id="papa", kind="promise", started_on=MON + dt.timedelta(days=1)),
+                             thread(id=3, member_id="akshay", kind="promise", started_on=MON),
+                             thread(id=4, member_id="chhotu", linked_today=True, days=5)], THU)
+    assert [t["id"] for t in picked] == [4, 1, 3]

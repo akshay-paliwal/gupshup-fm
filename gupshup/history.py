@@ -97,7 +97,13 @@ def choose_recalls(threads: list[dict], today: dt.date, limit: int = MAX_RECALLS
             rested = t["last_aired_on"] is None or (today - t["last_aired_on"]).days > REST_DAYS
             if today >= due and rested:
                 picked.append((1, t["started_on"].toordinal(), t))
-    return [t for *_, t in sorted(picked, key=lambda x: x[:2])][:limit]
+    ranked = [t for *_, t in sorted(picked, key=lambda x: x[:2])]
+    # One memory per person first, so two promises from Papa can't crowd out Chhotu's running joke.
+    first, rest, seen = [], [], set()
+    for t in ranked:
+        (rest if t.get("member_id") in seen else first).append(t)
+        seen.add(t.get("member_id"))
+    return (first + rest)[:limit]
 
 
 def board_card(kind: str, title: str, member: str, started_on: dt.date, today: dt.date, days: int,
@@ -266,7 +272,7 @@ def prepare(session, group, day: dt.date, today: list[dict], fmap: dict[str, Fac
     info = []
     for t in threads:
         days = {l.day for l in t.links}
-        info.append({"id": t.id, "kind": t.kind, "started_on": t.started_on, "due_on": t.due_on,
+        info.append({"id": t.id, "member_id": t.member_id, "kind": t.kind, "started_on": t.started_on, "due_on": t.due_on,
                      "last_aired_on": t.last_aired_on, "days": len(days), "linked_today": day in days,
                      "closed": t.closed})
     by_id = {t.id: t for t in threads}

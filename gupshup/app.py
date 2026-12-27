@@ -124,6 +124,16 @@ def _silence_info(session, group: Group, day: dt.date) -> list[dict]:
     return info
 
 
+def attach_past(session, quiet: list[dict], silence: list[dict], day: dt.date, limit: int = 8) -> None:
+    """Give each quiet member's reminder their own recent facts, so a howler is personal."""
+    ids = {m["name"]: m["id"] for m in silence}
+    for q in quiet:
+        rows = session.scalars(select(Fact).where(Fact.member_id == ids[q["member"]], Fact.day < day,
+                                                  Fact.sensitive.is_(False))
+                               .order_by(Fact.day.desc(), Fact.id.desc()).limit(limit)).all()
+        q["past"] = [{"member": q["member"], "text": f.text, "day": f.day.isoformat()} for f in reversed(rows)]
+
+
 def _quiet_days(session, group: Group, day: dt.date) -> list[dict]:
     from .silence import days_quiet
     return [{"quiet_days": 0 if i["sent_today"] else days_quiet(i["last_note"], i["joined"], day)}
@@ -338,6 +348,7 @@ def make_episode(slug: str, body: EpisodeRequest, user: dict = Depends(require_u
         fmap = {f"F{i}": f for i, f in enumerate(rows, 1)}
         silence = _silence_info(s, group, day)
         quiet, welcomes = quiet_members(silence, day), returning(silence, day)
+        attach_past(s, quiet, silence, day)
         try:
             recalls, hmap = history.prepare(s, group, day, today, fmap)
             lines, report = make_script(today, recalls, quiet, day.isoformat(), names, set(names),

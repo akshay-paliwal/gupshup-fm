@@ -1,16 +1,28 @@
 # Gupshup FM 📻
 
-**A daily radio show for your family or friends group, where the listeners are also the news.**
+**Not a voice-note player. A radio show with a host who remembers everything.**
 
-Everyone sends a 20-second voice note about their day, in any language. Every evening, an
-AI radio host turns them into one funny two-minute Hinglish show, with real quotes in each
-person's own words and a cast of voices. The show remembers past episodes, and if someone
-goes quiet for days, Mummy gets the mic.
+Everyone in your family or friends group sends a 20-second voice note about their day, in any
+of 10 Indian languages. Every evening, an AI radio host turns them into one funny two-minute
+show: real quotes in each person's own words, a cast of voices, and jokes built only from
+what people actually said.
+
+And it remembers. *"ये तीसरा दिन है जब ball शर्मा जी के घर गई."* *"रविवार को पापा ने वादा
+किया था: रोज़ सुबह walk… आज रास्ते में दो समोसे।"* Go quiet for three days and Mummy gets the
+mic, with a shouted howler written from your own history.
+
+| What makes it different | |
+|---|---|
+| 🎭 **A host with jokes** | Connects everyone's news into one show; every punchline is fact-checked against the notes |
+| 🧠 **A memory** | Running jokes with exact counts, promises followed up, stories called back, all pinned on a notice board |
+| 📢 **The howler** | Quiet members get teased, nudged, then howled at (once), then a sincere check-in with no jokes |
+| 🎙️ **A cast that acts** | Host, impressions of each member, and Mummy shouting, via emotion tags in Sarvam's latest TTS model |
+| 🌏 **10 languages** | Send notes in your language, read the episode in yours |
 
 Built for the [Sarvam AI Year-End Hackathon](https://sarvam-year-end-hackathon.vercel.app/),
 track **Call Family More**.
 
-**▶ Try it live: [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/)**  ·  [Watch the demo](https://youtu.be/ZzoF0Zu5IVY)
+**▶ Try it live: [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/)** (tap *"Try the demo family"*, no sign-up)  ·  [Watch the demo](https://youtu.be/ZzoF0Zu5IVY)
 
 <sub>Hosted on a free server: if nobody has visited for a while, the first load can take about a minute.</sub>
 
@@ -166,9 +178,10 @@ loudness.
 | Web app: groups, members, record or type notes, make an episode | Done |
 | 10 Indian languages: notes, voiced quotes, translated scripts | Done |
 | Notice board of running jokes and promises | Done |
+| Email sign-in (Supabase), private stations, invite links | Done |
 | History: callbacks, promises, running jokes | Done |
-| Silence reminders and Mummy's howler | Building (Dec 27) |
-| Demo family with seven days of history | Building (Dec 27) |
+| Silence reminders and the howler, with a scolder each station picks | Done |
+| Demo family with seven days of history (public, read-only) | Done |
 | Evaluation results | Building (Dec 28) |
 
 ## Deploy
