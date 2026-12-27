@@ -77,11 +77,11 @@ Facts
 {STYLE}
 """
 
-REMINDER_PROMPT = f"""You write Mummy's reminder on {STATION} for a family member who has
-sent no voice note. You receive MEMBER, NAMES, DAYS, LEVEL and HISTORY (older facts
-about them, may be empty).
+REMINDER_PROMPT = f"""You write a reminder on {STATION} for a member of the group who has sent no
+voice note. PERSONA (usually Mummy) speaks it. You receive MEMBER, NAMES, PERSONA, DAYS,
+LEVEL and HISTORY (older facts about them, may be empty).
 
-Write 1 or 2 lines in Mummy's voice, speaking to the member directly:
+Write 1 or 2 lines in PERSONA's voice, speaking to the member directly:
 - tease: light and dry, one line. Example: "अंकित आज busy है। ऐसा उसका कहना है।"
 - nudge: funny, may use one detail from HISTORY.
 - plea: warm, asks the family to call them today.
@@ -89,6 +89,30 @@ Scold only the silence. Never mention looks, marks, job, money, health or marria
 Use DAYS exactly. Do not claim anything not in HISTORY.
 
 {STYLE}"""
+
+HOWLER_PROMPT = f"""Write a howler for {STATION}: a loud, dramatic, loving Hinglish scolding from
+PERSONA (usually Mummy) to MEMBER, who has sent no voice note for DAYS days.
+
+You receive MEMBER, NAMES, PERSONA, DAYS and HISTORY (the member's past facts, may be empty).
+- Write 4 to 6 short shouted bursts, one per line, building up. Open by shouting the
+  member's name and the number of days.
+- Use one or two real details from HISTORY if there are any. Never invent events.
+- End with one soft, loving line in `soft` that makes them want to send a note.
+- Scold the silence only. Never mention looks, marks, job, money, health, marriage or
+  comparisons with others. Use DAYS exactly.
+- Never claim PERSONA did, saw or felt anything that isn't in HISTORY: no "I called you
+  ten times", no "I waited all night", no roll calls or other invented events. Questions
+  and exclamations are fine ("कहाँ हो?!").
+- Never stretch words or vowels (रियाआआ); the voice reads each extra letter separately.
+
+{STYLE}"""
+
+HOWLER_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["bursts", "soft"],
+    "properties": {"bursts": {"type": "array", "items": {"type": "string"}}, "soft": {"type": "string"}},
+}
 
 CHECKER_PROMPT = """You are the editor of a Hindi radio show for a family or friends group. For every line, check two
 things: is it true to FACTS (TODAY, HISTORY, QUIET), and does it make sense?
@@ -337,28 +361,44 @@ def write_segment(member: str, today: list[dict], history: list[dict], names: di
     return notes, [pool_[i][1] for i in order]
 
 
-def write_reminder(quiet: dict, history: list[dict], names: dict) -> list[dict]:
+def _day_word(days: int) -> str:
+    return "एक दिन" if days == 1 else f"{days} दिन"
+
+
+def write_reminder(quiet: dict, history: list[dict], names: dict, persona: str = "मम्मी") -> list[dict]:
+    """Lines for one quiet member at their level: tease, nudge, howler, plea or checkin."""
     name = names.get(quiet["member"], quiet["member"])
-    days = quiet["days"]
-    if quiet["member"].lower() == "mummy":  # Mummy can't remind herself, so the host does it
-        day_word = "एक दिन" if days == 1 else f"{days} दिन"
-        return [_line("host", "host", f"और अब एक अजीब खबर: {day_word} से मम्मी का कोई voice note नहीं!",
+    days, level = quiet["days"], quiet["level"]
+    if name == persona or quiet["member"].lower() == "mummy" and persona == "मम्मी":
+        # The scolder can't scold herself, so the host does it.
+        return [_line("host", "host", f"और अब एक अजीब खबर: {_day_word(days)} से {persona} का कोई voice note नहीं!",
                       [quiet["id"]], "handover"),
                 _line("host", "deadpan", "जो सबको याद दिलाती हैं, आज उन्हीं को याद दिलाना पड़ रहा है।",
                       [quiet["id"]], "reminder")]
-    payload = {"MEMBER": quiet["member"], "NAMES": names, "DAYS": days, "LEVEL": quiet["level"],
+    if level == "checkin":
+        # Five or more quiet days: no jokes. Something might be wrong.
+        return [_line("host", "soft", f"{name} से {_day_word(days)} से कोई खबर नहीं आई है।", [quiet["id"]], "reminder"),
+                _line("host", "soft", f"आज कोई एक बार {name} को call करके हाल पूछ लेना। बस इतना ही।",
+                      [quiet["id"]], "reminder")]
+    payload = {"MEMBER": quiet["member"], "NAMES": names, "PERSONA": persona, "DAYS": days,
                "HISTORY": [h for h in history if h["member"] == quiet["member"]]}
-    result = sarvam.chat_json(REMINDER_PROMPT, json.dumps(payload, ensure_ascii=False, indent=1),
+    others = [n for m, n in names.items() if m != quiet["member"]] + [m for m in names if m != quiet["member"]]
+    keep = lambda t: t.strip() and not any(o in t for o in others if o != persona)  # about one person
+    lines = [_line("host", "host", f"और अब... {name}। {_day_word(days)}, कोई voice note नहीं। {persona}, mic आपका है।",
+                   [quiet["id"]], "handover")]
+    if level == "howler":
+        result = sarvam.chat_json(HOWLER_PROMPT, json.dumps(payload, ensure_ascii=False, indent=1),
+                                  HOWLER_SCHEMA, "howler", max_tokens=16000, temperature=0.9,
+                                  reasoning_effort="high", model=sarvam.WRITER_MODEL)
+        lines += [_line("mummy", "howler", _clean_text(t), [quiet["id"]], "reminder")
+                  for t in result["bursts"][:6] if keep(t)]
+        if keep(result["soft"]):
+            lines.append(_line("mummy", "soft", _clean_text(result["soft"]), [quiet["id"]], "reminder"))
+        return lines
+    result = sarvam.chat_json(REMINDER_PROMPT, json.dumps({**payload, "LEVEL": level}, ensure_ascii=False, indent=1),
                               REMINDER_SCHEMA, "reminder", max_tokens=16000,
                               temperature=0.9, reasoning_effort="high", model=sarvam.WRITER_MODEL)
-    day_word = "एक दिन" if days == 1 else f"{days} दिन"
-    lines = [_line("host", "host", f"और अब... {name}। {day_word}, कोई voice note नहीं। मम्मी, mic आपका है।",
-                   [quiet["id"]], "handover")]
-    others = [n for m, n in names.items() if m != quiet["member"]] + \
-             [m for m in names if m != quiet["member"]]
-    lines += [_line("mummy", "reminder", _clean_text(t), [quiet["id"]], "reminder")
-              for t in result["lines"][:2]
-              if t.strip() and not any(o in t for o in others)]  # a reminder is about one person
+    lines += [_line("mummy", "reminder", _clean_text(t), [quiet["id"]], "reminder") for t in result["lines"][:2] if keep(t)]
     return lines
 
 
@@ -405,7 +445,8 @@ def fact_check(lines: list[dict], inputs: dict) -> dict[int, str]:
 
 
 def write_show(today: list[dict], history: list[dict], quiet: list[dict], date: str,
-               names: dict[str, str], members: set[str]) -> tuple[list[dict], dict]:
+               names: dict[str, str], members: set[str], persona: str = "मम्मी",
+               welcomes: list[dict] = ()) -> tuple[list[dict], dict]:
     """today/history: [{id, member, text, quote?, mood?}]; quiet: [{id, member, days, level}].
     Returns (lines, report)."""
     parts = [{"kind": "fixed", "versions": [[_line("host", "breaking", INTRO, kind="intro")]]}]
@@ -417,10 +458,16 @@ def write_show(today: list[dict], history: list[dict], quiet: list[dict], date: 
         previous = parts[-1]["versions"][0][-1]["text"] if len(parts) > 1 else None
         notes, versions = write_segment(member, today, history, names, previous, used)
         angles[member] = notes
+        back = next((w for w in welcomes if w["member"] == member), None)
+        if back:  # a hero's welcome for someone who was quiet for days
+            who = names.get(member, member)
+            parts.append({"kind": "fixed", "versions": [[_line(
+                "host", "breaking", f"Breaking news! {_day_word(back['days'])} बाद {who} लौट आए हैं! हाँ, सच में!",
+                kind="welcome")]]})
         parts.append({"kind": "segment", "member": member, "versions": versions})
         used |= {i for l in versions[0] for i in l["fact_ids"]}
     for q in quiet:
-        parts.append({"kind": "reminder", "versions": [write_reminder(q, history, names)]})
+        parts.append({"kind": "reminder", "versions": [write_reminder(q, history, names, persona)]})
     parts.append({"kind": "fixed", "versions": [[_line("host", "host", OUTRO, kind="outro")]]})
 
     def assemble():

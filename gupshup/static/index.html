@@ -191,6 +191,14 @@
         <button class="ghost copy" id="copyLink">Copy invite link</button>
       </div>
       <p class="share" id="shareLink"></p>
+      <details id="settingsWrap" style="margin-top:8px">
+        <summary>Station settings</summary>
+        <div class="row" style="margin-top:10px">
+          <label class="muted" style="flex:1 1 100%">Who scolds the quiet ones? Mummy for a family, the group admin or warden for friends.</label>
+          <input id="persona" maxlength="30" placeholder="मम्मी">
+          <button class="ghost" id="savePersona">Save</button>
+        </div>
+      </details>
     </section>
 
     <section class="card" id="noteCard">
@@ -214,6 +222,7 @@
         <button id="sendTyped" class="ghost">Send</button>
       </details>
       <div class="err" id="noteErr"></div>
+      <button class="linkish" id="awayBtn" style="margin-top:6px">✈️ I'm away for a few days</button>
       <div id="notes" style="margin-top:8px"></div>
     </section>
 
@@ -274,7 +283,7 @@ function renderEpisode(e, translated, canEdit) {
   const lines = e.script.map((l, i) => {
     const isQuote = l.kind === "quote", isMummy = !isQuote && l.speaker.toLowerCase() === "mummy";
     const cls = isQuote ? "quote" : isMummy ? "mummy" : "";
-    const who = isQuote ? l.speaker : isMummy ? "Mummy" : "Host";
+    const who = isQuote ? l.speaker : isMummy ? (state?.persona || "Mummy") : "Host";
     const text = translated ? translated[i] : l.text;
     return `<p><span class="who ${cls}">${esc(who)}</span><span class="line ${cls}">${esc(text)}</span></p>`;
   }).join("");
@@ -359,6 +368,9 @@ async function renderStation() {
   $("noteCard").hidden = readOnly;
   $("epActions").hidden = readOnly;
   $("copyLink").hidden = readOnly;
+  $("settingsWrap").hidden = readOnly;
+  $("persona").value = state.persona || "";
+  $("awayBtn").textContent = state.my_away_until ? `🏠 I'm back (reminders paused until ${state.my_away_until})` : "✈️ I'm away for a few days";
   $("stationName").textContent = state.name;
   $("shareLink").textContent = readOnly ? "" : inviteLink;
 
@@ -384,8 +396,10 @@ async function renderStation() {
   });
 
   const sent = new Set(state.notes.map(n => n.member));
-  $("memberChips").innerHTML = state.members.map(m =>
-    `<span class="chip${sent.has(m.name) ? " sent" : ""}${m.id === state.me ? " me" : ""}">${esc(m.name)}${m.id === state.me ? " (you)" : ""}${m.has_account ? "" : " ·"}</span>`).join("");
+  $("memberChips").innerHTML = state.members.map(m => {
+    const quiet = !sent.has(m.name) && m.quiet_days >= 2 ? ` · ${m.quiet_days} din chup` : "";
+    return `<span class="chip${sent.has(m.name) ? " sent" : ""}${m.id === state.me ? " me" : ""}">${esc(m.name)}${m.id === state.me ? " (you)" : ""}${quiet}</span>`;
+  }).join("");
 
   $("memory").innerHTML = renderMemory(state.memory || []);
   $("notes").innerHTML = state.notes.map(n =>
@@ -492,6 +506,17 @@ $("recBtn").onclick = async () => {
   $("recBtn").classList.add("live");
   $("recBtn").textContent = `■ Stop (${left}s)`;
   timer = setInterval(() => { left -= 1; $("recBtn").textContent = `■ Stop (${left}s)`; if (left <= 0) recorder.stop(); }, 1000);
+};
+
+$("savePersona").onclick = async () => {
+  try { await post(`/api/groups/${slug}/settings`, { persona: $("persona").value }); $("savePersona").textContent = "Saved!"; route(); }
+  catch (e) { $("noteErr").textContent = e.message; }
+  setTimeout(() => $("savePersona").textContent = "Save", 1500);
+};
+
+$("awayBtn").onclick = async () => {
+  try { await post(`/api/groups/${slug}/away`, { days: state.my_away_until ? 0 : 3 }); route(); }
+  catch (e) { $("noteErr").textContent = e.message; }
 };
 
 $("makeEp").onclick = async () => {

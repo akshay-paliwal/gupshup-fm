@@ -21,9 +21,10 @@ def facts_for_notes(notes: list[dict], date: str) -> list[dict]:
 
 
 def make_script(today: list[dict], history: list[dict], quiet: list[dict], date: str,
-                names: dict[str, str], members: set[str]) -> tuple[list[dict], dict]:
+                names: dict[str, str], members: set[str], persona: str = "मम्मी",
+                welcomes: list[dict] = ()) -> tuple[list[dict], dict]:
     quiet = [{"id": f"Q{i}", **q} for i, q in enumerate(quiet, 1)]
-    return write_show(today, history, quiet, date, names, members)
+    return write_show(today, history, quiet, date, names, members, persona, welcomes)
 
 
 def render_audio(lines: list[dict], genders: dict[str, str]) -> bytes:

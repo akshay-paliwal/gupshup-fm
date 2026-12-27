@@ -36,6 +36,7 @@ class Group(Base):
     slug: Mapped[str] = mapped_column(String(40), unique=True)
     name: Mapped[str] = mapped_column(String(80))
     public: Mapped[bool] = mapped_column(Boolean, default=False)  # the demo family: readable without login
+    persona: Mapped[str] = mapped_column(String(30), default="मम्मी")  # who scolds the quiet ones
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
     members: Mapped[list["Member"]] = relationship(back_populates="group", order_by="Member.id")
 
@@ -129,6 +130,15 @@ class AudioFile(Base):
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
 
 
+class Reminder(Base):
+    """Silence reminders that aired, so the howler and the check-in fire once per silence."""
+    __tablename__ = "reminders"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"))
+    level: Mapped[str] = mapped_column(String(10))
+    day: Mapped[dt.date] = mapped_column(Date)
+
+
 class DailyUsage(Base):
     """How many paid actions ran each day, to enforce the spending caps."""
     __tablename__ = "daily_usage"
@@ -146,7 +156,7 @@ Base.metadata.create_all(engine)
 def _add_missing_columns() -> None:
     """create_all doesn't add columns to existing tables; add the ones newer code expects."""
     from sqlalchemy import inspect, text
-    wanted = {"groups": [("public", "BOOLEAN DEFAULT FALSE")],
+    wanted = {"groups": [("public", "BOOLEAN DEFAULT FALSE"), ("persona", "VARCHAR(30) DEFAULT 'मम्मी'")],
               "members": [("user_id", "VARCHAR(64)")]}
     with engine.begin() as conn:
         insp = inspect(conn)

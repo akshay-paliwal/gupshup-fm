@@ -20,7 +20,8 @@ from sqlalchemy import select
 
 from . import history, sarvam
 from .auth import SUPABASE_KEY, SUPABASE_URL, current_user, require_user
-from .db import Episode, Fact, Group, Member, Session, VoiceNote
+from .db import Episode, Fact, Group, Member, Reminder, Session, VoiceNote
+from .silence import quiet_members, returning
 from .facts import extract_facts
 from .languages import LANGUAGES
 from .pipeline import make_script, render_audio
@@ -67,6 +68,14 @@ class EpisodeRequest(BaseModel):
     audio: bool = False
 
 
+class Settings(BaseModel):
+    persona: str
+
+
+class Away(BaseModel):
+    days: int = 3
+
+
 def _clean_profile(p: Profile) -> dict:
     if p.gender not in ("male", "female"):
         raise HTTPException(400, "Pick a male or female voice for your quotes")
@@ -98,6 +107,27 @@ def _member_or_403(group: Group, user: dict) -> Member:
 
 def _can_read(group: Group, user: dict | None) -> bool:
     return group.public or _membership(group, user) is not None
+
+
+def _silence_info(session, group: Group, day: dt.date) -> list[dict]:
+    """Per member: last note before `day`, whether they sent one today, and reminders already
+    aired in their current silence. Feeds the silence rules in silence.py."""
+    info = []
+    for m in group.members:
+        days = session.scalars(select(VoiceNote.day).where(VoiceNote.member_id == m.id, VoiceNote.day <= day)).all()
+        before = max((d for d in days if d < day), default=None)
+        done = set(session.scalars(select(Reminder.level).where(
+            Reminder.member_id == m.id, Reminder.day > (before or m.joined_at - dt.timedelta(days=1)),
+            Reminder.day < day)).all())
+        info.append({"id": m.id, "name": m.name, "joined": m.joined_at, "last_note": before,
+                     "away_until": m.away_until, "done": done, "sent_today": day in days})
+    return info
+
+
+def _quiet_days(session, group: Group, day: dt.date) -> list[dict]:
+    from .silence import days_quiet
+    return [{"quiet_days": 0 if i["sent_today"] else days_quiet(i["last_note"], i["joined"], day)}
+            for i in _silence_info(session, group, day)]
 
 
 def _save_note(session, member: Member, day: dt.date, transcript: str,
@@ -173,9 +203,11 @@ def get_group(slug: str, request: Request, day: dt.date | None = None):
                              .order_by(Episode.day.desc(), Episode.id.desc())).all()
         return {
             "name": group.name, "slug": group.slug, "day": day.isoformat(), "joined": me is not None,
-            "public": group.public, "me": me.id if me else None,
+            "public": group.public, "me": me.id if me else None, "persona": group.persona,
+            "my_away_until": me.away_until.isoformat() if me and me.away_until and me.away_until >= day else None,
             "members": [{"id": m.id, "name": m.name, "spoken_name": m.spoken_name, "gender": m.gender,
-                         "has_account": bool(m.user_id)} for m in group.members],
+                         "has_account": bool(m.user_id), "quiet_days": q["quiet_days"]}
+                        for m, q in zip(group.members, _quiet_days(s, group, day))],
             "notes": [{"id": n.id, "member": n.member.name, "transcript": n.transcript,
                        "has_audio": bool(n.audio_path)} for n in notes],
             "episodes": [{"id": e.id, "day": e.day.isoformat(), "script": e.script,
@@ -216,6 +248,31 @@ def add_member(slug: str, body: Profile, user: dict = Depends(require_user)):
         s.add(member)
         s.commit()
         return {"id": member.id}
+
+
+@app.post("/api/groups/{slug}/settings")
+def station_settings(slug: str, body: Settings, user: dict = Depends(require_user)):
+    """Who scolds the quiet ones: Mummy for a family, the group admin or warden for friends."""
+    persona = body.persona.strip()[:30]
+    if not persona:
+        raise HTTPException(400, "Tell us who does the scolding")
+    with Session() as s:
+        group = _group(s, slug)
+        _member_or_403(group, user)
+        group.persona = persona
+        s.commit()
+        return {"persona": persona}
+
+
+@app.post("/api/groups/{slug}/away")
+def set_away(slug: str, body: Away, user: dict = Depends(require_user)):
+    """Pause reminders for a few days. No reason asked. days=0 means "I'm back"."""
+    with Session() as s:
+        group = _group(s, slug)
+        me = _member_or_403(group, user)
+        me.away_until = dt.date.today() + dt.timedelta(days=max(0, min(body.days, 30))) if body.days else None
+        s.commit()
+        return {"away_until": me.away_until.isoformat() if me.away_until else None}
 
 
 # ---------- notes ----------
@@ -279,15 +336,21 @@ def make_episode(slug: str, body: EpisodeRequest, user: dict = Depends(require_u
                  for i, f in enumerate(rows, 1)]
         names = {m.name: m.spoken_name for m in members.values()}
         fmap = {f"F{i}": f for i, f in enumerate(rows, 1)}
-        # Silence reminders arrive on Dec 27; until then nobody is marked quiet.
+        silence = _silence_info(s, group, day)
+        quiet, welcomes = quiet_members(silence, day), returning(silence, day)
         try:
             recalls, hmap = history.prepare(s, group, day, today, fmap)
-            lines, report = make_script(today, recalls, [], day.isoformat(), names, set(names))
+            lines, report = make_script(today, recalls, quiet, day.isoformat(), names, set(names),
+                                        group.persona, welcomes)
         except sarvam.SarvamError as e:
             s.rollback()
             raise HTTPException(502, f"Writing the episode failed: {e}")
         report["history"] = recalls
         report["aired_threads"] = history.record_aired(s, day, lines, hmap)
+        report["quiet"], report["welcomes"] = quiet, welcomes
+        ids = {m["name"]: m["id"] for m in silence}
+        for q in quiet:  # remember what aired, so the howler fires once per silence
+            s.add(Reminder(member_id=ids[q["member"]], level=q["level"], day=day))
         episode = Episode(group_id=group.id, day=day, script=lines, report=report)
         count_use(s, "episode", slug)
         if body.audio:
