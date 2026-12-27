@@ -10,6 +10,10 @@ goes quiet for days, Mummy gets the mic.
 Built for the [Sarvam AI Year-End Hackathon](https://sarvam-year-end-hackathon.vercel.app/),
 track **Call Family More**.
 
+**▶ Try it live: [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/)**  ·  [Watch the demo](https://youtu.be/ZzoF0Zu5IVY)
+
+<sub>Hosted on a free server: if nobody has visited for a while, the first load can take about a minute.</sub>
+
 <p align="center"><img src="docs/main-screen-sketch.png" alt="Sketch of the Gupshup FM main screen" width="720"></p>
 
 ## Demo
@@ -166,6 +170,14 @@ loudness.
 | Silence reminders and Mummy's howler | Building (Dec 27) |
 | Demo family with seven days of history | Building (Dec 27) |
 | Evaluation results | Building (Dec 28) |
+
+## Deploy
+
+The live app runs on [Render](https://render.com) (free web service) with a [Supabase](https://supabase.com)
+Postgres database. `render.yaml` holds the build and start commands; the three secrets
+(`SARVAM_API_KEY`, `DATABASE_URL`, `GUPSHUP_EXPRESSIVE_TTS_MODEL`) are set in Render, never committed.
+Audio is stored in the database because free hosts wipe their disk on restart, and daily caps
+on episodes, voicings and translations stop a public link from draining the API credits.
 
 ## Run it
 
