@@ -1,6 +1,9 @@
 """Gupshup FM web app.
 
     uvicorn gupshup.app:app --reload --port 8000
+
+Everyone signs in with an email code (Supabase). A group's notes, episodes and notice
+board are visible only to its members; the demo family (Group.public) can be read by anyone.
 """
 
 import datetime as dt
@@ -9,19 +12,20 @@ import secrets
 import tempfile
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import select
 
 from . import history, sarvam
+from .auth import SUPABASE_KEY, SUPABASE_URL, current_user, require_user
 from .db import Episode, Fact, Group, Member, Session, VoiceNote
 from .facts import extract_facts
 from .languages import LANGUAGES
-from .translate import translate_script
 from .pipeline import make_script, render_audio
 from .storage import count_use, load_audio, over_cap, save_audio, to_mp3
+from .translate import translate_script
 
 MAX_NOTE_BYTES = 2_000_000  # a 25-second browser recording is far smaller than this
 
@@ -37,18 +41,23 @@ async def always_fresh_page(request, call_next):
     return response
 
 
-class NewGroup(BaseModel):
+class Profile(BaseModel):
     name: str
-
-
-class NewMember(BaseModel):
-    name: str
-    spoken_name: str
+    spoken_name: str = ""
     gender: str
 
 
+class NewGroup(BaseModel):
+    name: str
+    me: Profile
+
+
+class JoinRequest(BaseModel):
+    claim_member_id: int | None = None
+    me: Profile | None = None
+
+
 class TypedNote(BaseModel):
-    member_id: int
     text: str
     day: dt.date | None = None
 
@@ -58,18 +67,37 @@ class EpisodeRequest(BaseModel):
     audio: bool = False
 
 
+def _clean_profile(p: Profile) -> dict:
+    if p.gender not in ("male", "female"):
+        raise HTTPException(400, "Pick a male or female voice for your quotes")
+    name = p.name.strip()[:40]
+    if not name:
+        raise HTTPException(400, "Please enter a name")
+    return {"name": name, "spoken_name": (p.spoken_name.strip() or name)[:40], "gender": p.gender}
+
+
 def _group(session, slug: str) -> Group:
     group = session.scalar(select(Group).where(Group.slug == slug))
     if not group:
-        raise HTTPException(404, "No group with that link")
+        raise HTTPException(404, "No station with that link")
     return group
 
 
-def _member(session, group: Group, member_id: int) -> Member:
-    member = session.get(Member, member_id)
-    if not member or member.group_id != group.id:
-        raise HTTPException(404, "That member is not in this group")
-    return member
+def _membership(group: Group, user: dict | None) -> Member | None:
+    if not user:
+        return None
+    return next((m for m in group.members if m.user_id == user["id"]), None)
+
+
+def _member_or_403(group: Group, user: dict) -> Member:
+    me = _membership(group, user)
+    if not me:
+        raise HTTPException(403, "Join this station first")
+    return me
+
+
+def _can_read(group: Group, user: dict | None) -> bool:
+    return group.public or _membership(group, user) is not None
 
 
 def _save_note(session, member: Member, day: dt.date, transcript: str,
@@ -88,29 +116,66 @@ def _save_note(session, member: Member, day: dt.date, transcript: str,
     return {"note_id": note.id, "transcript": transcript, "facts": facts}
 
 
-@app.post("/api/groups")
-def create_group(body: NewGroup):
+# ---------- account ----------
+
+@app.get("/api/config")
+def config():
+    """Public settings the page needs to start Supabase sign-in, plus the demo station."""
     with Session() as s:
-        slug = re.sub(r"[^a-z0-9]+", "-", body.name.lower()).strip("-")[:24] or "group"
+        demo = s.scalar(select(Group).where(Group.public.is_(True)).order_by(Group.id))
+        return {"supabase_url": SUPABASE_URL, "supabase_key": SUPABASE_KEY,
+                "demo_slug": demo.slug if demo else None}
+
+
+@app.get("/api/me")
+def me(user: dict = Depends(require_user)):
+    with Session() as s:
+        rows = s.scalars(select(Member).where(Member.user_id == user["id"]).order_by(Member.id)).all()
+        return {"email": user["email"],
+                "stations": [{"slug": m.group.slug, "name": m.group.name, "as": m.name} for m in rows]}
+
+
+# ---------- stations ----------
+
+@app.post("/api/groups")
+def create_group(body: NewGroup, user: dict = Depends(require_user)):
+    profile = _clean_profile(body.me)
+    name = body.name.strip()[:80]
+    if not name:
+        raise HTTPException(400, "Give your station a name")
+    with Session() as s:
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:24] or "station"
         slug = f"{slug}-{secrets.token_hex(2)}"
-        s.add(Group(slug=slug, name=body.name.strip()[:80]))
+        group = Group(slug=slug, name=name)
+        s.add(group)
+        s.flush()
+        s.add(Member(group_id=group.id, user_id=user["id"], **profile))
         s.commit()
         return {"slug": slug}
 
 
 @app.get("/api/groups/{slug}")
-def get_group(slug: str, day: dt.date | None = None):
+def get_group(slug: str, request: Request, day: dt.date | None = None):
     day = day or dt.date.today()
+    user = current_user(request)
     with Session() as s:
         group = _group(s, slug)
+        me = _membership(group, user)
+        if not _can_read(group, user):
+            if not user:
+                raise HTTPException(401, "Please sign in to open this station")
+            # Signed in but not a member: just enough to join or claim a spot.
+            return {"name": group.name, "slug": group.slug, "joined": False,
+                    "unclaimed": [{"id": m.id, "name": m.name} for m in group.members if not m.user_id]}
         notes = s.scalars(select(VoiceNote).join(Member).where(
             Member.group_id == group.id, VoiceNote.day == day).order_by(VoiceNote.id)).all()
         episodes = s.scalars(select(Episode).where(Episode.group_id == group.id)
                              .order_by(Episode.day.desc(), Episode.id.desc())).all()
         return {
-            "name": group.name, "slug": group.slug, "day": day.isoformat(),
-            "members": [{"id": m.id, "name": m.name, "spoken_name": m.spoken_name,
-                         "gender": m.gender} for m in group.members],
+            "name": group.name, "slug": group.slug, "day": day.isoformat(), "joined": me is not None,
+            "public": group.public, "me": me.id if me else None,
+            "members": [{"id": m.id, "name": m.name, "spoken_name": m.spoken_name, "gender": m.gender,
+                         "has_account": bool(m.user_id)} for m in group.members],
             "notes": [{"id": n.id, "member": n.member.name, "transcript": n.transcript,
                        "has_audio": bool(n.audio_path)} for n in notes],
             "episodes": [{"id": e.id, "day": e.day.isoformat(), "script": e.script,
@@ -119,31 +184,53 @@ def get_group(slug: str, day: dt.date | None = None):
         }
 
 
-@app.post("/api/groups/{slug}/members")
-def add_member(slug: str, body: NewMember):
-    if body.gender not in ("male", "female"):
-        raise HTTPException(400, "gender must be male or female (it picks the impression voice)")
+@app.post("/api/groups/{slug}/join")
+def join_group(slug: str, body: JoinRequest, user: dict = Depends(require_user)):
+    """Join with an invite link: claim a member someone added for you, or add yourself."""
     with Session() as s:
         group = _group(s, slug)
-        member = Member(group_id=group.id, name=body.name.strip()[:40],
-                        spoken_name=(body.spoken_name.strip() or body.name.strip())[:40],
-                        gender=body.gender)
+        if group.public:
+            raise HTTPException(403, "The demo station is read-only. Start your own!")
+        if _membership(group, user):
+            return {"ok": True}
+        if body.claim_member_id:
+            m = s.get(Member, body.claim_member_id)
+            if not m or m.group_id != group.id or m.user_id:
+                raise HTTPException(409, "That spot is already taken")
+            m.user_id = user["id"]
+        elif body.me:
+            s.add(Member(group_id=group.id, user_id=user["id"], **_clean_profile(body.me)))
+        else:
+            raise HTTPException(400, "Choose a spot or tell us your name")
+        s.commit()
+        return {"ok": True}
+
+
+@app.post("/api/groups/{slug}/members")
+def add_member(slug: str, body: Profile, user: dict = Depends(require_user)):
+    """Add someone who isn't on the app yet (Dadi). They can claim the spot when they sign in."""
+    with Session() as s:
+        group = _group(s, slug)
+        _member_or_403(group, user)
+        member = Member(group_id=group.id, **_clean_profile(body))
         s.add(member)
         s.commit()
         return {"id": member.id}
 
 
+# ---------- notes ----------
+
 @app.post("/api/groups/{slug}/notes")
-async def upload_note(slug: str, member_id: int = Form(...), file: UploadFile = File(...),
-                      day: dt.date | None = Form(None)):
-    """A recorded voice note: save the audio, transcribe with Saaras, extract facts."""
+async def upload_note(slug: str, file: UploadFile = File(...), day: dt.date | None = Form(None),
+                      user: dict = Depends(require_user)):
+    """A recorded voice note from the signed-in member: transcribe with Saaras, extract facts."""
     data = await file.read()
     if not data or len(data) > MAX_NOTE_BYTES:
         raise HTTPException(400, "Voice notes must be under 25 seconds")
     day = day or dt.date.today()
     with Session() as s:
         group = _group(s, slug)
-        member = _member(s, group, member_id)
+        member = _member_or_403(group, user)
         suffix = Path(file.filename or "note.webm").suffix or ".webm"
         with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:  # Saaras wants a file
             tmp.write(data)
@@ -159,22 +246,25 @@ async def upload_note(slug: str, member_id: int = Form(...), file: UploadFile = 
 
 
 @app.post("/api/groups/{slug}/notes/text")
-def typed_note(slug: str, body: TypedNote):
-    """A typed note, for testing and for anyone who can't record right now."""
+def typed_note(slug: str, body: TypedNote, user: dict = Depends(require_user)):
+    """A typed note, for anyone who can't record right now."""
     if not body.text.strip():
         raise HTTPException(400, "The note is empty")
     with Session() as s:
         group = _group(s, slug)
-        member = _member(s, group, body.member_id)
+        member = _member_or_403(group, user)
         return _save_note(s, member, body.day or dt.date.today(), body.text.strip()[:600], None, None)
 
 
+# ---------- episodes ----------
+
 @app.post("/api/groups/{slug}/episodes")
-def make_episode(slug: str, body: EpisodeRequest):
+def make_episode(slug: str, body: EpisodeRequest, user: dict = Depends(require_user)):
     """Today's episode from today's notes. Audio only when asked, because voices cost credits."""
     day = body.day or dt.date.today()
     with Session() as s:
         group = _group(s, slug)
+        _member_or_403(group, user)
         members = {m.id: m for m in group.members}
         rows = s.scalars(select(Fact).where(Fact.member_id.in_(members), Fact.day == day)
                          .order_by(Fact.note_id, Fact.id)).all()
@@ -212,16 +302,27 @@ def make_episode(slug: str, body: EpisodeRequest):
         return {"id": episode.id, "script": lines, "has_audio": bool(episode.audio_path)}
 
 
+def _episode_for(session, episode_id: int, user: dict | None, write: bool = False) -> tuple[Episode, Group]:
+    episode = session.get(Episode, episode_id)
+    if not episode:
+        raise HTTPException(404, "No such episode")
+    group = session.get(Group, episode.group_id)
+    if write:
+        if not user:
+            raise HTTPException(401, "Please sign in")
+        _member_or_403(group, user)
+    elif not _can_read(group, user):
+        raise HTTPException(401 if not user else 403, "This episode is private to its station")
+    return episode, group
+
+
 @app.post("/api/episodes/{episode_id}/audio")
-def voice_episode(episode_id: int):
+def voice_episode(episode_id: int, request: Request):
     """Voice an episode whose script already exists, so the script is never paid for twice."""
     with Session() as s:
-        episode = s.get(Episode, episode_id)
-        if not episode:
-            raise HTTPException(404, "No such episode")
+        episode, group = _episode_for(s, episode_id, current_user(request), write=True)
         if episode.audio_path:
             return {"id": episode.id, "has_audio": True}
-        group = s.get(Group, episode.group_id)
         if msg := over_cap(s, "voice", group.slug):
             raise HTTPException(429, msg)
         try:
@@ -240,19 +341,16 @@ def languages():
 
 
 @app.get("/api/episodes/{episode_id}/translate")
-def translate_episode(episode_id: int, lang: str):
+def translate_episode(episode_id: int, lang: str, request: Request):
     """The script in a listener's language. Each translation is stored, so it's paid for once."""
     if lang not in LANGUAGES:
         raise HTTPException(400, "Unsupported language")
     with Session() as s:
-        episode = s.get(Episode, episode_id)
-        if not episode:
-            raise HTTPException(404, "No such episode")
+        episode, group = _episode_for(s, episode_id, current_user(request))
         saved = (episode.report or {}).get("translations", {})
         if lang == "hi-IN":
             return {"lang": lang, "lines": [l["text"] for l in episode.script]}
         if lang not in saved:
-            group = s.get(Group, episode.group_id)
             if msg := over_cap(s, "translate", group.slug):
                 raise HTTPException(429, msg)
             count_use(s, "translate", group.slug)
@@ -267,13 +365,18 @@ def translate_episode(episode_id: int, lang: str):
 
 
 @app.get("/api/episodes/{episode_id}/audio")
-def episode_audio(episode_id: int):
+def episode_audio(episode_id: int, request: Request, token: str | None = None):
+    """Audio for the player. <audio> tags can't send headers, so the token may come as ?token=."""
+    user = current_user(request)
+    if not user and token:
+        from .auth import _lookup
+        user = _lookup(token)
     with Session() as s:
-        episode = s.get(Episode, episode_id)
-        if not episode or not episode.audio_path:
+        episode, _ = _episode_for(s, episode_id, user)
+        if not episode.audio_path:
             raise HTTPException(404, "This episode has no audio")
         data, mime = load_audio(s, episode.audio_path)
-        return Response(data, media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
+        return Response(data, media_type=mime, headers={"Cache-Control": "private, max-age=3600"})
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True), name="static")

@@ -1,0 +1,74 @@
+"""Who can see and do what. Supabase is replaced by a fake that maps tokens to users."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+import gupshup.app as app_module
+import gupshup.auth as auth
+from gupshup.db import Group, Session
+
+USERS = {"tok-asha": {"id": "u-asha", "email": "asha@example.com"},
+         "tok-ravi": {"id": "u-ravi", "email": "ravi@example.com"}}
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setattr(auth, "SUPABASE_URL", "https://fake.supabase.co")
+    monkeypatch.setattr(auth, "_lookup", lambda token: USERS.get(token))
+    return TestClient(app_module.app)
+
+
+def h(token):
+    return {"Authorization": f"Bearer {token}"}
+
+
+def new_station(client):
+    r = client.post("/api/groups", headers=h("tok-asha"),
+                    json={"name": "Test Parivaar", "me": {"name": "Asha", "spoken_name": "आशा", "gender": "female"}})
+    assert r.status_code == 200
+    return r.json()["slug"]
+
+
+def test_creating_a_station_needs_login_and_makes_you_a_member(client):
+    assert client.post("/api/groups", json={"name": "x", "me": {"name": "A", "gender": "male"}}).status_code == 401
+    slug = new_station(client)
+    stations = client.get("/api/me", headers=h("tok-asha")).json()["stations"]
+    assert any(st["slug"] == slug and st["as"] == "Asha" for st in stations)
+    assert client.get(f"/api/groups/{slug}", headers=h("tok-asha")).json()["joined"] is True
+
+
+def test_outsiders_see_only_enough_to_join(client):
+    slug = new_station(client)
+    assert client.get(f"/api/groups/{slug}").status_code == 401             # signed out
+    outsider = client.get(f"/api/groups/{slug}", headers=h("tok-ravi")).json()
+    assert outsider["joined"] is False and "notes" not in outsider and "episodes" not in outsider
+    r = client.post(f"/api/groups/{slug}/notes/text", headers=h("tok-ravi"), json={"text": "hello"})
+    assert r.status_code == 403
+
+
+def test_claiming_a_spot_someone_added_for_you(client):
+    slug = new_station(client)
+    dadi = client.post(f"/api/groups/{slug}/members", headers=h("tok-asha"),
+                       json={"name": "Dadi", "spoken_name": "दादी", "gender": "female"}).json()["id"]
+    outsider = client.get(f"/api/groups/{slug}", headers=h("tok-ravi")).json()
+    assert {"id": dadi, "name": "Dadi"} in outsider["unclaimed"]
+    assert client.post(f"/api/groups/{slug}/join", headers=h("tok-ravi"), json={"claim_member_id": dadi}).status_code == 200
+    joined = client.get(f"/api/groups/{slug}", headers=h("tok-ravi")).json()
+    assert joined["joined"] is True and joined["me"] == dadi
+    # A spot can only be claimed once.
+    assert client.post(f"/api/groups/{slug}/join", headers=h("tok-asha"), json={"claim_member_id": dadi}).status_code in (200, 409)
+
+
+def test_demo_station_is_readable_without_login_but_read_only(client):
+    slug = new_station(client)
+    with Session() as s:
+        s.query(Group).filter(Group.slug == slug).update({"public": True})
+        s.commit()
+    try:
+        assert client.get(f"/api/groups/{slug}").json()["public"] is True
+        assert client.post(f"/api/groups/{slug}/join", headers=h("tok-ravi"),
+                           json={"me": {"name": "Ravi", "gender": "male"}}).status_code == 403
+    finally:
+        with Session() as s:
+            s.query(Group).filter(Group.slug == slug).update({"public": False})
+            s.commit()

@@ -35,6 +35,7 @@ class Group(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     slug: Mapped[str] = mapped_column(String(40), unique=True)
     name: Mapped[str] = mapped_column(String(80))
+    public: Mapped[bool] = mapped_column(Boolean, default=False)  # the demo family: readable without login
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
     members: Mapped[list["Member"]] = relationship(back_populates="group", order_by="Member.id")
 
@@ -48,6 +49,7 @@ class Member(Base):
     gender: Mapped[str] = mapped_column(String(10))        # picks the impression voice
     joined_at: Mapped[dt.date] = mapped_column(Date, default=dt.date.today)
     away_until: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    user_id: Mapped[str | None] = mapped_column(String(64), nullable=True)  # Supabase user; None = no account yet
     group: Mapped[Group] = relationship(back_populates="members")
 
 
@@ -139,3 +141,20 @@ class DailyUsage(Base):
 
 
 Base.metadata.create_all(engine)
+
+
+def _add_missing_columns() -> None:
+    """create_all doesn't add columns to existing tables; add the ones newer code expects."""
+    from sqlalchemy import inspect, text
+    wanted = {"groups": [("public", "BOOLEAN DEFAULT FALSE")],
+              "members": [("user_id", "VARCHAR(64)")]}
+    with engine.begin() as conn:
+        insp = inspect(conn)
+        for table, columns in wanted.items():
+            have = {c["name"] for c in insp.get_columns(table)}
+            for name, ddl in columns:
+                if name not in have:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
+
+
+_add_missing_columns()
