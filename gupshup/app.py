@@ -140,6 +140,15 @@ def _quiet_days(session, group: Group, day: dt.date) -> list[dict]:
             for i in _silence_info(session, group, day)]
 
 
+def _note_status(session, note: VoiceNote) -> str:
+    """'ok' when the host can use the note, 'private' when all its news is held back as
+    sensitive, 'empty' when nothing usable came out of it. Nobody is left out silently."""
+    facts = session.scalars(select(Fact).where(Fact.note_id == note.id)).all()
+    if any(not f.sensitive or f.approved for f in facts):
+        return "ok"
+    return "private" if facts else "empty"
+
+
 def _save_note(session, member: Member, day: dt.date, transcript: str,
                audio_path: str | None, language: str | None) -> dict:
     """Store a note and its facts. Sensitive facts are stored but not approved for air."""
@@ -219,7 +228,7 @@ def get_group(slug: str, request: Request, day: dt.date | None = None):
                          "has_account": bool(m.user_id), "quiet_days": q["quiet_days"]}
                         for m, q in zip(group.members, _quiet_days(s, group, day))],
             "notes": [{"id": n.id, "member": n.member.name, "transcript": n.transcript,
-                       "has_audio": bool(n.audio_path)} for n in notes],
+                       "has_audio": bool(n.audio_path), "status": _note_status(s, n)} for n in notes],
             "episodes": [{"id": e.id, "day": e.day.isoformat(), "script": e.script,
                           "has_audio": bool(e.audio_path)} for e in episodes],
             "memory": history.memory_board(s, group, day),
@@ -337,7 +346,9 @@ def make_episode(slug: str, body: EpisodeRequest, user: dict = Depends(require_u
                          .order_by(Fact.note_id, Fact.id)).all()
         rows = [f for f in rows if not f.sensitive or f.approved]
         if not rows:
-            raise HTTPException(400, "No voice notes for this day yet")
+            raise HTTPException(400, "No usable notes for this day yet" if s.scalar(
+                select(VoiceNote.id).where(VoiceNote.member_id.in_(members), VoiceNote.day == day))
+                else "No voice notes for this day yet")
         for kind in ("episode", "voice") if body.audio else ("episode",):
             if msg := over_cap(s, kind, slug):
                 raise HTTPException(429, msg)

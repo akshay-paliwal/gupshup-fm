@@ -72,3 +72,16 @@ def test_demo_station_is_readable_without_login_but_read_only(client):
         with Session() as s:
             s.query(Group).filter(Group.slug == slug).update({"public": False})
             s.commit()
+
+
+def test_a_note_the_host_cannot_use_is_flagged_not_silently_dropped(client, monkeypatch):
+    slug = new_station(client)
+    results = iter([[], [{"text": "Asha's exam result was bad", "topic": "exam", "mood": "sad", "quote": None,
+                          "promise": False, "promise_date": None, "sensitive": True}]])
+    monkeypatch.setattr(app_module, "extract_facts", lambda *a: next(results))
+    for text in ("hmm", "result kharab aaya"):
+        client.post(f"/api/groups/{slug}/notes/text", headers=h("tok-asha"), json={"text": text})
+    notes = client.get(f"/api/groups/{slug}", headers=h("tok-asha")).json()["notes"]
+    assert sorted(n["status"] for n in notes) == ["empty", "private"]
+    r = client.post(f"/api/groups/{slug}/episodes", headers=h("tok-asha"), json={"audio": False})
+    assert r.status_code == 400 and "usable" in r.json()["detail"]

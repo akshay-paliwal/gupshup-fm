@@ -66,6 +66,7 @@
   .rec.live { background: var(--on-air); }
   .note { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .note:first-child { border-top: 0; }
+  .note-warn { margin-top: 6px; color: var(--quote); font-size: 14px; }
 
   .board { position: relative; margin-top: 14px; padding: 26px 12px 18px; border-radius: 14px;
     background-color: #2b2018;
@@ -403,7 +404,7 @@ async function renderStation() {
 
   $("memory").innerHTML = renderMemory(state.memory || []);
   $("notes").innerHTML = state.notes.map(n =>
-    `<div class="note"><strong>${esc(n.member)}</strong> <span class="muted">· ${n.has_audio ? "voice note" : "typed"}</span><br>${esc(n.transcript)}</div>`).join("")
+    `<div class="note"><strong>${esc(n.member)}</strong> <span class="muted">· ${n.has_audio ? "voice note" : "typed"}</span><br>${esc(n.transcript)}${NOTE_WARN[n.status] ? `<div class="note-warn">${NOTE_WARN[n.status]}</div>` : ""}</div>`).join("")
     || '<p class="muted">No notes yet today.</p>';
 }
 
@@ -517,6 +518,11 @@ $("savePersona").onclick = async () => {
 $("awayBtn").onclick = async () => {
   try { await post(`/api/groups/${slug}/away`, { days: state.my_away_until ? 0 : 3 }); route(); }
   catch (e) { $("noteErr").textContent = e.message; }
+};
+
+const NOTE_WARN = {
+  empty: "⚠️ The host couldn't find any news in this note, so it won't be in the show. Record it again or type it.",
+  private: "🔒 This sounded private, so it stays off air.",
 };
 
 $("makeEp").onclick = async () => {
