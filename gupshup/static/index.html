@@ -290,7 +290,39 @@ function renderEpisode(e, translated, canEdit) {
   }).join("");
   const audio = e.has_audio ? `<audio controls preload="none" src="${audioSrc(e.id)}"></audio>`
     : canEdit ? `<button class="ghost voice-btn" data-id="${e.id}" style="margin:2px 0 12px">🔊 Voice this episode</button>` : "";
-  return `${audio}<div class="script">${lines}</div>`;
+  const share = `<button class="ghost share-btn" data-id="${e.id}" style="margin:0 0 12px">💬 Send to WhatsApp</button>`;
+  return `${audio}${share}<div class="script">${lines}</div>`;
+}
+
+// ---------- send an episode to the family WhatsApp group ----------
+
+function shareText(e) {
+  const host = e.script.filter(l => l.speaker.toLowerCase() === "host" && !["intro", "outro"].includes(l.kind));
+  const punchlines = host.filter(l => l.delivery === "deadpan");
+  const picks = (punchlines.length >= 2 ? punchlines : host).slice(0, 3);
+  return `📻 ${state.name} · Gupshup FM · ${e.day}\n\n${picks.map(l => "🎙️ " + l.text).join("\n")}\n\nPoora show suno: ${inviteLink}`;
+}
+
+const audioFiles = {};  // episode id -> promise of an MP3 File, fetched ahead so sharing stays instant
+function audioFile(e) {
+  audioFiles[e.id] ??= fetch(audioSrc(e.id)).then(r => r.ok ? r.blob() : Promise.reject(new Error("audio")))
+    .then(b => new File([b], `gupshup-fm-${e.day}.mp3`, { type: "audio/mpeg" }))
+    .catch(err => { delete audioFiles[e.id]; throw err; });  // let the next tap retry
+  return audioFiles[e.id];
+}
+const canShareFiles = () => !!navigator.canShare && navigator.canShare({ files: [new File([""], "x.mp3", { type: "audio/mpeg" })] });
+
+async function shareEpisode(e) {
+  const text = shareText(e);
+  try {
+    if (e.has_audio && canShareFiles()) {  // phones: the show itself, as a voice message
+      return await navigator.share({ files: [await audioFile(e)], text });
+    }
+    if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) return await navigator.share({ text });
+  } catch (err) {
+    if (err.name === "AbortError") return;  // closed the share sheet
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");  // laptops: WhatsApp with the headlines
 }
 
 function hash(text) { let h = 7; for (const ch of text) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); }
@@ -390,6 +422,11 @@ async function renderStation() {
     : '<p class="empty">No episode yet. Once people send their notes, make today\'s show below.</p>';
   $("olderWrap").hidden = !older.length;
   $("older").innerHTML = older.map(e => `<div class="ep"><strong>${e.day}</strong>${renderEpisode(e, null, !readOnly)}</div>`).join("");
+  document.querySelectorAll(".share-btn").forEach(btn => {
+    const ep = state.episodes.find(e => e.id === +btn.dataset.id);
+    if (ep.has_audio && canShareFiles() && btn.closest("#latest")) audioFile(ep).catch(() => {});  // today's only
+    btn.onclick = () => shareEpisode(ep);
+  });
   document.querySelectorAll(".voice-btn").forEach(btn => btn.onclick = async () => {
     busy(btn, true, "The cast is recording…"); $("epErr").textContent = "";
     try { await api(`/api/episodes/${btn.dataset.id}/audio`, { method: "POST" }); route(); }
