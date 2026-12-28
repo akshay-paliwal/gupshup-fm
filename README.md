@@ -18,6 +18,7 @@ mic, with a shouted howler written from your own history.
 | 📢 **The howler** | Quiet members get teased, nudged, then howled at (once), then a sincere check-in with no jokes |
 | 🎙️ **A cast that acts** | Host, impressions of each member, and Mummy shouting, via emotion tags in Sarvam's latest TTS model |
 | 🌏 **10 languages** | Send notes in your language, read the episode in yours |
+| 💬 **Straight to the family group** | One tap sends the episode to WhatsApp: the audio itself on phones, the best punchlines on laptops |
 
 Built for the [Sarvam AI Year-End Hackathon](https://sarvam-year-end-hackathon.vercel.app/),
 track **Call Family More**.
@@ -207,6 +208,7 @@ loudness.
 | History: callbacks, promises, running jokes | Done |
 | Silence reminders and the howler, with a scolder each station picks | Done |
 | Demo family with seven days of history (public, read-only) | Done |
+| Send to WhatsApp (suggested by another builder) | Done |
 | 20-day evaluation and fixes | Done |
 
 ## Deploy
