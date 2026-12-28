@@ -46,7 +46,10 @@
   .onair.off .dot { animation: none; background: var(--muted); }
   @keyframes pulse { 50% { opacity: .3; } }
   audio { width: 100%; margin: 4px 0 12px; }
-  .script p { margin: 0 0 9px; font-size: 15px; }
+  .script p { margin: 0 0 9px; font-size: 15px; transition: opacity .2s; }
+  .script.playing p { opacity: .45; }
+  .script.playing p.now { opacity: 1; }
+  .script p.now .line { font-weight: 600; }
   .who { display: inline-block; min-width: 76px; font: 600 11px Inter; text-transform: uppercase;
     letter-spacing: .05em; color: var(--muted); }
   .who.quote, .line.quote { color: var(--quote); }
@@ -286,12 +289,36 @@ function renderEpisode(e, translated, canEdit) {
     const cls = isQuote ? "quote" : isMummy ? "mummy" : "";
     const who = isQuote ? l.speaker : isMummy ? (state?.persona || "Mummy") : "Host";
     const text = translated ? translated[i] : l.text;
-    return `<p><span class="who ${cls}">${esc(who)}</span><span class="line ${cls}">${esc(text)}</span></p>`;
+    return `<p data-i="${i}"><span class="who ${cls}">${esc(who)}</span><span class="line ${cls}">${esc(text)}</span></p>`;
   }).join("");
-  const audio = e.has_audio ? `<audio controls preload="none" src="${audioSrc(e.id)}"></audio>`
+  const audio = e.has_audio ? `<audio controls preload="none" data-id="${e.id}" src="${audioSrc(e.id)}"></audio>`
     : canEdit ? `<button class="ghost voice-btn" data-id="${e.id}" style="margin:2px 0 12px">🔊 Voice this episode</button>` : "";
   const share = `<button class="ghost share-btn" data-id="${e.id}" style="margin:0 0 12px">💬 Send to WhatsApp</button>`;
-  return `${audio}${share}<div class="script">${lines}</div>`;
+  return `${audio}${share}<div class="script" data-id="${e.id}">${lines}</div>`;
+}
+
+// ---------- light up the line being spoken, like a karaoke screen ----------
+
+function follow(audio) {
+  const ep = state.episodes.find(e => e.id === +audio.dataset.id);
+  const script = document.querySelector(`.script[data-id="${audio.dataset.id}"]`);
+  if (!ep?.starts || !script) return;  // episodes voiced before timings were saved
+  const rows = script.querySelectorAll("p");
+  let current = -1;
+  const update = () => {
+    let i = -1;
+    while (i + 1 < ep.starts.length && ep.starts[i + 1] <= audio.currentTime + 0.05) i++;
+    if (i === current) return;
+    rows[current]?.classList.remove("now");
+    current = i;
+    if (i < 0) return;
+    rows[i].classList.add("now");
+    if (!audio.paused) rows[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  audio.addEventListener("timeupdate", update);
+  audio.addEventListener("seeked", update);
+  audio.addEventListener("play", () => script.classList.add("playing"));
+  audio.addEventListener("ended", () => { script.classList.remove("playing"); rows[current]?.classList.remove("now"); current = -1; });
 }
 
 // ---------- send an episode to the family WhatsApp group ----------
@@ -422,6 +449,7 @@ async function renderStation() {
     : '<p class="empty">No episode yet. Once people send their notes, make today\'s show below.</p>';
   $("olderWrap").hidden = !older.length;
   $("older").innerHTML = older.map(e => `<div class="ep"><strong>${e.day}</strong>${renderEpisode(e, null, !readOnly)}</div>`).join("");
+  document.querySelectorAll("audio[data-id]").forEach(follow);
   document.querySelectorAll(".share-btn").forEach(btn => {
     const ep = state.episodes.find(e => e.id === +btn.dataset.id);
     if (ep.has_audio && canShareFiles() && btn.closest("#latest")) audioFile(ep).catch(() => {});  // today's only

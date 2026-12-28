@@ -24,7 +24,7 @@ from .db import Episode, Fact, Group, Member, Reminder, Session, VoiceNote
 from .silence import quiet_members, returning
 from .facts import extract_facts
 from .languages import LANGUAGES
-from .pipeline import make_script, render_audio
+from .pipeline import make_script, render_audio_timed
 from .storage import count_use, load_audio, over_cap, save_audio, to_mp3
 from .translate import translate_script
 
@@ -230,7 +230,8 @@ def get_group(slug: str, request: Request, day: dt.date | None = None):
             "notes": [{"id": n.id, "member": n.member.name, "transcript": n.transcript,
                        "has_audio": bool(n.audio_path), "status": _note_status(s, n)} for n in notes],
             "episodes": [{"id": e.id, "day": e.day.isoformat(), "script": e.script,
-                          "has_audio": bool(e.audio_path)} for e in episodes],
+                          "has_audio": bool(e.audio_path), "starts": (e.report or {}).get("starts")}
+                         for e in episodes],
             "memory": history.memory_board(s, group, day),
         }
 
@@ -377,10 +378,11 @@ def make_episode(slug: str, body: EpisodeRequest, user: dict = Depends(require_u
         count_use(s, "episode", slug)
         if body.audio:
             try:
-                wav = render_audio(lines, {m.name: m.gender for m in members.values()})
+                wav, starts = render_audio_timed(lines, {m.name: m.gender for m in members.values()})
             except sarvam.SarvamError as e:
                 raise HTTPException(502, f"Voicing the episode failed: {e}")
             episode.audio_path = save_audio(s, to_mp3(wav), "audio/mpeg")
+            episode.report = {**report, "starts": starts}
             count_use(s, "voice", slug)
         s.add(episode)
         s.commit()
@@ -411,10 +413,11 @@ def voice_episode(episode_id: int, request: Request):
         if msg := over_cap(s, "voice", group.slug):
             raise HTTPException(429, msg)
         try:
-            wav = render_audio(episode.script, {m.name: m.gender for m in group.members})
+            wav, starts = render_audio_timed(episode.script, {m.name: m.gender for m in group.members})
         except sarvam.SarvamError as e:
             raise HTTPException(502, f"Voicing the episode failed: {e}")
         episode.audio_path = save_audio(s, to_mp3(wav), "audio/mpeg")
+        episode.report = {**(episode.report or {}), "starts": starts}  # a new dict, so the change is saved
         count_use(s, "voice", group.slug)
         s.commit()
         return {"id": episode.id, "has_audio": True}
@@ -461,7 +464,19 @@ def episode_audio(episode_id: int, request: Request, token: str | None = None):
         if not episode.audio_path:
             raise HTTPException(404, "This episode has no audio")
         data, mime = load_audio(s, episode.audio_path)
-        return Response(data, media_type=mime, headers={"Cache-Control": "private, max-age=3600"})
+    headers = {"Cache-Control": "private, max-age=3600", "Accept-Ranges": "bytes"}
+    # Browsers only let listeners skip around (and the script follow along) when the audio
+    # can be fetched in byte ranges.
+    match = re.fullmatch(r"bytes=(\d*)-(\d*)", request.headers.get("range", "").strip())
+    if match and (match[1] or match[2]):
+        size = len(data)
+        start, end = (int(match[1]), int(match[2] or size - 1)) if match[1] else (size - int(match[2]), size - 1)
+        start, end = max(start, 0), min(end, size - 1)
+        if start > end:
+            return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+        headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+        return Response(data[start:end + 1], status_code=206, media_type=mime, headers=headers)
+    return Response(data, media_type=mime, headers=headers)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True), name="static")

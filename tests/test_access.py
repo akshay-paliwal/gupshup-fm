@@ -85,3 +85,19 @@ def test_a_note_the_host_cannot_use_is_flagged_not_silently_dropped(client, monk
     assert sorted(n["status"] for n in notes) == ["empty", "private"]
     r = client.post(f"/api/groups/{slug}/episodes", headers=h("tok-asha"), json={"audio": False})
     assert r.status_code == 400 and "usable" in r.json()["detail"]
+
+
+def test_episode_audio_supports_byte_ranges_so_listeners_can_skip(client, monkeypatch):
+    monkeypatch.setattr(app_module, "load_audio", lambda s, path: (bytes(range(100)), "audio/mpeg"))
+    slug = new_station(client)
+    from gupshup.db import Episode
+    with Session() as s:
+        group = s.query(Group).filter_by(slug=slug).one()
+        ep = Episode(group_id=group.id, day=__import__("datetime").date(2026, 12, 1), script=[], report={}, audio_path="blob:1")
+        s.add(ep)
+        s.commit()
+        eid = ep.id
+    r = client.get(f"/api/episodes/{eid}/audio", headers={**h("tok-asha"), "Range": "bytes=10-19"})
+    assert r.status_code == 206 and r.content == bytes(range(10, 20))
+    assert r.headers["content-range"] == "bytes 10-19/100"
+    assert client.get(f"/api/episodes/{eid}/audio", headers=h("tok-asha")).content == bytes(range(100))
