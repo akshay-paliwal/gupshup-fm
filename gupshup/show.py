@@ -53,10 +53,12 @@ Then, in `lines`, write 3 to 5 lines in Hindi that land the chosen idea:
    Use one of these devices, which work when spoken in Hindi:
    - Side by side: the facts in short fragments, letting the gap speak.
      "पाँच मिनट। सात सीटियाँ।" / "Monday आया था। Gym आज आया।"
-   - Do the maths: "गणित आप खुद लगाइए।"
+   - Let the numbers argue: two numbers from the facts side by side, nothing else.
    - Understatement: "Walk पूरी हुई। Direction थोड़ी अलग थी।"
-   - Mock-serious: "हम कोई इल्ज़ाम नहीं लगा रहे।" / "Case closed."
+   - Mock-serious: a fake-official verdict, written fresh for this news.
    - Obvious impossible exaggeration of a real fact.
+   Write a fresh punchline for this news. Never reuse a stock phrase (no "गणित आप खुद
+   लगाइए", no "Case closed") and never repeat a phrase from PREVIOUS.
    Never use wordplay that only works in English or needs explaining. Every line
    must make sense to a Hindi-speaking grandparent hearing it once. If unsure, cut it.
 
@@ -68,7 +70,7 @@ Facts
 - Retell facts exactly: if the tea tastes of Maggi, say the tea tastes of Maggi,
   not that Maggi is made in the tea.
 - State only what the facts say. Exaggerate only in obviously impossible ways
-  ("उस चम्मच का size बाल्टी जितना होगा") or as a question ("गणित आप खुद लगाइए").
+  ("उस चम्मच का size बाल्टी जितना होगा") or as a question.
 - Never add events, numbers, reasons or quotes. Use counts exactly as given.
 - If a fact's mood is sad or worried, give it one warm line (delivery soft) and no
   joke at all.
@@ -296,8 +298,14 @@ def judge_segments(facts: dict, candidates: list[list[dict]]) -> dict:
                             model=os.environ.get("RG_JUDGE_MODEL", sarvam.WRITER_MODEL))
 
 
+# Catchphrases the model reaches for in every segment. The first is banned outright; the
+# others may air once per show, so they stay a surprise.
+CRUTCH = re.compile(r"गणित|खुद लगा")
+ONCE_PER_SHOW = ("case closed", "इल्ज़ाम")
+
+
 def segment_problems(lines: list[dict], member: str, names: dict, facts_by_id: dict,
-                     used: set[str]) -> list[str]:
+                     used: set[str], aired: str = "") -> list[str]:
     """Plain-code checks on one candidate segment. Any problem disqualifies it, so lines
     are never cut out of a segment (cutting leaves lines without their context)."""
     problems, named, borrowed = [], set(), 0
@@ -319,6 +327,10 @@ def segment_problems(lines: list[dict], member: str, names: dict, facts_by_id: d
             problems.append(f"line {i} has numbers not in its facts: {sorted(bad)}")
         if text.rstrip().endswith(":") and not (nxt and nxt["kind"] == "quote"):
             problems.append(f"line {i} introduces a quote that doesn't follow")
+        if CRUTCH.search(text):
+            problems.append(f"line {i} uses a stock catchphrase")
+        if repeated := [p for p in ONCE_PER_SHOW if p in text.lower() and p in aired.lower()]:
+            problems.append(f"line {i} repeats {repeated[0]!r} from earlier in the show")
         if i > 0 and line["fact_ids"] and set(line["fact_ids"]) <= used:
             problems.append(f"line {i} only repeats earlier news")
     if borrowed > 1:
@@ -330,7 +342,7 @@ def segment_problems(lines: list[dict], member: str, names: dict, facts_by_id: d
 
 
 def write_segment(member: str, today: list[dict], history: list[dict], names: dict,
-                  previous: str | None, used: set[str]) -> tuple[dict, list[list[dict]]]:
+                  previous: str | None, used: set[str], aired: str = "") -> tuple[dict, list[list[dict]]]:
     """Draft CANDIDATES versions of one member's segment in parallel. Versions failing the
     code checks are dropped; the judge ranks the rest. Returns (notes, ranked versions):
     the first is used, the others are fallbacks if the final fact check rejects it."""
@@ -348,7 +360,7 @@ def write_segment(member: str, today: list[dict], history: list[dict], names: di
         drafts = list(pool.map(lambda v: _draft_segment(payload, v, mine, used), range(CANDIDATES)))
 
     facts_by_id = {f["id"]: f for f in today + history}
-    checked = [(angle, lines, segment_problems(lines, member, names, facts_by_id, used))
+    checked = [(angle, lines, segment_problems(lines, member, names, facts_by_id, used, aired))
                for angle, lines in drafts]
     clean = [c for c in checked if not c[2]]
     pool_ = clean or sorted(checked, key=lambda c: len(c[2]))[:1]  # nothing clean: least-bad one
@@ -473,7 +485,8 @@ def write_show(today: list[dict], history: list[dict], quiet: list[dict], date: 
         if all(told.count(f["id"]) >= 2 for f in today if f["member"] == member):
             continue  # an earlier segment already told this member's news properly
         previous = parts[-1]["versions"][0][-1]["text"] if len(parts) > 1 else None
-        notes, versions = write_segment(member, today, history, names, previous, used)
+        aired = " ".join(l["text"] for part in parts for l in part["versions"][0])
+        notes, versions = write_segment(member, today, history, names, previous, used, aired)
         angles[member] = notes
         back = next((w for w in welcomes if w["member"] == member), None)
         if back:  # a hero's welcome for someone who was quiet for days

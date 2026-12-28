@@ -81,3 +81,14 @@ def test_segment_problems_catch_unnamed_subject_and_borrowing():
     problems = segment_problems(bad, "Mummy", names, facts, set())
     assert any("before naming Papa" in p for p in problems)
     assert any("at most 1" in p for p in problems)
+
+
+def test_segment_problems_catch_stock_catchphrases():
+    from gupshup.show import segment_problems
+    names, facts = {"Mummy": "मम्मी"}, {"F1": {"member": "Mummy", "text": "Mummy made halwa."}}
+    crutch = [line(text="मम्मी ने हलवा बनाया। गणित आप खुद लगाइए।", fact_ids=("F1",))]
+    assert any("stock catchphrase" in p for p in segment_problems(crutch, "Mummy", names, facts, set()))
+    closed = [line(text="मम्मी ने हलवा बनाया। Case closed.", fact_ids=("F1",))]
+    assert segment_problems(closed, "Mummy", names, facts, set(), aired="") == []
+    assert any("repeats" in p for p in segment_problems(closed, "Mummy", names, facts, set(),
+                                                        aired="पापा सो गए। Case closed."))
