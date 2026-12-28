@@ -101,3 +101,6 @@ def test_episode_audio_supports_byte_ranges_so_listeners_can_skip(client, monkey
     assert r.status_code == 206 and r.content == bytes(range(10, 20))
     assert r.headers["content-range"] == "bytes 10-19/100"
     assert client.get(f"/api/episodes/{eid}/audio", headers=h("tok-asha")).content == bytes(range(100))
+    with Session() as s:  # the tests share the local database; leave no fake episode behind
+        s.delete(s.get(Episode, eid))
+        s.commit()

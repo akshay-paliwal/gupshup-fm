@@ -29,6 +29,8 @@ def main() -> None:
     with Session() as s:
         for ep in s.scalars(select(Episode).where(Episode.audio_path.is_not(None))):
             group = s.get(Group, ep.group_id)
+            if not ep.script:  # nothing to time
+                continue
             if (ep.report or {}).get("starts"):
                 timings[(group.slug, ep.day)] = ep.report["starts"]
                 continue
