@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-05",
+ "group": "Gupta parivaar",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Dadi",
+   "text": "Dadi taught Chintu how to make a video call today, or at least she will say she taught him.",
+   "quote": "मैंने ही सिखाया ऐसा बोलूँगी।",
+   "mood": "funny",
+   "topic": "technology"
+  },
+  {
+   "id": "F2",
+   "member": "Dadi",
+   "text": "Chintu was actually the one teaching Dadi how to make a video call.",
+   "quote": "मुझे वो सिखा रहा था",
+   "mood": "funny",
+   "topic": "technology"
+  },
+  {
+   "id": "F3",
+   "member": "Chintu",
+   "text": "Dadi showed only her ear on a video call today for twenty minutes.",
+   "quote": "Dadi ne aaj video call pe pura time sirf apna kaan dikhaya. Bees minute tak.",
+   "mood": "funny",
+   "topic": "family"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Mummy made carrot halwa today and everyone had it twice.",
+   "quote": "आज मैंने गाजर का हलवा बनाया और सबने दो बार लिया।",
+   "mood": "happy",
+   "topic": "food"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": []
+}

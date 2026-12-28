@@ -1,0 +1,227 @@
+{
+ "date": "2026-12-14",
+ "group": "Joshi family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa washed the car today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "Papa spent two hours washing the car.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Papa",
+   "text": "It rained in the evening.",
+   "quote": "शाम को बारिश हो गई",
+   "mood": "neutral",
+   "topic": "weather"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Papa said these clouds are his enemies after his car was washed and then it rained.",
+   "quote": null,
+   "mood": "funny",
+   "topic": "weather"
+  },
+  {
+   "id": "F5",
+   "member": "Golu",
+   "text": "Golu made a volcano in the science project at school today.",
+   "quote": "Maine aaj school mein science project mein volcano banaya.",
+   "mood": "neutral",
+   "topic": "school"
+  },
+  {
+   "id": "F6",
+   "member": "Golu",
+   "text": "The volcano did not explode.",
+   "quote": "Woh phata nahi",
+   "mood": "neutral",
+   "topic": "school"
+  },
+  {
+   "id": "F7",
+   "member": "Golu",
+   "text": "The volcano spilled on the teacher's clothes.",
+   "quote": "teacher ke kapdon pe thoda sa phat gaya",
+   "mood": "funny",
+   "topic": "school"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, पापा की खबर। आज पापा ने गाड़ी धोई।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पूरे दो घंटे। साबुन, पानी, पूरी मेहनत।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Papa",
+   "delivery": "excuse",
+   "text": "शाम को बारिश हो गई",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "मम्मी बता रही हैं, पापा का फैसला आ चुका है — ये बादल उनके दुश्मन हैं।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दो घंटे की मेहनत। एक शाम की बारिश।",
+   "fact_ids": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और उसी शाम की बारिश पे अब मम्मी की तरफ से एक बड़ी खबर आई है।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "मम्मी बता रही हैं — पापा ने आज बादलों को अपना enemy एलान कर दिया है।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "गाड़ी धुली, शाम को बारिश आ गई, और घर में मौसम से जंग छिड़ गई।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "मौसम विभाग का official जवाब आ गया है — बादल किसी के enemy नहीं होते। वो सब पर बरसते हैं।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, गोलू की खबर। आज school में science project में गोलू ने volcano बनाया!",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पूरे दिन की मेहनत, और नतीजा गोलू की ज़ुबानी:",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Golu",
+   "delivery": "excuse",
+   "text": "Woh phata nahi",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "फिर गोलू ने धीरे से आगे बताया:",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Golu",
+   "delivery": "excuse",
+   "text": "teacher ke kapdon pe thoda sa phat gaya",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Volcano नहीं फटा। फटना थोड़ा सा हुआ — teacher के कपड़ों पे।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": [
+  "golu is quoted 2 times"
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "date": "2026-12-07",
+ "group": "Patil family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Aai",
+   "text": "Aai argued with the vegetable vendor for ten minutes to get two rupees less.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "market"
+  },
+  {
+   "id": "F2",
+   "member": "Aai",
+   "text": "Aai forgot the shopping bag at the market after coming home.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "market"
+  },
+  {
+   "id": "F3",
+   "member": "Baba",
+   "text": "Baba went for a walk this morning.",
+   "quote": "आज सकाळी मी walk ला गेलो",
+   "mood": "neutral",
+   "topic": "walk"
+  },
+  {
+   "id": "F4",
+   "member": "Baba",
+   "text": "Baba saw a vada pav cart on the way.",
+   "quote": "वाटेत वडापावची गाडी दिसली",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Baba",
+   "text": "Baba ate two vada pavs.",
+   "quote": "दोन वडापाव खाल्ले",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Baba",
+   "text": "The walk ended right there.",
+   "quote": "walk तिथेच संपला",
+   "mood": "funny",
+   "topic": "walk"
+  },
+  {
+   "id": "F7",
+   "member": "Sai",
+   "text": "Sai said that in Pune today it rained so much that his scooty got half-submerged.",
+   "quote": "Pune mein aaj itni baarish hui ki meri scooty half doob gayi.",
+   "mood": "neutral",
+   "topic": "weather"
+  },
+  {
+   "id": "F8",
+   "member": "Sai",
+   "text": "Sai pushed his scooty for two kilometers to bring it home.",
+   "quote": "Main dhakka maar ke ghar laaya, do kilometre.",
+   "mood": "neutral",
+   "topic": "travel"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Market से बड़ी खबर! आई ने सब्ज़ी वाले से दस मिनट की बहस लड़ी!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और जीत भी मिली — पूरे दो रुपये कम।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "घर आईं तो एक चीज़ घर आई, एक नहीं आई।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दो रुपये जीतकर लाईं। पूरा बैग market में छोड़ दिया।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात बाबा की। आज सुबह वो walk पर निकले।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "रास्ते में वडापाव की गाडी दिखी... और फिर जो हुआ, वो सुनो।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Baba",
+   "delivery": "excuse",
+   "text": "दोन वडापाव खाल्ले",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दो वडापाव खत्म। Walk भी वहीं खत्म।",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बाबा की walk की खबर आपने सुनी। अब साई की walk, सीधे पुणे से।",
+   "fact_ids": [
+    "F8"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पुणे में इतनी बारिश हुई कि साई की scooty आधी डूब गई। पूरी आधी।",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "लेकिन scooty को घर तो पहुँचाना था। सुनिए साई ने क्या किया।",
+   "fact_ids": [
+    "F8"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Sai",
+   "delivery": "excuse",
+   "text": "Main dhakka maar ke ghar laaya, do kilometre.",
+   "fact_ids": [
+    "F8"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "बाबा की walk थी। साई की भी walk थी। फर्क बस इतना — साई के साथ आधी डूबी scooty चल रही थी।",
+   "fact_ids": [
+    "F7",
+    "F8"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [
+  {
+   "text": "जीत के बाद घर लौटीं। सिर ऊँचा।",
+   "reason": "unsupported: Adds 'सिर ऊँचा' and 'जीत के बाद' as new emotional details not in facts."
+  },
+  {
+   "text": "बाबा की walk की कहानी हो गई। अब साई की खबर — और ये walk किसी ने plan नहीं की थी।",
+   "reason": "unsupported: Claims the walk was unplanned, a new detail not in the facts."
+  }
+ ],
+ "problems": []
+}

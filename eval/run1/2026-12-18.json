@@ -1,0 +1,235 @@
+{
+ "date": "2026-12-18",
+ "group": "Flatmates",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Ayesha",
+   "text": "Someone ate Ayesha's labelled yogurt from the fridge again.",
+   "quote": "Someone ate my labelled yogurt from the fridge again.",
+   "mood": "worried",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Ayesha",
+   "text": "It was the third time this week that someone ate Ayesha's labelled yogurt from the fridge.",
+   "quote": "Third time this week.",
+   "mood": "worried",
+   "topic": "food"
+  },
+  {
+   "id": "F3",
+   "member": "Jay",
+   "text": "Jay did not eat Ayesha's yogurt.",
+   "quote": "I did not eat Ayesha's yogurt.",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Jay",
+   "text": "Jay ate a yogurt.",
+   "quote": "I ate a yogurt.",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Jay",
+   "text": "Jay said whose the yogurt was is a philosophical question.",
+   "quote": "Whose it was is a philosophical question.",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Nora",
+   "text": "Nora created a watering schedule for the plants at home for the first time today.",
+   "quote": "Main aaj pehli baar ghar pe plants ke liye ek watering schedule banaya",
+   "mood": "happy",
+   "topic": "plants"
+  },
+  {
+   "id": "F7",
+   "member": "Nora",
+   "text": "Nora made the watering schedule in an Excel sheet.",
+   "quote": "Excel sheet mein",
+   "mood": "happy",
+   "topic": "work"
+  },
+  {
+   "id": "F8",
+   "member": "Nora",
+   "text": "Nothing happened to the plants.",
+   "quote": "Plants ka kuch nahi hua",
+   "mood": "neutral",
+   "topic": "plants"
+  },
+  {
+   "id": "F9",
+   "member": "Nora",
+   "text": "The Excel sheet is very beautiful.",
+   "quote": "sheet bahut sundar hai",
+   "mood": "happy",
+   "topic": "work"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "soft",
+   "text": "अब बात आयशा की। और इस खबर पर हंसी नहीं, दिल में जगह चाहिए।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "soft",
+   "text": "फ्रिज में नाम लिखकर रखा yogurt, और किसी ने फिर खा लिया। इस हफ्ते तीसरी बार।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Ayesha",
+   "delivery": "excuse",
+   "text": "Third time this week.",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "soft",
+   "text": "आयशा, हम सब आपके साथ हैं। नाम लिखना काफी नहीं, अब चौकीदारी बहाल कीजिए।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब fridge case में एक नया मोड़। जय ने अपना बयान दिया है।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "जय कहते हैं — आयशा का yogurt मैंने नहीं खाया।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Jay",
+   "delivery": "excuse",
+   "text": "I ate a yogurt.",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और yogurt का मालिक कौन था, इस सवाल पर जय ने एक बड़ा बयान दिया:",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Jay",
+   "delivery": "excuse",
+   "text": "Whose it was is a philosophical question.",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "एक yogurt खाया। आयशा का नहीं। किसका था — वो अब philosophy department के पास है।",
+   "fact_ids": [
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "घर के plants में आज system आ गया! नोरा ने पहली बार watering schedule बनाई है।",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और वो schedule है पूरी Excel sheet में।",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Nora",
+   "delivery": "excuse",
+   "text": "Main aaj pehli baar ghar pe plants ke liye ek watering schedule banaya",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "पौधों का कुछ नहीं हुआ। Sheet बहुत सुंदर है।",
+   "fact_ids": [
+    "F8",
+    "F9"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": [
+  "jay is quoted 2 times"
+ ]
+}

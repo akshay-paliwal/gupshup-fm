@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-12",
+ "group": "Khan family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Abbu",
+   "text": "Abbu spent one hour looking for the new TV remote.",
+   "quote": null,
+   "mood": "funny",
+   "topic": "miscellaneous"
+  },
+  {
+   "id": "F2",
+   "member": "Zoya",
+   "text": "Zoya attempted to make biryani for the first time today.",
+   "quote": null,
+   "mood": "funny",
+   "topic": "food"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात अब्बू की।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब्बू आज एक पूरा घंटा नई TV का remote ढूँढते रहे।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "एक घंटा, दोस्तो। नई TV, नया remote — और operation पूरे घंटे का।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Remote नया था। गुम करने की आदत पुरानी।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "और अब, ज़ोया की खबर। रसोई से एक बड़ी update आ रही है।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "ज़ोया ने आज पहली बार बिरयानी बनाने की कोशिश की है।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पहली बार। और dish सीधे — बिरयानी।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "लोग मैगी से शुरू करते हैं। ज़ोया ने सीधे बिरयानी पकड़ ली।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

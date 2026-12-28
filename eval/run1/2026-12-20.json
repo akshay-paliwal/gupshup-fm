@@ -1,0 +1,228 @@
+{
+ "date": "2026-12-20",
+ "group": "Mehta family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa received the best employee award at the office party.",
+   "quote": "best employee का award मिला",
+   "mood": "happy",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "Papa forgot the boss's name while giving the speech.",
+   "quote": "boss का नाम भूल गया",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Mummy",
+   "text": "Mummy made an Instagram reel for the first time today.",
+   "quote": "आज मैंने पहली बार Instagram reel बनाई",
+   "mood": "happy",
+   "topic": "social media"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Mummy's Instagram reel got seventy views.",
+   "quote": "सत्तर views आए",
+   "mood": "happy",
+   "topic": "social media"
+  },
+  {
+   "id": "F5",
+   "member": "Mummy",
+   "text": "Papa said that this is more than his entire company.",
+   "quote": "ये उनकी पूरी company से ज़्यादा है",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F6",
+   "member": "Chhotu",
+   "text": "Chhotu hid Papa's award today just for fun.",
+   "quote": "Papa ka award chhupa diya, sirf mazaak ke liye",
+   "mood": "funny",
+   "topic": "mischief"
+  },
+  {
+   "id": "F7",
+   "member": "Chhotu",
+   "text": "Chhotu cannot remember where he hid Papa's award.",
+   "quote": "Ab mujhe yaad nahi kahan chhupaya",
+   "mood": "neutral",
+   "topic": "mischief"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "रुकिए सब! बड़ी खबर है — पापा को best employee का award मिला!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Office party में stage पर चढ़े, award लिया, speech शुरू की।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और उसी speech में... boss का नाम याद नहीं आया।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Papa",
+   "delivery": "excuse",
+   "text": "boss का नाम भूल गया",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Award मिला — best employee का। Boss का नाम speech में नहीं मिला।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब मम्मी की खबर। पापा के office से सीधी टक्कर वाली।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "मम्मी ने आज पहली बार Instagram reel बनाई है!",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Views आए — सत्तर। और पापा ने ये बात खुद मानी।",
+   "fact_ids": [
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Mummy",
+   "delivery": "excuse",
+   "text": "ये उनकी पूरी company से ज़्यादा है",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "पापा की पूरी company: हार। मम्मी की पहली reel: जीत।",
+   "fact_ids": [
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "और अब वो award, जिसने पापा को best employee बनाया — आज वो ख़ुद missing हो गया!",
+   "fact_ids": [
+    "F1",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "जाँच में पता चला: छोटू ने पापा का award छुपा दिया था। सिर्फ़ मज़ाक के लिए।",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "लेकिन फिर मामला थोड़ा पेचीदा हो गया। छोटू का बयान सुनिए:",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Chhotu",
+   "delivery": "excuse",
+   "text": "Ab mujhe yaad nahi kahan chhupaya",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "छुपाने वाला छोटू। ढूँढने वाला भी छोटू। Award को बस गवाह चाहिए।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

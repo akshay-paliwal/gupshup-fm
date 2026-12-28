@@ -92,3 +92,12 @@ def test_segment_problems_catch_stock_catchphrases():
     assert segment_problems(closed, "Mummy", names, facts, set(), aired="") == []
     assert any("repeats" in p for p in segment_problems(closed, "Mummy", names, facts, set(),
                                                         aired="पापा सो गए। Case closed."))
+
+
+def test_feelings_in_a_private_note_stay_private():
+    from gupshup.facts import _hold_feelings
+    fact = lambda text, mood, sensitive: {"text": text, "mood": mood, "sensitive": sensitive}
+    held = _hold_feelings([fact("Ritu failed prelims again.", "sad", True), fact("Ritu is very tired.", "sad", False),
+                           fact("Ritu made tea.", "neutral", False)])
+    assert [f["sensitive"] for f in held] == [True, True, False]
+    assert _hold_feelings([fact("Papa is worried about rain.", "worried", False)])[0]["sensitive"] is False

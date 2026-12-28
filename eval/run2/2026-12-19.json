@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-19",
+ "group": "Saxena family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Dadaji",
+   "text": "Dadaji did yoga in the park this morning.",
+   "quote": "आज मैंने park में सुबह योग किया।",
+   "mood": "happy",
+   "topic": "exercise"
+  },
+  {
+   "id": "F2",
+   "member": "Dadaji",
+   "text": "Dadaji got stuck in one asana and two people had to get him out.",
+   "quote": "एक आसन में अटक गया, दो लोगों ने निकाला।",
+   "mood": "funny",
+   "topic": "exercise"
+  },
+  {
+   "id": "F3",
+   "member": "Mummy",
+   "text": "Mummy will go for a walk every evening starting tomorrow, not today.",
+   "quote": "Kal se main roz shaam ko walk pe jaungi, pakka. Aaj se nahi, kal se.",
+   "mood": "neutral",
+   "topic": "exercise"
+  },
+  {
+   "id": "F4",
+   "member": "Kavya",
+   "text": "Kavya had a dance today at her college fest.",
+   "quote": "Mera aaj college fest mein dance tha.",
+   "mood": "happy",
+   "topic": "dance"
+  },
+  {
+   "id": "F5",
+   "member": "Kavya",
+   "text": "The music stopped in the middle of Kavya's dance.",
+   "quote": "Music beech mein band ho gaya",
+   "mood": "neutral",
+   "topic": "dance"
+  },
+  {
+   "id": "F6",
+   "member": "Kavya",
+   "text": "Kavya completed the whole dance without music and people kept clapping.",
+   "quote": "maine bina music ke poora dance kiya, log clap karte rahe",
+   "mood": "funny",
+   "topic": "dance"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": []
+}

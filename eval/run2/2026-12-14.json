@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-14",
+ "group": "Joshi family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa washed the car today, taking two full hours.",
+   "quote": "आज मैंने car धोई, पूरे दो घंटे लगाकर",
+   "mood": "happy",
+   "topic": "car"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "In the evening it rained after Papa washed the car.",
+   "quote": "शाम को बारिश हो गई",
+   "mood": "funny",
+   "topic": "weather"
+  },
+  {
+   "id": "F3",
+   "member": "Mummy",
+   "text": "Papa got his car washed and then it rained.",
+   "quote": "पापा की car धुलने के बाद बारिश हुई",
+   "mood": "funny",
+   "topic": "car"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Papa said these clouds are his enemies.",
+   "quote": "ये बादल उनके दुश्मन हैं",
+   "mood": "funny",
+   "topic": "car"
+  },
+  {
+   "id": "F5",
+   "member": "Golu",
+   "text": "Golu made a volcano for his science project at school today.",
+   "quote": "Maine aaj school mein science project mein volcano banaya.",
+   "mood": "happy",
+   "topic": "school"
+  },
+  {
+   "id": "F6",
+   "member": "Golu",
+   "text": "The volcano did not explode, but a little bit splattered onto the teacher's clothes.",
+   "quote": "Woh phata nahi, par teacher ke kapdon pe thoda sa phat gaya.",
+   "mood": "funny",
+   "topic": "school"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": []
+}

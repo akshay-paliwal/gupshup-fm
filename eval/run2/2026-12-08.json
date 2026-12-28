@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-08",
+ "group": "Bose family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Baba",
+   "text": "Baba bought two kilos of hilsa fish from the market today.",
+   "quote": "আজ আমি বাজার থেকে দুই কেজি ইলিশ এনেছি।",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Baba",
+   "text": "On hearing the price, Ma said it would have been better to buy gold instead.",
+   "quote": "দাম শুনে তোর মা বলল, এর থেকে সোনা কিনলে ভালো হতো।",
+   "mood": "funny",
+   "topic": "money"
+  },
+  {
+   "id": "F3",
+   "member": "Ma",
+   "text": "Baba brought fish today.",
+   "quote": "Baba আজ মাছ এনেছে, ঠিক আছে।",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Ma",
+   "text": "Baba forgot to bring oil, so the fish was not fried.",
+   "quote": "তেল আনতে ভুলে গেছে, তাই মাছ ভাজা হয়নি।",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Riju",
+   "text": "Riju took two hours to reach the office in Bangalore traffic today.",
+   "quote": "Bangalore traffic mein aaj office pahunchne mein do ghante lage.",
+   "mood": "neutral",
+   "topic": "traffic"
+  },
+  {
+   "id": "F6",
+   "member": "Riju",
+   "text": "Riju joked that in two hours he could have caught a train from Kolkata.",
+   "quote": "Itne mein toh Kolkata se train pakad leta.",
+   "mood": "funny",
+   "topic": "traffic"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": []
+}

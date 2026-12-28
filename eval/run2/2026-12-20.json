@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-20",
+ "group": "Mehta family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa received the best employee award at the office party.",
+   "quote": "आज office party में मुझे best employee का award मिला।",
+   "mood": "happy",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "While giving his speech, Papa forgot his boss's name.",
+   "quote": "Speech देते हुए मैं boss का नाम भूल गया।",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Mummy",
+   "text": "Mummy made an Instagram reel for the first time today and it got seventy views.",
+   "quote": "आज मैंने पहली बार Instagram reel बनाई, सत्तर views आए।",
+   "mood": "happy",
+   "topic": "social media"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Papa said the seventy views are more than his entire company gets.",
+   "quote": "पापा कह रहे हैं ये उनकी पूरी company से ज़्यादा है।",
+   "mood": "funny",
+   "topic": "social media"
+  },
+  {
+   "id": "F5",
+   "member": "Chhotu",
+   "text": "Chhotu hid Papa's award today, just for fun.",
+   "quote": "Aaj maine Papa ka award chhupa diya, sirf mazaak ke liye.",
+   "mood": "funny",
+   "topic": "prank"
+  },
+  {
+   "id": "F6",
+   "member": "Chhotu",
+   "text": "Chhotu now cannot remember where he hid the award.",
+   "quote": "Ab mujhe yaad nahi kahan chhupaya.",
+   "mood": "funny",
+   "topic": "prank"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": []
+}

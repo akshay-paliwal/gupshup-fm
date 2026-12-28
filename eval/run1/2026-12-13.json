@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-13",
+ "group": "Startup team",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Rahul",
+   "text": "Rahul pushed to production on a Friday evening.",
+   "quote": "We pushed to production on a Friday evening.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Rahul",
+   "text": "Everything broke at 9 pm.",
+   "quote": "Everything broke at 9 pm.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Rahul",
+   "text": "Rahul is never deploying on a Friday again.",
+   "quote": "I am never deploying on a Friday again.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F4",
+   "member": "Sneha",
+   "text": "Rahul said never on Friday.",
+   "quote": "Rahul said never on Friday.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F5",
+   "member": "Sneha",
+   "text": "He said the same thing last month.",
+   "quote": "He said the same thing last month.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F6",
+   "member": "Sneha",
+   "text": "I have a screenshot.",
+   "quote": "I have a screenshot.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F7",
+   "member": "Karan",
+   "text": "Karan fixed the coffee machine today.",
+   "quote": "Aaj maine coffee machine ko fix kiya.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F8",
+   "member": "Karan",
+   "text": "The coffee machine now only gives hot water.",
+   "quote": "Ab woh sirf garam paani deti hai",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F9",
+   "member": "Karan",
+   "text": "The coffee machine gives hot water with a lot of confidence.",
+   "quote": "par bahut confidence ke saath.",
+   "mood": "funny",
+   "topic": "work"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात राहुल की। Friday की शाम को उन्होंने production पर deploy कर दिया।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और ठीक नौ बजे... सब कुछ टूट गया।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "राहुल का आज का बयान आया है:",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Rahul",
+   "delivery": "excuse",
+   "text": "I am never deploying on a Friday again.",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "लेकिन स्नेहा के हाथ में पिछले महीने का screenshot है। वही वादा, वही शब्द।",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Promise आज का। Screenshot पिछले महीने का।",
+   "fact_ids": [
+    "F3",
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, स्नेहा की तरफ से एक बड़ी रपट।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "राहुल ने आज एलान कर दिया है — Friday पर कभी नहीं। सुनिए खुद:",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Sneha",
+   "delivery": "excuse",
+   "text": "Rahul said never on Friday.",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "नोटिस जारी: आगे से हर Friday बंद रहेगा। हस्ताक्षर: राहुल साहब।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Office में आज टूटने का mood चल रहा है। अब बात करण की।",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "करण ने आज coffee machine fix की। Machine अब चलती भी है। बस coffee नहीं बनाती। सिर्फ गरम पानी देती है।",
+   "fact_ids": [
+    "F7",
+    "F8"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Karan",
+   "delivery": "excuse",
+   "text": "par bahut confidence ke saath.",
+   "fact_ids": [
+    "F9"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Fix हो गई। Coffee गई। Paani आता है, बड़े confidence से।",
+   "fact_ids": [
+    "F7",
+    "F8",
+    "F9"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

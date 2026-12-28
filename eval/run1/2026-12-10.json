@@ -1,0 +1,200 @@
+{
+ "date": "2026-12-10",
+ "group": "Malhotra family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Nana",
+   "text": "Nana read the entire newspaper today.",
+   "quote": "आज मैंने पूरा अख़बार पढ़ा",
+   "mood": "neutral",
+   "topic": "news"
+  },
+  {
+   "id": "F2",
+   "member": "Nana",
+   "text": "Nana found out that the newspaper was from yesterday.",
+   "quote": "फिर पता चला कल का था",
+   "mood": "neutral",
+   "topic": "news"
+  },
+  {
+   "id": "F3",
+   "member": "Nani",
+   "text": "Nani read yesterday's newspaper.",
+   "quote": null,
+   "mood": "happy",
+   "topic": "news"
+  },
+  {
+   "id": "F4",
+   "member": "Kiara",
+   "text": "Kiara said she gave three interviews in one day today.",
+   "quote": "Main aaj ek hi din mein teen interviews de ke aayi",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F5",
+   "member": "Kiara",
+   "text": "Kiara said she forgot what she said in the first two interviews.",
+   "quote": "main bhool gayi",
+   "mood": "neutral",
+   "topic": "work"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "अब बात नाना की। आज घर में एक महान पाठक जन्मा है!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "नाना ने पूरा अख़बार पढ़ा — शुरू से आख़िर तक, पूरी तरह।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Nana",
+   "delivery": "excuse",
+   "text": "फिर पता चला कल का था",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "उधर नानी ने भी कल का अख़बार पढ़ा। घर में दो पाठक — एक ही date।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "मेहनत पूरी थी। बस timing एक दिन की पुरानी थी।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "रुकिए! अख़बार वाला episode अभी खत्म नहीं हुआ। अब नानी की खबर!",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "नानी ने भी आज अख़बार पढ़ा... और अख़बार निकला कल का। फिर भी नानी खुश हैं।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "उधर नाना के लिए ये बात पूरी खबर बन गई। नानी के लिए ये बस अख़बार था।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "अख़बार पुराना। नानी का mood नया।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात कियारा की। आज की सबसे व्यस्त आवाज़ इनकी है।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "एक ही दिन में तीन interviews दिए कियारा ने।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "लेकिन पहले दो में क्या कहा, ये बात कियारा को भी नहीं पता।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Kiara",
+   "delivery": "excuse",
+   "text": "main bhool gayi",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "तीन interviews दिए। दो की खबर कियारा को भी नहीं।",
+   "fact_ids": [
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

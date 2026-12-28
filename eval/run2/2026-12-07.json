@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-07",
+ "group": "Patil family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Aai",
+   "text": "Aai argued with the vegetable seller for ten minutes to get two rupees off.",
+   "quote": "आज मी बाजारात भाजीवाल्याशी दहा मिनिटं भांडले, दोन रुपये कमी करण्यासाठी.",
+   "mood": "funny",
+   "topic": "shopping"
+  },
+  {
+   "id": "F2",
+   "member": "Aai",
+   "text": "After coming home Aai realised she had forgotten the bag right there at the market.",
+   "quote": "घरी आल्यावर कळलं की पिशवी तिथेच विसरले.",
+   "mood": "funny",
+   "topic": "shopping"
+  },
+  {
+   "id": "F3",
+   "member": "Baba",
+   "text": "Baba went for a walk this morning.",
+   "quote": "आज सकाळी मी walk ला गेलो",
+   "mood": "neutral",
+   "topic": "exercise"
+  },
+  {
+   "id": "F4",
+   "member": "Baba",
+   "text": "Baba saw a vada pav cart on the way and ate two vada pavs.",
+   "quote": "दोन वडापाव खाल्ले",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Baba",
+   "text": "Baba's walk ended right there at the vada pav cart.",
+   "quote": "walk तिथेच संपला",
+   "mood": "funny",
+   "topic": "exercise"
+  },
+  {
+   "id": "F6",
+   "member": "Sai",
+   "text": "It rained so much in Pune today that Sai's scooty got half submerged.",
+   "quote": "Pune mein aaj itni baarish hui ki meri scooty half doob gayi.",
+   "mood": "neutral",
+   "topic": "weather"
+  },
+  {
+   "id": "F7",
+   "member": "Sai",
+   "text": "Sai pushed his scooty home for two kilometres.",
+   "quote": "Main dhakka maar ke ghar laaya, do kilometre.",
+   "mood": "funny",
+   "topic": "mishap"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": []
+}

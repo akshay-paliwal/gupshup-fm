@@ -1,0 +1,217 @@
+{
+ "date": "2026-12-11",
+ "group": "Hostel 4B",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Rohan",
+   "text": "Rohan washed clothes today for the first time this semester.",
+   "quote": "Maine aaj kapde dhoye, pehli baar is semester mein.",
+   "mood": "neutral",
+   "topic": "chores"
+  },
+  {
+   "id": "F2",
+   "member": "Rohan",
+   "text": "Rohan washed a red t-shirt.",
+   "quote": "Laal t-shirt ke saath.",
+   "mood": "neutral",
+   "topic": "chores"
+  },
+  {
+   "id": "F3",
+   "member": "Rohan",
+   "text": "Rohan's white shirts have turned pink.",
+   "quote": "Ab meri saari white shirts pink hain.",
+   "mood": "neutral",
+   "topic": "chores"
+  },
+  {
+   "id": "F4",
+   "member": "Kabir",
+   "text": "Kabir posted a photo of Rohan's pink shirts in the group today.",
+   "quote": "Aaj maine Rohan ki pink shirts ki photo group pe daali",
+   "mood": "funny",
+   "topic": "clothing"
+  },
+  {
+   "id": "F5",
+   "member": "Kabir",
+   "text": "People are now calling Rohan Barbie because of the pink shirts.",
+   "quote": "Sab log usse ab Barbie bol rahe hain",
+   "mood": "funny",
+   "topic": "clothing"
+  },
+  {
+   "id": "F6",
+   "member": "Sid",
+   "text": "Sid said he will definitely go to the gym starting tomorrow.",
+   "quote": null,
+   "mood": "happy",
+   "topic": "exercise"
+  },
+  {
+   "id": "F7",
+   "member": "Sid",
+   "text": "Sid bought shoes for two thousand.",
+   "quote": "do hazaar ke",
+   "mood": "neutral",
+   "topic": "shopping"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! रोहन ने आज is semester में पहली बार कपड़े धोए हैं!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "शुरुआत धमाकेदार। एक लाल t-shirt भी साथ में डाल दी।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Rohan",
+   "delivery": "excuse",
+   "text": "Ab meri saari white shirts pink hain.",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "एक लाल t-shirt। और रोहन की सारी white shirts ने गुलाबी होकर सरेंडर कर दी।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "वो pink shirts की खबर याद है ना? अब उसकी photo भी आ गई है। कबीर ने रोहन की shirts की photo group pe daal दी!",
+   "fact_ids": [
+    "F4",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "लॉन्ड्री अभी रोहन ने की थी, coverage कबीर ने ले ली।",
+   "fact_ids": [
+    "F4",
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Kabir",
+   "delivery": "excuse",
+   "text": "Sab log usse ab Barbie bol rahe hain",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "कपड़े रोहन के। Photo कबीर की। नाम अब Barbie।",
+   "fact_ids": [
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात सिड की।",
+   "fact_ids": [],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सिड आज बाज़ार से लौटे हैं... एक बड़े ऐलान के साथ।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "जूते खरीदे हैं, और ऐलान है: कल से gym, पक्का।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Sid",
+   "delivery": "excuse",
+   "text": "do hazaar ke",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "जूते आज आए। Gym कल आएगा।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [
+  {
+   "text": "सिड ने आज दो हज़ार के जूते खरीदे हैं।",
+   "reason": "unsupported: F7 says Sid bought shoes for two thousand, not today."
+  },
+  {
+   "text": "जूते आज आए। Gym कल आएगा। तैयारी में कोई कमी नहीं।",
+   "reason": "unsupported: F6 and F7 are separate facts; no link to shoes arriving today."
+  }
+ ],
+ "problems": []
+}

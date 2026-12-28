@@ -1,0 +1,206 @@
+{
+ "date": "2026-12-01",
+ "group": "Verma family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa said the lift at the office was broken today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "Papa climbed seven floors by stairs because of the broken lift.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Papa",
+   "text": "Papa reached the top and found out the meeting was cancelled.",
+   "quote": "ऊपर पहुँचा तो पता चला meeting cancel हो गई।",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Mummy made pizza from YouTube for the first time today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Mummy",
+   "text": "The base of the pizza turned out a bit like papad.",
+   "quote": "Base थोड़ा पापड़ जैसा बन गया",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Mummy",
+   "text": "Ishaan ate three slices of the pizza.",
+   "quote": "ईशान ने तीन slice खाए",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F7",
+   "member": "Ishaan",
+   "text": "Ishaan dropped two catches in a cricket match today.",
+   "quote": "आज cricket match में मैंने दो catch छोड़े।",
+   "mood": "funny",
+   "topic": "cricket"
+  },
+  {
+   "id": "F8",
+   "member": "Ishaan",
+   "text": "The captain told Ishaan he will be the umpire next time.",
+   "quote": "Captain बोला अगली बार तू umpire बनेगा।",
+   "mood": "funny",
+   "topic": "cricket"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news, परिवार! आज पापा की office में lift टूट गई!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पापा ने हिम्मत की... सीढ़ियाँ पकड़ीं, और सात मंज़िल चढ़ गए।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Papa",
+   "delivery": "excuse",
+   "text": "ऊपर पहुँचा तो पता चला meeting cancel हो गई।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "सात मंज़िल चढ़े। Meeting हुई ही नहीं।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "रसोई से एक और breaking! मम्मी ने आज पहली बार YouTube से pizza बनाया।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पहली ही try में। और अपनी मम्मी ने खुद review दे दिया:",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Mummy",
+   "delivery": "excuse",
+   "text": "Base थोड़ा पापड़ जैसा बन गया",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Base पापड़ जैसा। ईशान ने तीन slice खाए। किसी को शिकायत नहीं।",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात ईशान की। आज cricket के मैदान से एक emotional खबर आई है।",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "ईशान ने आज match में दो catch छोड़े। Captain ने बहुत सोच-समझकर एक फैसला लिया है।",
+   "fact_ids": [
+    "F7",
+    "F8"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Ishaan",
+   "delivery": "excuse",
+   "text": "Captain बोला अगली बार तू umpire बनेगा।",
+   "fact_ids": [
+    "F8"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दो catch गिरे। Captain ने तरक्की दे दी। अब ईशान गेंद को छुएगा भी नहीं।",
+   "fact_ids": [
+    "F7",
+    "F8"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-08",
+ "group": "Bose family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Baba",
+   "text": "Baba brought two kilograms of hilsa fish from the market today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Ma",
+   "text": "Baba brought fish today.",
+   "quote": "আজ মাছ এনেছে",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F3",
+   "member": "Ma",
+   "text": "Baba forgot to bring oil, so the fish was not fried.",
+   "quote": "তেল আনতে ভুলে গেছে, তাই মাছ ভাজা হয়নি",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Riju",
+   "text": "Riju said Bangalore traffic made him reach the office in two hours today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "work"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! बाज़ार से बाबा लौटे हैं, और थैली में दो किलो हिलसा माछ है!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "माँ ने भी confirm किया कि माछ आई है... पर रसोई में कहानी एक twist लेकर आई।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दो किलो माछ घर आई। तेल एक बूँद भी नहीं। माछ आई रह गई।",
+   "fact_ids": [
+    "F1",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "माछ और तेल वाली खबर अभी ठंडी हुई नहीं थी, कि माँ का बयान भी आ गया।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "माँ ने पूरा मामला बस एक line में साफ कर दिया:",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Ma",
+   "delivery": "excuse",
+   "text": "তেল আনতে ভুলে গেছে, তাই মাছ ভাজা হয়নি",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "माछ आज fry नहीं हुई। लेकिन बहाना पूरा पका हुआ है।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात रिजु की।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "आज रिजु office के लिए निकला। रास्ते में Bangalore का traffic उसका इंतज़ार कर रहा था।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "निकला office के लिए। पहुँचा भी office में। बीच के दो घंटे... traffic के नाम।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

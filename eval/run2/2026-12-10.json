@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-10",
+ "group": "Malhotra family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Nana",
+   "text": "Nana read the whole newspaper today, then found out it was yesterday's.",
+   "quote": "आज मैंने पूरा अख़बार पढ़ा, फिर पता चला कल का था।",
+   "mood": "funny",
+   "topic": "newspaper"
+  },
+  {
+   "id": "F2",
+   "member": "Nani",
+   "text": "Nana ji read yesterday's newspaper and was very happy telling me today's news.",
+   "quote": "नाना जी ने कल का अख़बार पढ़ा, और मुझे आज की खबर बताकर बहुत खुश थे।",
+   "mood": "funny",
+   "topic": "news"
+  },
+  {
+   "id": "F3",
+   "member": "Kiara",
+   "text": "Kiara gave three interviews in a single day.",
+   "quote": "Main aaj ek hi din mein teen interviews de ke aayi.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F4",
+   "member": "Kiara",
+   "text": "In the third interview, Kiara was asked what she had said in the first two, and she forgot.",
+   "quote": "Teesre mein mujhse pucha aapne pehle do mein kya bola, main bhool gayi.",
+   "mood": "funny",
+   "topic": "work"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! नाना जी ने आज घंटों अख़बार पढ़ा... पूरा, शाबाशी के साथ!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पढ़ते-पढ़ते पता चला — अख़बार कल का था। पर रुकिए, इसमें twist है।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "नानी जी बता रही हैं कि नाना जी ने उन्हें आज की खबर सुनाकर बहुत खुशी मनाई।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Nana",
+   "delivery": "excuse",
+   "text": "आज मैंने पूरा अख़बार पढ़ा, फिर पता चला कल का था।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "खबर कल की थी। खुशी full, आज की।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "अब career desk से बड़ी खबर। कियारा एक ही दिन में तीन interviews देकर आई है।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "लेकिन तीसरे interview में उनसे पूछा गया — पहले दो में क्या बोली थीं?",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Kiara",
+   "delivery": "excuse",
+   "text": "Teesre mein mujhse pucha aapne pehle do mein kya bola, main bhool gayi.",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "तीन interviews दिए। पहले दो का हिसाब — खुद के पास भी नहीं।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

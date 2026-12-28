@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-17",
+ "group": "Agarwal family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa ordered vegetables online for the first time today.",
+   "quote": "आज मैंने पहली बार online सब्ज़ी मँगाई",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "The coriander did not come free with Papa's online vegetable order.",
+   "quote": "धनिया free नहीं आया",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F3",
+   "member": "Mummy",
+   "text": "Mummy won the neighbourhood kitty party today and got twelve hundred rupees.",
+   "quote": "आज मैंने मोहल्ले की kitty party जीती, बारह सौ रुपये",
+   "mood": "happy",
+   "topic": "money"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Mummy spent all the money on a saree the same day.",
+   "quote": "पूरा पैसा उसी दिन साड़ी पर खर्च",
+   "mood": "neutral",
+   "topic": "shopping"
+  },
+  {
+   "id": "F5",
+   "member": "Bunty",
+   "text": "Bunty uploaded his first YouTube video today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F6",
+   "member": "Bunty",
+   "text": "The video received two views, one from himself and one from his mother.",
+   "quote": "Do views aaye, ek mera, ek mummy ka",
+   "mood": "funny",
+   "topic": "work"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! पापा ने आज पहली बार online सब्ज़ी मँगाई!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बाज़ार की भीड़, तौली की बहस — सब छोड़कर पापा digital हो गए।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Order पूरा आ गया। पर एक बात पापा खुद बता रहे हैं:",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Papa",
+   "delivery": "excuse",
+   "text": "धनिया free नहीं आया",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "सब्ज़ी online आ गई। धनिया free नहीं आया। Digital India में सब मिल रहा है, बस मुफ्त की जड़ नहीं।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "और अब गपशप FM की सबसे बड़ी खबर — मम्मी ने kitty party जीत ली!",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "मोहल्ले की सबसे तेज़ हाथ, और जीत का इनाम — पूरे बारह सौ रुपये।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Mummy",
+   "delivery": "excuse",
+   "text": "आज मैंने मोहल्ले की kitty party जीती, बारह सौ रुपये",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "लेकिन रुकिए, कहानी यहीं खत्म नहीं हुई। उसी दिन पूरा पैसा एक जगह चला गया... साड़ी पर।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "बारह सौ रुपये। एक दिन की उम्र। एक साड़ी।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात बंटी की। आज उनके करियर का बड़ा दिन।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बंटी ने पहली बार YouTube पर video upload की। पूरी दुनिया के लिए।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Bunty",
+   "delivery": "excuse",
+   "text": "Do views aaye, ek mera, ek mummy ka",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दो views। एक बंटी का। एक मम्मी का। बाकी दुनिया अभी सोच रही है।",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

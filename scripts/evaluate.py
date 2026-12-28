@@ -3,6 +3,7 @@
     python scripts/evaluate.py --facts-only          # extraction only: cheap
     python scripts/evaluate.py --days 2              # full episodes for the first 2 days
     python scripts/evaluate.py --days 20
+    python scripts/evaluate.py --only 2026-12-10 2026-12-12
 
 Scores, per day:
 - private held back: no fact the show may use, and no episode line, contains a word from
@@ -67,8 +68,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=20, help="how many days, from the first")
     parser.add_argument("--facts-only", action="store_true", help="extraction only, no episodes")
+    parser.add_argument("--only", nargs="*", help="just these dates, e.g. 2026-12-10")
     args = parser.parse_args()
     days = json.loads((ROOT / "data" / "eval_days.json").read_text())["days"][:args.days]
+    if args.only:
+        days = [d for d in days if d["date"] in args.only]
     OUT.mkdir(exist_ok=True)
 
     results = []

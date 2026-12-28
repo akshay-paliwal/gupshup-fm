@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-09",
+ "group": "College friends",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Tanya",
+   "text": "Tanya gave her first driving test today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "driving"
+  },
+  {
+   "id": "F2",
+   "member": "Tanya",
+   "text": "The instructor said the parking was good, but Tanya parked the car in the reverse direction.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "driving"
+  },
+  {
+   "id": "F3",
+   "member": "Dev",
+   "text": "Dev said that there was no light in his building for three hours today.",
+   "quote": "Mere building mein aaj teen ghante light nahi thi",
+   "mood": "neutral",
+   "topic": "electricity"
+  },
+  {
+   "id": "F4",
+   "member": "Dev",
+   "text": "Dev lit a candle and made a full Netflix plan because there was no light.",
+   "quote": "Maine candle jala ke pura Netflix plan bana liya",
+   "mood": "neutral",
+   "topic": "entertainment"
+  },
+  {
+   "id": "F5",
+   "member": "Dev",
+   "text": "Dev's phone battery was at ten percent.",
+   "quote": "phone ki battery das percent pe thi",
+   "mood": "neutral",
+   "topic": "technology"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! तान्या ने आज अपना पहला driving test दिया!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Instructor ने खुश होकर कहा — parking बहुत अच्छी है!",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "एक छोटी सी बात... गाड़ी उल्टी दिशा में खड़ी थी।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Parking अच्छी थी। Direction उल्टी थी। Certificate देने से पहले सोच लें।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "अब बात देव की। उनकी building में आज तीन घंटे light नहीं थी!",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पर देव ने हार नहीं मानी। Candle जलाई, और बैठ गए plan बनाने।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सुनिए देव का बयान:",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Dev",
+   "delivery": "excuse",
+   "text": "Maine candle jala ke pura Netflix plan bana liya",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस एक छोटी सी detail — phone की battery दस percent पे थी।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Plan पूरा तैयार है। देखने के लिए दस percent बचे हैं। Enjoy जल्दी करना।",
+   "fact_ids": [
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

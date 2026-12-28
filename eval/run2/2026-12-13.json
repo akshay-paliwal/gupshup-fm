@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-13",
+ "group": "Startup team",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Rahul",
+   "text": "Rahul's team pushed to production on a Friday evening.",
+   "quote": "We pushed to production on a Friday evening.",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Rahul",
+   "text": "Everything broke at 9 pm after the deployment.",
+   "quote": "Everything broke at 9 pm.",
+   "mood": "sad",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Rahul",
+   "text": "Rahul promises never to deploy on a Friday again.",
+   "quote": "I am never deploying on a Friday again.",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F4",
+   "member": "Sneha",
+   "text": "Rahul said never on Friday.",
+   "quote": "Rahul said never on Friday.",
+   "mood": "neutral",
+   "topic": "promise"
+  },
+  {
+   "id": "F5",
+   "member": "Sneha",
+   "text": "Rahul said the same thing last month.",
+   "quote": "He said the same thing last month.",
+   "mood": "neutral",
+   "topic": "promise"
+  },
+  {
+   "id": "F6",
+   "member": "Sneha",
+   "text": "Sneha has a screenshot of what Rahul said.",
+   "quote": "I have a screenshot.",
+   "mood": "funny",
+   "topic": "promise"
+  },
+  {
+   "id": "F7",
+   "member": "Karan",
+   "text": "Karan fixed the coffee machine today.",
+   "quote": "Aaj maine coffee machine ko fix kiya.",
+   "mood": "happy",
+   "topic": "repair"
+  },
+  {
+   "id": "F8",
+   "member": "Karan",
+   "text": "The coffee machine now only dispenses hot water, but with great confidence.",
+   "quote": "Ab woh sirf garam paani deti hai, par bahut confidence ke saath.",
+   "mood": "funny",
+   "topic": "repair"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": []
+}

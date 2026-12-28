@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-18",
+ "group": "Flatmates",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Ayesha",
+   "text": "Someone ate Ayesha's labelled yogurt from the fridge again.",
+   "quote": "Someone ate my labelled yogurt from the fridge again.",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Ayesha",
+   "text": "This is the third time this week that Ayesha's yogurt has been eaten.",
+   "quote": "Third time this week.",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F3",
+   "member": "Ayesha",
+   "text": "The yogurt label literally said Ayesha.",
+   "quote": "The label literally said Ayesha.",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Jay",
+   "text": "Jay did not eat Ayesha's yogurt.",
+   "quote": "I did not eat Ayesha's yogurt.",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Jay",
+   "text": "Jay ate a yogurt, and whose it was is a philosophical question.",
+   "quote": "Whose it was is a philosophical question.",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Nora",
+   "text": "Nora made a watering schedule for her plants for the first time, in an Excel sheet.",
+   "quote": "Main aaj pehli baar ghar pe plants ke liye ek watering schedule banaya.",
+   "mood": "happy",
+   "topic": "plants"
+  },
+  {
+   "id": "F7",
+   "member": "Nora",
+   "text": "Nothing happened to the plants, but the spreadsheet looks very beautiful.",
+   "quote": "Plants ka kuch nahi hua, sheet bahut sundar hai.",
+   "mood": "funny",
+   "topic": "plants"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": []
+}

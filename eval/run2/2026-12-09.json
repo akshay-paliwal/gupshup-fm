@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-09",
+ "group": "College friends",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Tanya",
+   "text": "Tanya gave a driving test for the first time today.",
+   "quote": "Maine aaj pehli baar driving test diya.",
+   "mood": "neutral",
+   "topic": "driving"
+  },
+  {
+   "id": "F2",
+   "member": "Tanya",
+   "text": "The instructor told Tanya her parking was good, but she parked the car in the opposite direction.",
+   "quote": "Instructor ne bola parking achhi thi, bas gaadi ulti direction mein park ki.",
+   "mood": "funny",
+   "topic": "driving"
+  },
+  {
+   "id": "F3",
+   "member": "Dev",
+   "text": "There was no electricity in Dev's building for three hours today.",
+   "quote": "Mere building mein aaj teen ghante light nahi thi.",
+   "mood": "neutral",
+   "topic": "power cut"
+  },
+  {
+   "id": "F4",
+   "member": "Dev",
+   "text": "Dev lit a candle and made a full Netflix plan during the power cut.",
+   "quote": "Maine candle jala ke pura Netflix plan bana liya",
+   "mood": "funny",
+   "topic": "entertainment"
+  },
+  {
+   "id": "F5",
+   "member": "Dev",
+   "text": "Dev's phone battery was at ten percent.",
+   "quote": "phone ki battery das percent pe thi",
+   "mood": "worried",
+   "topic": "phone"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": []
+}

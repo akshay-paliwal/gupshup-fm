@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-17",
+ "group": "Agarwal family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa ordered vegetables online for the first time today.",
+   "quote": "आज मैंने पहली बार online सब्ज़ी मँगाई",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "The coriander did not come free with the online vegetable order.",
+   "quote": "धनिया free नहीं आया।",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F3",
+   "member": "Mummy",
+   "text": "Mummy won the neighbourhood kitty party today, twelve hundred rupees.",
+   "quote": "आज मैंने मोहल्ले की kitty party जीती, बारह सौ रुपये।",
+   "mood": "happy",
+   "topic": "kitty party"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Mummy spent all the winnings on a saree the same day.",
+   "quote": "पूरा पैसा उसी दिन साड़ी पर खर्च।",
+   "mood": "happy",
+   "topic": "shopping"
+  },
+  {
+   "id": "F5",
+   "member": "Bunty",
+   "text": "Bunty uploaded his first YouTube video today.",
+   "quote": "Maine aaj apna pehla YouTube video daala.",
+   "mood": "happy",
+   "topic": "YouTube"
+  },
+  {
+   "id": "F6",
+   "member": "Bunty",
+   "text": "The video got two views, one from Bunty and one from his mother.",
+   "quote": "Do views aaye, ek mera, ek mummy ka.",
+   "mood": "funny",
+   "topic": "YouTube"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": []
+}

@@ -1,0 +1,211 @@
+{
+ "date": "2026-12-06",
+ "group": "Office lunch gang",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Priya",
+   "text": "Priya's laptop restarted in the middle of her presentation.",
+   "quote": "My laptop decided to restart in the middle of my presentation.",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Priya",
+   "text": "The whole team watched the Windows logo for six minutes.",
+   "quote": "The whole team watched the Windows logo for six minutes.",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Arjun",
+   "text": "Arjun brought salad for lunch today.",
+   "quote": "Aaj maine lunch mein salad laaya",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Arjun",
+   "text": "Arjun's first day of diet ended because Neha offered him a samosa.",
+   "quote": "diet ka pehla din wahi khatam ho gaya",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Neha",
+   "text": "Neha gave a samosa to Arjun.",
+   "quote": "Arjun ko samosa maine diya",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Neha",
+   "text": "Arjun had asked for two samosas.",
+   "quote": "usne do maange the",
+   "mood": "neutral",
+   "topic": "food"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! प्रिया की presentation के बीच में laptop restart हो गया!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सोचिए, पूरी team सामने बैठी है, और screen पर आ जाता है Windows का logo।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Priya",
+   "delivery": "excuse",
+   "text": "My laptop decided to restart in the middle of my presentation.",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और वो logo जो चला... पूरे छह मिनट। पूरी team ने देखती रही।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "आज की सबसे लंबी presentation — Windows logo की। छह मिनट।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात अर्जुन की। आज उन्होंने lunch में salad लाया — पूरा healthy mode on।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सब सोच रहे थे, अर्जुन की diet अब सच में शुरू हो गई...",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Arjun",
+   "delivery": "excuse",
+   "text": "diet ka pehla din wahi khatam ho gaya",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और नेहा ने बीच में एक समोसा बढ़ा दिया।",
+   "fact_ids": [
+    "F5",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Lunch पर salad। दिन के अंत में समोसा। Diet एक meal चली।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "उसी समोसे पर एक update और! नेहा की तरफ से पूरी कहानी सामने आई है।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अर्जुन ने नेहा से दो समोसे माँगे थे। नेहा ने सोच-समझ कर फैसला सुनाया।",
+   "fact_ids": [
+    "F6",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Neha",
+   "delivery": "excuse",
+   "text": "usne do maange the",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दो माँगे थे। एक मिला। और माँगने वाला आज diet पर ही था।",
+   "fact_ids": [
+    "F6",
+    "F5",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

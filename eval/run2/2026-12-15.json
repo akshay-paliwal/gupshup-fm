@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-15",
+ "group": "Reddy family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Nanna",
+   "text": "Nanna bought a new phone today.",
+   "quote": "ఈ రోజు నేను కొత్త phone కొన్నాను.",
+   "mood": "happy",
+   "topic": "phone"
+  },
+  {
+   "id": "F2",
+   "member": "Nanna",
+   "text": "Nanna still does not understand how to answer calls on the new phone.",
+   "quote": "calls ఎలా ఎత్తాలో ఇంకా అర్థం కాలేదు.",
+   "mood": "funny",
+   "topic": "phone"
+  },
+  {
+   "id": "F3",
+   "member": "Amma",
+   "text": "Amma made pesarattu for fifteen people at the temple function.",
+   "quote": "Today I made pesarattu for fifteen people at the temple function.",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Amma",
+   "text": "Everyone asked Amma for the pesarattu recipe, but she said it is a secret.",
+   "quote": "Everyone asked for the recipe, I said it is a secret.",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Vamsi",
+   "text": "Vamsi read five biryani reviews in one day in Hyderabad.",
+   "quote": "paanch baar biryani ka review padha",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Vamsi",
+   "text": "After reading all the biryani reviews, Vamsi ended up ordering a dosa.",
+   "quote": "last mein dosa order kiya",
+   "mood": "funny",
+   "topic": "food"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": []
+}

@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-16",
+ "group": "Old school friends",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Manish",
+   "text": "Manish met an old school teacher in the market today, who asked him on seeing him if he had done his homework.",
+   "quote": "unhone mujhe dekhte hi pucha homework kiya?",
+   "mood": "funny",
+   "topic": "school"
+  },
+  {
+   "id": "F2",
+   "member": "Manish",
+   "text": "Manish got scared even after fifteen years.",
+   "quote": "Mujhe pandrah saal baad bhi dar lag gaya.",
+   "mood": "funny",
+   "topic": "school"
+  },
+  {
+   "id": "F3",
+   "member": "Sahil",
+   "text": "Sahil ran his first marathon today, a five-kilometre one.",
+   "quote": "Maine aaj apni pehli marathon daudi, paanch kilometre wali.",
+   "mood": "happy",
+   "topic": "running"
+  },
+  {
+   "id": "F4",
+   "member": "Sahil",
+   "text": "In the finish line photo, Sahil is walking.",
+   "quote": "Finish line pe photo mein main chal raha hoon.",
+   "mood": "funny",
+   "topic": "running"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "अब बात मनीष की। Market से एक डरावनी मुलाकात की खबर आई है!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "मनीष ने market में अपने पुराने school teacher से मुलाकात की। Teacher ने देखते ही पहला सवाल पूछ लिया — homework किया?",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Manish",
+   "delivery": "excuse",
+   "text": "Mujhe pandrah saal baad bhi dar lag gaya.",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "School छोड़ा पंद्रह साल पहले। School ने मनीष को नहीं छोड़ा।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "और अब, साहिल की खबर! आज उन्होंने अपनी पहली marathon दौड़ी!",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पाँच kilometre वाली marathon। पूरी दौड़ी, finish line तक पहुँचे... और वहाँ photo भी खिंचवाई।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब photo देखिए। साहिल खुद बता रहे हैं:",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Sahil",
+   "delivery": "excuse",
+   "text": "Finish line pe photo mein main chal raha hoon.",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दौड़ असली थी। Finish line पे entry walking की थी।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

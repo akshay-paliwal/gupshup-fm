@@ -1,0 +1,144 @@
+{
+ "date": "2026-12-12",
+ "group": "Khan family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Abbu",
+   "text": "Abbu spent a full hour today looking for the new TV remote.",
+   "quote": "आज मैंने नया TV remote ढूँढने में पूरा एक घंटा लगाया।",
+   "mood": "funny",
+   "topic": "household"
+  },
+  {
+   "id": "F2",
+   "member": "Abbu",
+   "text": "The remote was in Abbu's own hand the whole time.",
+   "quote": "Remote मेरे हाथ में ही था।",
+   "mood": "funny",
+   "topic": "household"
+  },
+  {
+   "id": "F3",
+   "member": "Zoya",
+   "text": "Zoya tried making biryani for the first time today.",
+   "quote": "Main aaj pehli baar biryani banane ki koshish ki.",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Zoya",
+   "text": "Zoya had the rice and the masala, but there was no biryani.",
+   "quote": "Chawal bhi the, masala bhi tha, bas biryani nahi thi.",
+   "mood": "funny",
+   "topic": "food"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, अब्बू की खबर।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "आज घर में बड़ा crime हुआ: नया TV remote गायब। अब्बू ने तलाशी ली — पूरा एक घंटा।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "फिर अब्बू ने खुद अपना बयान दिया:",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Abbu",
+   "delivery": "excuse",
+   "text": "Remote मेरे हाथ में ही था।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Case बंद। चोर और इंस्पेक्टर — एक ही शख्स।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "उसी घर से एक और खबर! ज़ोया ने आज पहली बार बिरयानी बनानी चाही।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "रसोई में सब कुछ मौजूद था... बस एक चीज़ कहीं नहीं मिल रही थी।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Zoya",
+   "delivery": "excuse",
+   "text": "Chawal bhi the, masala bhi tha, bas biryani nahi thi.",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "अब्बू का remote मिल गया था। ज़ोया की बिरयानी अब तक missing है।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

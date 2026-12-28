@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-01",
+ "group": "Verma family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Papa",
+   "text": "Papa climbed seven floors by stairs because the office lift was broken.",
+   "quote": "lift खराब थी, सात floor सीढ़ियों से चढ़ा",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Papa",
+   "text": "When Papa reached upstairs, he found the meeting had been cancelled.",
+   "quote": "ऊपर पहुँचा तो पता चला meeting cancel हो गई",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Mummy",
+   "text": "Mummy made pizza for the first time following a YouTube video.",
+   "quote": "आज मैंने पहली बार YouTube से pizza बनाया।",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "The pizza base turned out a bit like a papad.",
+   "quote": "Base थोड़ा पापड़ जैसा बन गया",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Mummy",
+   "text": "Ishaan ate three slices of the pizza.",
+   "quote": "ईशान ने तीन slice खाए।",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Ishaan",
+   "text": "Ishaan dropped two catches in today's cricket match.",
+   "quote": "आज cricket match में मैंने दो catch छोड़े।",
+   "mood": "sad",
+   "topic": "cricket"
+  },
+  {
+   "id": "F7",
+   "member": "Ishaan",
+   "text": "The captain told Ishaan that next time he will be the umpire.",
+   "quote": "Captain बोला अगली बार तू umpire बनेगा।",
+   "mood": "funny",
+   "topic": "cricket"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": []
+}

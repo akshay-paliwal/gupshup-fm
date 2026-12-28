@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-05",
+ "group": "Gupta parivaar",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Dadi",
+   "text": "Dadi taught Chintu how to make a video call today.",
+   "quote": null,
+   "mood": "happy",
+   "topic": "technology"
+  },
+  {
+   "id": "F2",
+   "member": "Dadi",
+   "text": "Chintu was teaching Dadi how to make a video call, but Dadi taught him instead.",
+   "quote": null,
+   "mood": "funny",
+   "topic": "technology"
+  },
+  {
+   "id": "F3",
+   "member": "Chintu",
+   "text": "Chintu said Dadi showed only her ear on the video call today.",
+   "quote": "Dadi ne aaj video call pe pura time sirf apna kaan dikhaya",
+   "mood": "funny",
+   "topic": "family"
+  },
+  {
+   "id": "F4",
+   "member": "Mummy",
+   "text": "Mummy made carrot halwa today.",
+   "quote": "आज मैंने गाजर का हलवा बनाया",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Mummy",
+   "text": "Everyone took the carrot halwa two times.",
+   "quote": "सबने दो बार लिया",
+   "mood": "happy",
+   "topic": "food"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Technology की बड़ी खबर! दादी आज video call सिखाने लगी हैं।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सुनिए, चिंटू आए थे दादी को सिखाने। नतीजा उल्टा निकला — दादी ने चिंटू को सिखा दिया।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "दादी ने call सिखा दी। Camera में सिर्फ कान दिखा दिया।",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Camera तो इस परिवार को चलाना नहीं आया... लेकिन मम्मी की रसोई से कोई नहीं बचा।",
+   "fact_ids": [
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! मम्मी ने आज गाजर का हलवा बनाया!",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और किचन में जो हालात थे, वो मम्मी खुद बता रही हैं:",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Mummy",
+   "delivery": "excuse",
+   "text": "सबने दो बार लिया",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Camera पर सिर्फ कान दिखा था। हलवे के सामने सब दो-दो बार दिखे।",
+   "fact_ids": [
+    "F4",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

@@ -1,0 +1,206 @@
+{
+ "date": "2026-12-03",
+ "group": "Iyer family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Appa",
+   "text": "Appa finally learned to send voice notes today.",
+   "quote": "Today I finally learned to send voice notes.",
+   "mood": "happy",
+   "topic": "technology"
+  },
+  {
+   "id": "F2",
+   "member": "Appa",
+   "text": "It took Appa forty minutes and two calls to Meera to learn to send voice notes.",
+   "quote": "Took me forty minutes and two calls to Meera.",
+   "mood": "funny",
+   "topic": "technology"
+  },
+  {
+   "id": "F3",
+   "member": "Amma",
+   "text": "Amma talked with the neighbour aunty for one hour today.",
+   "quote": "இன்று நான் பக்கத்து வீட்டு மாமியுடன் ஒரு மணி நேரம் பேசினேன்.",
+   "mood": "happy",
+   "topic": "neighbours"
+  },
+  {
+   "id": "F4",
+   "member": "Amma",
+   "text": "When Amma came back, the milk had boiled over all over the stove.",
+   "quote": "திரும்பி வந்தால் பால் பொங்கி அடுப்பு முழுக்க போயிருந்தது.",
+   "mood": "funny",
+   "topic": "cooking"
+  },
+  {
+   "id": "F5",
+   "member": "Meera",
+   "text": "Meera's office gave her a birthday surprise with a cake today.",
+   "quote": "Office mein aaj mera birthday tha aur sabne cake ke saath surprise diya.",
+   "mood": "happy",
+   "topic": "birthday"
+  },
+  {
+   "id": "F6",
+   "member": "Meera",
+   "text": "Meera got so emotional that she forgot to blow out the candle.",
+   "quote": "Main itni emotional ho gayi ki candle bujhana bhool gayi.",
+   "mood": "funny",
+   "topic": "birthday"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! अप्पा ने आज आख़िरकार voice note भेजना सीख लिया है!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और सुनिए, सीखने के लिए वक़्त भी लगा और मीरा की मदद भी।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अप्पा अपनी ज़बानी बताइए:",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Appa",
+   "delivery": "excuse",
+   "text": "Took me forty minutes and two calls to Meera.",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "चालीस मिनट। दो call। एक voice note।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात अम्मा की। आज पड़ोस वाली आंटी से एक घंटे की बातचीत हुई।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बातें हँसी-खुशी चलती रहीं... घर पर चूल्हे का हाल कुछ और था।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अम्मा लौटीं, तो दूध उबलकर पूरा चूल्हा जीत चुका था।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Amma",
+   "delivery": "excuse",
+   "text": "திரும்பி வந்தால் பால் பொங்கி அடுப்பு முழுக்க போயிருந்தது.",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "बातचीत एक घंटे की। दूध पूरा चूल्हा जीतकर रहा।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात मीरा की। और खबर सीधे उनके office से।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "आज office में मीरा का birthday था। सबने cake लेकर surprise दिया।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Meera",
+   "delivery": "excuse",
+   "text": "Main itni emotional ho gayi ki candle bujhana bhool gayi.",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Office का surprise: full marks। Candle बुझाने का काम: अभी pending।",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

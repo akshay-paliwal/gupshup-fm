@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-06",
+ "group": "Office lunch gang",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Priya",
+   "text": "Priya's laptop restarted in the middle of her presentation.",
+   "quote": "My laptop decided to restart in the middle of my presentation.",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Priya",
+   "text": "Priya's whole team watched the Windows logo for six minutes.",
+   "quote": "The whole team watched the Windows logo for six minutes.",
+   "mood": "funny",
+   "topic": "work"
+  },
+  {
+   "id": "F3",
+   "member": "Arjun",
+   "text": "Arjun brought salad for lunch on the first day of his diet.",
+   "quote": "lunch mein salad laaya, diet ka pehla din",
+   "mood": "happy",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Arjun",
+   "text": "Neha offered Arjun a samosa.",
+   "quote": "Neha ne samosa offer kiya",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Arjun",
+   "text": "Arjun's diet ended on its very first day because of the samosa.",
+   "quote": "diet ka pehla din wahi khatam ho gaya",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Neha",
+   "text": "Neha gave Arjun one samosa.",
+   "quote": "Arjun ko samosa maine diya, ye sach hai.",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F7",
+   "member": "Neha",
+   "text": "Arjun had asked for two samosas.",
+   "quote": "Par usne do maange the, ye bhi sach hai.",
+   "mood": "neutral",
+   "topic": "food"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, प्रिया की खबर। आज उनका presentation का बड़ा दिन था।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Presentation के बीच में laptop ने अपना restart चुन लिया। पूरी team के सामने।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Priya",
+   "delivery": "excuse",
+   "text": "My laptop decided to restart in the middle of my presentation.",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "आगे छह मिनट तक पूरी team ने Windows का logo देखा।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Presentation रुक गई। Team bonding पूरी हुई। छह मिनट, एक logo, सब एक साथ।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "Breaking news! अर्जुन की diet आज से शुरू — lunch में salad लाया!",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पहला दिन, पूरा जोश। और तभी नेहा आईं... हाथ में samosa।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Arjun",
+   "delivery": "excuse",
+   "text": "diet ka pehla din wahi khatam ho gaya",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अर्जुन खुद कह रहे हैं — diet का पहला दिन वहीं खत्म।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "नेहा ने एक दिया। अर्जुन ने दो माँगे थे। Diet वैसे भी पहले ही गई थी।",
+   "fact_ids": [
+    "F6",
+    "F7",
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब नेहा का खुद का बयान आया है। पूरी ईमानदारी से।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "देना भी माना, माँगना भी माना। दोनों बातें अपनी ज़ुबानी।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Neha",
+   "delivery": "excuse",
+   "text": "Par usne do maange the, ye bhi sach hai.",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Demand दो थी। Supply आधी। बाकी सब सच है।",
+   "fact_ids": [
+    "F6",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

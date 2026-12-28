@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-02",
+ "group": "Hostel 4B",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Rohan",
+   "text": "Rohan said the mess had the same potato curry again today.",
+   "quote": null,
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Rohan",
+   "text": "Rohan asked the cook if the potatoes were healthy.",
+   "quote": "मैंने cook से पूछा तो बोला आलू healthy है",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F3",
+   "member": "Sid",
+   "text": "Sid said he set an alarm for 6 AM today.",
+   "quote": "Maine aaj 6 baje ka alarm lagaya tha",
+   "mood": "neutral",
+   "topic": "sleep"
+  },
+  {
+   "id": "F4",
+   "member": "Sid",
+   "text": "Sid woke up at 11 AM today.",
+   "quote": "uth gaya 11 baje",
+   "mood": "neutral",
+   "topic": "sleep"
+  },
+  {
+   "id": "F5",
+   "member": "Sid",
+   "text": "Sid joked that the alarm might have given up.",
+   "quote": "Alarm ne bhi shayad haar maan li",
+   "mood": "funny",
+   "topic": "sleep"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, रोहन की खबर। मेस से सीधा रिपोर्ट।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "आज भी वही आलू की सब्ज़ी। रोहन ने cook से सीधा सवाल पूछ लिया — ये आलू healthy है या नहीं?",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Rohan",
+   "delivery": "excuse",
+   "text": "मैंने cook से पूछा तो बोला आलू healthy है",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "सब्ज़ी repeat थी। Certificate fresh था।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, सिड की खबर। एक ऐसी सुबह जिसकी कहानी सबने सुनी है, पर अंत कोई नहीं जानता।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सिड ने alarm लगाया था — छह बजे का। इरादा पक्का, दिखने में पूरा सेहतमंद।",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पर जिस दिन सिड की आँख खुली, घड़ी ग्यारह बजे का गवाह बन चुकी थी।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सिड का बयान आया है:",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Sid",
+   "delivery": "excuse",
+   "text": "Alarm ne bhi shayad haar maan li",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "छह बजे का alarm। ग्यारह बजे की जाग। दोनों एक ही कमरे में रहते थे, फिर भी नहीं मिले।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

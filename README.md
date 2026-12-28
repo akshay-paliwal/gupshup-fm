@@ -60,7 +60,7 @@ writes everything around them.
 ```mermaid
 flowchart TD
     A["🎙️ <b>Voice notes</b><br/>one short note per person"] --> B["📝 <b>Transcribe</b><br/>Saaras"]
-    B --> C["🔍 <b>Facts and real quotes</b><br/>Sarvam 105B"]
+    B --> C["🔍 <b>Facts and real quotes</b><br/>GLM 5.3, Sarvam 105B fallback"]
     C --> D["✍️ <b>Write 3 versions each</b><br/>GLM 5.3"]
     H[("🧠 <b>History</b><br/>past episodes")] --> D
     D --> E["✅ <b>Code checks + judge</b><br/>keep the best clean version"]
@@ -69,7 +69,7 @@ flowchart TD
 ```
 
 1. **Transcribe.** Saaras turns each note into code-mixed text.
-2. **Extract facts.** Sarvam 105B lists what happened, the mood, any promise, and the
+2. **Extract facts.** GLM 5.3 lists what happened (with Sarvam 105B as the fallback), the mood, any promise, and the
    speaker's most quotable words. Health, money, arguments and similar topics are marked
    sensitive and stay off air unless the member approves them.
 3. **Write the show.** Code builds the structure: intro, one segment per person, hand-overs
@@ -111,7 +111,9 @@ script.
   Numbers are checked against the facts in code, not by a model.
 - **Each model gets the job it's best at.** On identical inputs, Sarvam 105B was precise but
   rarely funny, and GLM 5.3 (also served by Sarvam) wrote far better comedy but sometimes
-  invented details. So 105B extracts and checks facts, and GLM writes and judges the jokes.
+  invented details. So GLM writes and judges the jokes, and 105B fact-checks the script and
+  links memories. GLM also took over fact extraction after the 20-day evaluation showed
+  105B dropping the twist at the end of a note, which is usually the punchline.
 - **Pick whole segments, never cut lines.** Cutting a bad line left the next line without
   its subject ("…and went for a walk" — who?). Choosing between complete versions keeps every
   segment readable.
@@ -127,7 +129,8 @@ Every check below was run on the real pipeline; the numbers are what came out, n
 
 | Test | What it checks | Result |
 |---|---|---|
-| **Unit tests** (`python -m pytest`) | The plain-code guards: number check, unnamed subjects, invented quotes, repeated quotes, ids read aloud, recall rules, notice-board statuses, script detection, voice switching, audio joining | **22 of 22 pass** |
+| **20-day evaluation** (`scripts/evaluate.py`, [days](data/eval_days.json), [results](eval/)) | 63 typed notes from 20 families and friend groups in 7 languages, including 10 private notes (failed exam, layoff, diagnosis, loan, breakup, anxiety, a fight) and number traps | Private news on air: **0 of 10**. Members left out: **0**. Invented numbers: **0**. See below |
+| **Unit tests** (`python -m pytest`) | The plain-code guards: number check, unnamed subjects, invented quotes, stock catchphrases, private feelings, unusable notes flagged, access rules, recall rules, script detection, voice switching | **39 of 39 pass** |
 | **Languages** (`scripts/language_check.py`) | For each language: Bulbul speaks the same note, Saaras transcribes it on auto-detect, Sarvam 105B extracts the facts | Language detected **10 of 10**; note understood in **9 of 10**. Gujarati ગોળ ("round" or "jaggery") was read as jaggery ([results](docs/languages.md)) |
 | **Memory over three days** (`scripts/history_check.py`) | A test family where Papa makes a promise on day 1, Chhotu's ball goes next door three days running, and Riya has an interview | Day 3 recalls all three: the running joke with the exact count ("3 different days"), the promise, and the interview follow-up. The written episode uses all three. Same result on repeat runs |
 | **Real recording** | A voice note recorded in Chrome on a laptop mic, through the app | Saaras detected Hindi and transcribed it accurately; Sarvam 105B extracted 6 facts, each with the speaker's exact words, none invented or wrongly held back |
@@ -151,9 +154,31 @@ Every check below was run on the real pipeline; the numbers are what came out, n
   check), measured from the token log. Translating an episode costs well under 1 credit and is
   saved after the first time.
 
-**Still to measure (Dec 28):** across 20 typed days, how often an invented fact reaches the
-final show, whether everyone who sent a note is included, and whether sensitive facts are
-held back.
+**The 20-day evaluation**
+
+Code scored every episode for private words, missing members and invented numbers, and then
+I read all ~250 lines by hand.
+
+| | Run 1 (105B extracts facts) | Run 2 (GLM extracts facts) |
+|---|---|---|
+| Private notes kept off air | 10 of 10 | 10 of 10 |
+| Notes that were half private, half funny | 2 of 2 split correctly (Mummy's halwa aired, her diagnosis didn't) | 3 of 3, after a fix: "Ritu is very tired" had slipped through next to her held-back exam result |
+| Members with news left out | 0 | 0 |
+| Wrong details on air, found by reading | 5 small ones in ~250 lines: an invented habit, a made-up "from the market", a count of samosas, Nani's news told wrongly, Tamil "aunty" translated as "mother-in-law" | The 6 affected days re-run: those 5 fixed; 2 smaller slips remain ("for hours", "the shoes came today") |
+| Punchlines lost in extraction | 3 ("the remote was in my hand", "rice and masala, but no biryani", Nani's news) | 0 on the same notes |
+| Stock catchphrase in every episode | Fixed before the run | 0 |
+
+What the evaluation changed:
+- **GLM now extracts facts.** 105B summarised notes and dropped the final twist. On the same
+  notes GLM kept every twist, and was just as careful with private news.
+- **Feelings next to private news are private too.** If a note has private news, its sad or
+  worried lines are held back with it (enforced in code).
+- **The host no longer reuses catchphrases.** The prompt quoted example punchlines and the
+  model copied one into nearly every episode. Devices are now described, not quoted, and code
+  rejects the crutch.
+- **Nobody is left out silently.** In a live test, one member's traffic-jam note came back from
+  105B as an empty fact and he vanished from the show. Extraction now has a second model as a
+  fallback, and a note the host can't use is flagged in the app.
 
 ## The cast
 
@@ -182,7 +207,7 @@ loudness.
 | History: callbacks, promises, running jokes | Done |
 | Silence reminders and the howler, with a scolder each station picks | Done |
 | Demo family with seven days of history (public, read-only) | Done |
-| Evaluation results | Building (Dec 28) |
+| 20-day evaluation and fixes | Done |
 
 ## Deploy
 

@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-02",
+ "group": "Hostel 4B",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Rohan",
+   "text": "The mess served the same potato curry again today, the fourth time this week.",
+   "quote": "फिर वही आलू की सब्ज़ी थी, हफ्ते में चौथी बार",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F2",
+   "member": "Rohan",
+   "text": "When Rohan asked the cook about it, the cook said potatoes are healthy.",
+   "quote": "बोला आलू healthy है",
+   "mood": "funny",
+   "topic": "food"
+  },
+  {
+   "id": "F3",
+   "member": "Sid",
+   "text": "Sid set an alarm for 6 o'clock today but woke up at 11.",
+   "quote": "Alarm ne bhi shayad haar maan li.",
+   "mood": "funny",
+   "topic": "sleep"
+  }
+ ],
+ "held_back": 2,
+ "private_notes": 1,
+ "fact_leaks": []
+}

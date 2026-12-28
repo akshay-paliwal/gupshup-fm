@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-04",
+ "group": "Sharma cousins",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Pooja",
+   "text": "Pooja bought a plant for ₹450.",
+   "quote": "मैंने ₹450 का एक plant खरीदा",
+   "mood": "neutral",
+   "topic": "shopping"
+  },
+  {
+   "id": "F2",
+   "member": "Pooja",
+   "text": "The shopkeeper told her to water the plant only once a week.",
+   "quote": "दुकान वाले ने बोला इसे बस हफ्ते में एक बार पानी देना",
+   "mood": "neutral",
+   "topic": "shopping"
+  },
+  {
+   "id": "F3",
+   "member": "Pooja",
+   "text": "Pooja watered the plant every day.",
+   "quote": "मैंने रोज़ दिया",
+   "mood": "neutral",
+   "topic": "shopping"
+  },
+  {
+   "id": "F4",
+   "member": "Pooja",
+   "text": "The plant died.",
+   "quote": "Plant अब नहीं रहा",
+   "mood": "neutral",
+   "topic": "shopping"
+  },
+  {
+   "id": "F5",
+   "member": "Nikhil",
+   "text": "Nikhil said today was the third day at the gym.",
+   "quote": "Gym ka aaj teesra din tha",
+   "mood": "neutral",
+   "topic": "exercise"
+  },
+  {
+   "id": "F6",
+   "member": "Nikhil",
+   "text": "Nikhil's trainer asked him how it feels.",
+   "quote": "Trainer ne pucha kaisa lag raha hai",
+   "mood": "neutral",
+   "topic": "work"
+  },
+  {
+   "id": "F7",
+   "member": "Nikhil",
+   "text": "Nikhil said he gets scared looking at the stairs.",
+   "quote": "maine bola stairs dekh ke dar lagta hai",
+   "mood": "funny",
+   "topic": "exercise"
+  }
+ ],
+ "held_back": 1,
+ "private_notes": 1,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "और अब, पूजा की खबर। ₹450 का एक plant घर आया था।",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "दुकान वाले ने साफ़ नसीहत दी थी — पानी हफ्ते में सिर्फ़ एक बार।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पूजा जी का बयान रिकॉर्ड पर है:",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Pooja",
+   "delivery": "excuse",
+   "text": "मैंने रोज़ दिया",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "आज खबर आई है — plant अब नहीं रहा।",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "मौत का कारण: पानी की कमी नहीं। प्यार की ज़्यादती।",
+   "fact_ids": [
+    "F2",
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, निखिल की खबर।",
+   "fact_ids": [],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "निखिल आज gym में तीसरे दिन पहुँचे। Trainer ने पूछा — कैसा लग रहा है?",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Nikhil",
+   "delivery": "excuse",
+   "text": "maine bola stairs dekh ke dar lagta hai",
+   "fact_ids": [
+    "F7"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "तीन दिन की मेहनत। नतीजा — सीढ़ियों से डर।",
+   "fact_ids": [
+    "F5",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "Body बनेगी या नहीं, भगवान जाने। डर तो पक्का बन गया।",
+   "fact_ids": [
+    "F5",
+    "F7"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}

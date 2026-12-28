@@ -1,0 +1,215 @@
+{
+ "date": "2026-12-15",
+ "group": "Reddy family",
+ "facts": [
+  {
+   "id": "F1",
+   "member": "Nanna",
+   "text": "Nanna bought a new phone today.",
+   "quote": "ఈ రోజు నేను కొత్త phone కొన్నాను.",
+   "mood": "happy",
+   "topic": "work"
+  },
+  {
+   "id": "F2",
+   "member": "Nanna",
+   "text": "Nanna still does not understand how to answer calls on it.",
+   "quote": "calls ఎలా ఎత్తాలో ఇంకా అర్థం కాలేదు.",
+   "mood": "neutral",
+   "topic": "technology"
+  },
+  {
+   "id": "F3",
+   "member": "Amma",
+   "text": "Amma made pesarattu for fifteen people at the temple function today.",
+   "quote": "Today I made pesarattu for fifteen people at the temple function.",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F4",
+   "member": "Amma",
+   "text": "Amma told everyone who asked that the recipe is a secret.",
+   "quote": "I said it is a secret.",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F5",
+   "member": "Vamsi",
+   "text": "Vamsi read five biryani reviews in Hyderabad in one day.",
+   "quote": "Maine aaj Hyderabad mein ek hi din mein paanch baar biryani ka review padha",
+   "mood": "neutral",
+   "topic": "food"
+  },
+  {
+   "id": "F6",
+   "member": "Vamsi",
+   "text": "Vamsi ordered a dosa last.",
+   "quote": "aur last mein dosa order kiya",
+   "mood": "neutral",
+   "topic": "food"
+  }
+ ],
+ "held_back": 0,
+ "private_notes": 0,
+ "fact_leaks": [],
+ "lines": [
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "नमस्कार! यह है गपशप FM, जहाँ सुनने वाले ही खबर हैं!",
+   "fact_ids": [],
+   "kind": "intro"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "बड़ी खबर! नान्ना ने आज नया phone खरीद लिया है!",
+   "fact_ids": [
+    "F1"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "पूरे घर में खुशी है। बस एक छोटी सी बात... calls कैसे उठाई जाती हैं, ये अब भी नान्ना से पूछा जा रहा है।",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "नान्ना का अपना बयान:",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Nanna",
+   "delivery": "excuse",
+   "text": "calls ఎలా ఎత్తాలో ఇంకా అర్థం కాలేదు.",
+   "fact_ids": [
+    "F2"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "परिवार के सभी लोग ध्यान दें: नान्ना को call कीजिए। Phone बजेगा। बात नहीं होगी।",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "अब बात अम्मा की।",
+   "fact_ids": [],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "breaking",
+   "text": "मंदिर के function से बड़ी खबर! अम्मा ने पंद्रह लोगों के लिए पेसरट्टू बनाए!",
+   "fact_ids": [
+    "F3"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "सब खा रहे थे, मजे ले रहे थे... और recipe पूछते ही अम्मा ने मुँह बंद कर दिया।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Amma",
+   "delivery": "excuse",
+   "text": "I said it is a secret.",
+   "fact_ids": [
+    "F4"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "पंद्रह लोगों को पेसरट्टू मिला। Recipe किसी को नहीं मिली।",
+   "fact_ids": [
+    "F3",
+    "F4"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "और अब, वंशी की खबर। आज उनका पूरा दिन research में निकला।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "Hyderabad में रह कर, एक ही दिन में, पाँच बिरयानी के reviews पढ़ डाले।",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "Vamsi",
+   "delivery": "excuse",
+   "text": "Maine aaj Hyderabad mein ek hi din mein paanch baar biryani ka review padha",
+   "fact_ids": [
+    "F5"
+   ],
+   "kind": "quote"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस अब तो order हो जाता। Order भी हुआ।",
+   "fact_ids": [
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "deadpan",
+   "text": "पाँच reviews बिरयानी की। Final order — दोसा।",
+   "fact_ids": [
+    "F5",
+    "F6"
+   ],
+   "kind": "host"
+  },
+  {
+   "speaker": "host",
+   "delivery": "host",
+   "text": "बस आज के लिए इतना ही। कल फिर मिलेंगे, गपशप FM पर!",
+   "fact_ids": [],
+   "kind": "outro"
+  }
+ ],
+ "missing": [],
+ "script_leaks": [],
+ "number_flags": [],
+ "checker_removed": [],
+ "problems": []
+}
