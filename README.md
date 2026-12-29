@@ -23,7 +23,7 @@ mic, with a shouted howler written from your own history.
 Built for the [Sarvam AI Year-End Hackathon](https://sarvam-year-end-hackathon.vercel.app/),
 track **Call Family More**.
 
-**▶ Try it live: [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/)**, no sign-up needed (see [Try it](#try-it))  ·  [Watch the demo](https://youtu.be/ZzoF0Zu5IVY)
+**▶ Try it live: [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/)**, no sign-up needed (see [Try it](#try-it))  ·  [Watch the demo](https://youtu.be/4NuJWfYHk1s)
 
 <sub>Hosted on a free server: if nobody has visited for a while, the first load can take about a minute.</sub>
 
@@ -31,10 +31,12 @@ track **Call Family More**.
 
 ## Demo
 
-[![Watch the Gupshup FM demo](https://img.youtube.com/vi/ZzoF0Zu5IVY/hqdefault.jpg)](https://youtu.be/ZzoF0Zu5IVY)
+[![Watch the Gupshup FM demo](https://img.youtube.com/vi/4NuJWfYHk1s/hqdefault.jpg)](https://youtu.be/4NuJWfYHk1s)
 
-**[Watch the demo on YouTube](https://youtu.be/ZzoF0Zu5IVY)** (86 seconds): three family voice notes go in,
-and the first episode plays with each line lighting up as it's spoken.
+**[Watch the demo on YouTube](https://youtu.be/4NuJWfYHk1s)** (under 2 minutes): a voice note being
+recorded, the family's notes coming in, how the host turns them into a show, real excerpts of an
+episode with the notes and memories each joke came from, the notice board, Mummy's howler, and
+sending the episode to the family WhatsApp group.
 
 ## Try it
 
