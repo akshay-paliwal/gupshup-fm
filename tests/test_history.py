@@ -77,3 +77,35 @@ def test_one_memory_per_person_before_anyone_gets_a_second():
                              thread(id=3, member_id="akshay", kind="promise", started_on=MON),
                              thread(id=4, member_id="chhotu", linked_today=True, days=5)], THU)
     assert [t["id"] for t in picked] == [4, 1, 3]
+
+
+def test_one_note_with_two_similar_new_threads_pins_one_card(monkeypatch):
+    import gupshup.history as history
+    from gupshup.db import Fact, Group, Member, Session, Thread, VoiceNote
+    from gupshup.stations import delete_group
+    day = dt.date(2026, 12, 29)
+    with Session() as s:
+        g = Group(slug="test-dupe-threads", name="t")
+        s.add(g)
+        s.flush()
+        m = Member(group_id=g.id, name="Akshay", spoken_name="अक्षय", gender="male")
+        s.add(m)
+        s.flush()
+        n = VoiceNote(member_id=m.id, day=day, transcript="x")
+        s.add(n)
+        s.flush()
+        facts = [Fact(note_id=n.id, member_id=m.id, day=day, text=t, topic="work", mood="neutral")
+                 for t in ("Akshay started a RAG project.", "It will take 2 or 3 days.")]
+        s.add_all(facts)
+        s.flush()
+        fmap = {"F1": facts[0], "F2": facts[1]}
+        answers = [{"fact_id": f, "thread_id": None, "same_as_recent": [], "remember": "followup", "title": t}
+                   for f, t in (("F1", "Akshay's RAG pipeline project"), ("F2", "Akshay's RAG pipeline project difficulty"))]
+        monkeypatch.setattr(history.sarvam, "chat_json", lambda *a, **k: {"facts": answers})
+        today = [{"id": k, "member": "Akshay", "text": f.text} for k, f in fmap.items()]
+        try:
+            history._link_today(s, g.id, today, fmap, {m.id: "Akshay"})
+            assert len(s.query(Thread).filter_by(group_id=g.id).all()) == 1
+        finally:
+            delete_group(s, g)
+            s.commit()

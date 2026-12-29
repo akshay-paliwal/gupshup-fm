@@ -247,7 +247,9 @@ def _link_today(session, group_id: int, today: list[dict], fmap: dict[str, Fact]
         if answer["remember"] == "none" or not answer["title"].strip():
             continue
         key = (fact.member_id, answer["title"].strip().lower())
-        existing = next((t for t in tmap.values() if t.member_id == fact.member_id
+        # Check threads made a moment ago from the same note too, or one note can pin two cards
+        # ("Akshay's RAG project" and "Akshay's RAG project difficulty").
+        existing = next((t for t in [*tmap.values(), *made.values()] if t.member_id == fact.member_id
                          and similar_titles(t.title, answer["title"])), None) or made.get(key)
         if existing:  # the model proposed a "new" thread the show already has
             attach(existing, fact, answer)
