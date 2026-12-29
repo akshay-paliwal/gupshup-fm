@@ -104,3 +104,39 @@ def test_episode_audio_supports_byte_ranges_so_listeners_can_skip(client, monkey
     with Session() as s:  # the tests share the local database; leave no fake episode behind
         s.delete(s.get(Episode, eid))
         s.commit()
+
+
+GUEST = {"tok-guest": {"id": "u-guest", "email": "", "guest": True}}
+
+
+def test_a_guest_gets_a_sample_family_records_for_others_removes_people_and_it_expires(client, monkeypatch):
+    import datetime as dt
+    monkeypatch.setattr(auth, "_lookup", lambda token: {**USERS, **GUEST}.get(token))
+    me = {"name": "Judge", "gender": "female"}
+    assert client.post("/api/groups", headers=h("tok-guest"), json={"name": "x", "me": me}).status_code == 403
+    slug = client.post("/api/sample", headers=h("tok-guest"), json=me).json()["slug"]
+    assert client.post("/api/sample", headers=h("tok-guest"), json=me).json()["slug"] == slug  # reused
+    st = client.get(f"/api/groups/{slug}", headers=h("tok-guest")).json()
+    assert [m["name"] for m in st["members"]] == ["Papa", "Mummy", "Judge"] and len(st["notes"]) == 2
+    assert all(n["status"] == "ok" for n in st["notes"]) and st["expires_at"]
+
+    papa, mummy = st["members"][0]["id"], st["members"][1]["id"]
+    monkeypatch.setattr(app_module, "extract_facts", lambda *a: [
+        {"text": "Dadi watched TV.", "topic": "tv", "mood": "funny", "quote": None,
+         "promise": False, "promise_date": None, "sensitive": False}])
+    r = client.post(f"/api/groups/{slug}/notes/text", headers=h("tok-guest"), json={"text": "TV", "for_member": papa})
+    assert r.status_code == 200
+    assert client.delete(f"/api/groups/{slug}/members/{mummy}", headers=h("tok-guest")).status_code == 200
+    st = client.get(f"/api/groups/{slug}", headers=h("tok-guest")).json()
+    assert [m["name"] for m in st["members"]] == ["Papa", "Judge"]
+    assert sorted(n["member"] for n in st["notes"]) == ["Papa", "Papa"]
+    me_id = st["me"]
+    assert client.delete(f"/api/groups/{slug}/members/{me_id}", headers=h("tok-guest")).status_code == 403
+
+    with Session() as s:  # a day later it is gone
+        g = s.query(Group).filter_by(slug=slug).one()
+        g.expires_at = dt.datetime.now() - dt.timedelta(minutes=1)
+        s.commit()
+    assert client.get(f"/api/groups/{slug}", headers=h("tok-guest")).status_code == 404
+    with Session() as s:
+        assert s.query(Group).filter_by(slug=slug).first() is None

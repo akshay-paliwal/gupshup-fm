@@ -49,6 +49,8 @@ def over_cap(session, kind: str, scope: str, today: dt.date | None = None) -> st
     """A friendly message if today's cap for this action is used up, else None."""
     today = today or dt.date.today()
     total_cap, group_cap = CAPS[kind]
+    if scope.startswith("sample-") and kind == "voice":
+        group_cap = 1  # guests' sample stations: one voiced show each
     counts = {u.scope: u.count for u in session.scalars(
         select(DailyUsage).where(DailyUsage.day == today, DailyUsage.kind == kind,
                                  DailyUsage.scope.in_(["all", scope])))}

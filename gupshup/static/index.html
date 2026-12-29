@@ -142,8 +142,17 @@
       <button class="linkish" id="changeEmail">Use a different email</button>
     </div>
     <div class="err" id="loginErr"></div>
-    <div id="demoWrap" hidden style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
-      <button class="ghost" id="tryDemo" style="width:100%">🎧 Just looking? Try the demo family</button>
+    <div id="guestWrap" class="stack" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+      <button id="tryGuest">🎙️ Try it with your own voice (no sign-up)</button>
+      <div id="guestForm" class="stack" hidden>
+        <p class="muted" style="margin:0">You'll get a sample family with Papa's and Mummy's notes already in. Add yours and make the show. It disappears after a day.</p>
+        <div class="row">
+          <input id="guestName" placeholder="Your name" maxlength="40">
+          <select id="guestGender"><option value="female">Female voice</option><option value="male">Male voice</option></select>
+        </div>
+        <button id="startGuest">Start my sample station</button>
+      </div>
+      <button class="ghost" id="tryDemo" hidden>🎧 Just listening? Hear the demo family's week</button>
     </div>
   </section>
 
@@ -188,6 +197,7 @@
 
   <!-- A station you belong to (or the public demo) -->
   <div id="station" hidden>
+    <div id="sampleBanner" class="banner" hidden></div>
     <div id="demoBanner" class="banner" hidden>🎧 This is a <strong>demo family</strong>, read-only. <button class="linkish" id="demoSignIn">Sign in</button> to start your own station.</div>
     <section class="card">
       <div class="station">
@@ -217,8 +227,9 @@
           <select id="mGender"><option value="female">Female voice</option><option value="male">Male voice</option></select>
           <button id="addMember" class="ghost">Add</button>
         </div>
-        <p class="muted" style="margin:8px 0 0">When they sign in with the invite link, they can claim their spot.</p>
+        <p class="muted" style="margin:8px 0 0">You can record or type their note for them below. When they sign in with the invite link, they can claim their spot.</p>
       </details>
+      <label class="muted" id="asWrap" hidden style="display:block;margin:0 0 8px">Recording as <select id="asWho"></select></label>
       <button id="recBtn" class="rec">● Record (up to 25 seconds)</button>
       <details style="margin-top:12px">
         <summary>Or type it instead</summary>
@@ -381,7 +392,7 @@ function renderMemory(cards) {
 
 async function route() {
   $("account").hidden = !session;
-  if (session) $("myEmail").textContent = session.user.email;
+  if (session) $("myEmail").textContent = session.user.is_anonymous ? "Guest" : session.user.email;
   if (slug) {
     try { state = await api(`/api/groups/${slug}`); }
     catch (e) {
@@ -393,7 +404,7 @@ async function route() {
     return renderJoin();
   }
   if (!session) { show("login"); return; }
-  show("stations", "start");
+  show(...(session.user.is_anonymous ? ["stations"] : ["stations", "start"]));
   loadStations();
 }
 
@@ -401,7 +412,10 @@ async function loadStations() {
   const mine = await api("/api/me");
   $("stationList").innerHTML = mine.stations.length
     ? mine.stations.map(st => `<div class="station-row"><a href="/?g=${esc(st.slug)}">📻 ${esc(st.name)}</a><span class="muted">as ${esc(st.as)}</span></div>`).join("")
-    : '<p class="muted">No stations yet. Start one below, or open an invite link from your family or friends.</p>';
+    : session.user.is_anonymous
+      ? '<p class="muted">Your sample station has ended. <button class="linkish" id="newSample">Start a new one</button>, or sign out and sign in with your email to start a real station.</p>'
+      : '<p class="muted">No stations yet. Start one below, or open an invite link from your family or friends.</p>';
+  if ($("newSample")) $("newSample").onclick = () => startSample("Guest", "female");
 }
 
 function renderJoin() {
@@ -425,6 +439,9 @@ async function renderStation() {
   show("station");
   const readOnly = !state.joined;
   $("demoBanner").hidden = !state.public || state.joined;
+  $("sampleBanner").hidden = !state.expires_at;
+  if (state.expires_at) $("sampleBanner").innerHTML = `🧪 <strong>Your sample station.</strong> Record your note, add or remove people, then make the show. It disappears ${new Date(state.expires_at).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}. <button class="linkish" id="sampleSignIn">Sign in with email</button> to start a real one.`;
+  if ($("sampleSignIn")) $("sampleSignIn").onclick = async () => { await sb.auth.signOut(); location.href = "/"; };
   $("noteCard").hidden = readOnly;
   $("epActions").hidden = readOnly;
   $("copyLink").hidden = readOnly;
@@ -464,8 +481,20 @@ async function renderStation() {
   const sent = new Set(state.notes.map(n => n.member));
   $("memberChips").innerHTML = state.members.map(m => {
     const quiet = !sent.has(m.name) && m.quiet_days >= 2 ? ` · ${m.quiet_days} din chup` : "";
-    return `<span class="chip${sent.has(m.name) ? " sent" : ""}${m.id === state.me ? " me" : ""}">${esc(m.name)}${m.id === state.me ? " (you)" : ""}${quiet}</span>`;
+    const remove = !readOnly && !m.has_account && m.id !== state.me
+      ? ` <button class="linkish remove-btn" data-id="${m.id}" data-name="${esc(m.name)}" title="Remove ${esc(m.name)}">✕</button>` : "";
+    return `<span class="chip${sent.has(m.name) ? " sent" : ""}${m.id === state.me ? " me" : ""}">${esc(m.name)}${m.id === state.me ? " (you)" : ""}${quiet}${remove}</span>`;
   }).join("");
+  document.querySelectorAll(".remove-btn").forEach(b => b.onclick = async () => {
+    if (!confirm(`Remove ${b.dataset.name} and their notes from this station?`)) return;
+    try { await api(`/api/groups/${slug}/members/${b.dataset.id}`, { method: "DELETE" }); route(); }
+    catch (e) { $("noteErr").textContent = e.message; }
+  });
+  const others = state.members.filter(m => !m.has_account && m.id !== state.me);
+  $("asWrap").hidden = readOnly || !others.length;
+  const asWas = $("asWho").value;
+  $("asWho").innerHTML = [`<option value="">Me</option>`, ...others.map(m => `<option value="${m.id}">${esc(m.name)}</option>`)].join("");
+  if (others.some(m => String(m.id) === asWas)) $("asWho").value = asWas;
 
   $("memory").innerHTML = renderMemory(state.memory || []);
   $("notes").innerHTML = state.notes.map(n =>
@@ -507,6 +536,35 @@ $("myStationsBtn").onclick = () => { location.href = "/"; };
 $("demoSignIn").onclick = () => { location.href = "/"; };
 $("tryDemo").onclick = () => { if (cfg.demo_slug) location.href = `/?g=${cfg.demo_slug}`; };
 
+// Guests sign in anonymously: no email. With an invite link they go on to join that station;
+// otherwise they get their own sample station.
+async function guestSession() {
+  if (!sb) throw new Error("Sign-in isn't set up on this server yet.");
+  if (session) return;
+  const { data, error } = await sb.auth.signInAnonymously();
+  if (error) throw new Error(error.message.includes("disabled") ? "Guest mode isn't switched on yet. Sign in with your email instead." : error.message);
+  session = data.session;
+}
+async function startSample(name, gender) {
+  await guestSession();
+  const { slug: s } = await post("/api/sample", { name, gender });
+  location.href = `/?g=${s}`;
+}
+$("tryGuest").onclick = async () => {
+  if (slug) {  // an invite link: join it as a guest
+    try { await guestSession(); route(); } catch (e) { $("loginErr").textContent = e.message; }
+    return;
+  }
+  $("guestForm").hidden = false; $("tryGuest").hidden = true; $("guestName").focus();
+};
+$("startGuest").onclick = async () => {
+  const name = $("guestName").value.trim();
+  if (!name) { $("loginErr").textContent = "Tell us your name, so the host can tease you."; return; }
+  const btn = $("startGuest"); busy(btn, true, "Setting up your station…"); $("loginErr").textContent = "";
+  try { await startSample(name, $("guestGender").value); }
+  catch (e) { $("loginErr").textContent = e.message; busy(btn, false, "Start my sample station"); }
+};
+
 // ---------- actions ----------
 
 $("copyLink").onclick = async () => {
@@ -542,7 +600,7 @@ $("addMember").onclick = async () => {
 $("sendTyped").onclick = async () => {
   if (!$("typed").value.trim()) return;
   const btn = $("sendTyped"); busy(btn, true, "Sending…"); $("noteErr").textContent = "";
-  try { await post(`/api/groups/${slug}/notes/text`, { text: $("typed").value }); $("typed").value = ""; route(); }
+  try { await post(`/api/groups/${slug}/notes/text`, { text: $("typed").value, for_member: +$("asWho").value || null }); $("typed").value = ""; route(); }
   catch (e) { $("noteErr").textContent = e.message; }
   busy(btn, false, "Send");
 };
@@ -563,6 +621,7 @@ $("recBtn").onclick = async () => {
     btn.classList.remove("live"); busy(btn, true, "Listening to your note…");
     const form = new FormData();
     form.append("file", new Blob(chunks, { type: chunks[0]?.type || "audio/webm" }), "note.webm");
+    if ($("asWho").value) form.append("for_member", $("asWho").value);
     try { await api(`/api/groups/${slug}/notes`, { method: "POST", body: form }); route(); }
     catch (e) { $("noteErr").textContent = e.message; }
     busy(btn, false, "● Record (up to 25 seconds)");
@@ -605,7 +664,8 @@ $("makeEp").onclick = async () => {
   const list = await api("/api/languages");
   $("readIn").innerHTML = list.map(l => `<option value="${l.code}"${l.code === readIn ? " selected" : ""}>${l.native}</option>`).join("");
   $("readIn").onchange = () => { readIn = $("readIn").value; try { localStorage.setItem("gupshup-lang", readIn); } catch (e) {} renderStation(); };
-  $("demoWrap").hidden = !cfg.demo_slug;
+  $("tryDemo").hidden = !cfg.demo_slug;
+  if (slug) $("tryGuest").textContent = "🎙️ Join as a guest (no sign-up)";
   if (cfg.supabase_url && window.supabase) {
     sb = window.supabase.createClient(cfg.supabase_url, cfg.supabase_key);
     session = (await sb.auth.getSession()).data.session;

@@ -24,6 +24,7 @@ from .db import Episode, Fact, Group, Member, Reminder, Session, VoiceNote
 from .silence import quiet_members, returning
 from .facts import extract_facts
 from .languages import LANGUAGES
+from .stations import create_sample, delete_group, delete_member, purge_expired
 from .pipeline import make_script, render_audio_timed
 from .storage import count_use, load_audio, over_cap, save_audio, to_mp3
 from .translate import translate_script
@@ -61,6 +62,7 @@ class JoinRequest(BaseModel):
 class TypedNote(BaseModel):
     text: str
     day: dt.date | None = None
+    for_member: int | None = None  # type it for someone without the app (Dadi)
 
 
 class EpisodeRequest(BaseModel):
@@ -87,8 +89,12 @@ def _clean_profile(p: Profile) -> dict:
 
 def _group(session, slug: str) -> Group:
     group = session.scalar(select(Group).where(Group.slug == slug))
+    if group and _expired(group):  # a guest's sample station past its day
+        delete_group(session, group)
+        session.commit()
+        group = None
     if not group:
-        raise HTTPException(404, "No station with that link")
+        raise HTTPException(404, "No station with that link. Sample stations disappear after a day.")
     return group
 
 
@@ -103,6 +109,21 @@ def _member_or_403(group: Group, user: dict) -> Member:
     if not me:
         raise HTTPException(403, "Join this station first")
     return me
+
+
+def _author(group: Group, user: dict, for_member: int | None) -> Member:
+    """Who a note is from: you, or someone you're recording for who has no account yet."""
+    me = _member_or_403(group, user)
+    if not for_member or for_member == me.id:
+        return me
+    other = next((m for m in group.members if m.id == for_member), None)
+    if not other or other.user_id:
+        raise HTTPException(403, "You can only record for people who aren't on the app yet")
+    return other
+
+
+def _expired(group: Group) -> bool:
+    return bool(group.expires_at and group.expires_at < dt.datetime.now())
 
 
 def _can_read(group: Group, user: dict | None) -> bool:
@@ -179,15 +200,19 @@ def config():
 @app.get("/api/me")
 def me(user: dict = Depends(require_user)):
     with Session() as s:
+        purge_expired(s)
         rows = s.scalars(select(Member).where(Member.user_id == user["id"]).order_by(Member.id)).all()
-        return {"email": user["email"],
-                "stations": [{"slug": m.group.slug, "name": m.group.name, "as": m.name} for m in rows]}
+        return {"email": user["email"], "guest": user.get("guest", False),
+                "stations": [{"slug": m.group.slug, "name": m.group.name, "as": m.name,
+                              "sample": m.group.expires_at is not None} for m in rows]}
 
 
 # ---------- stations ----------
 
 @app.post("/api/groups")
 def create_group(body: NewGroup, user: dict = Depends(require_user)):
+    if user.get("guest"):
+        raise HTTPException(403, "Guests can try the sample family. Sign in with your email to start your own station.")
     profile = _clean_profile(body.me)
     name = body.name.strip()[:80]
     if not name:
@@ -201,6 +226,20 @@ def create_group(body: NewGroup, user: dict = Depends(require_user)):
         s.add(Member(group_id=group.id, user_id=user["id"], **profile))
         s.commit()
         return {"slug": slug}
+
+
+@app.post("/api/sample")
+def start_sample(body: Profile, user: dict = Depends(require_user)):
+    """A guest's own sample station: Papa's and Mummy's notes for today are already in, so they
+    add theirs and make the show. It deletes itself after a day. Reuses the guest's open one."""
+    me = _clean_profile(body)
+    with Session() as s:
+        purge_expired(s)
+        mine = s.scalars(select(Group).join(Member).where(Member.user_id == user["id"],
+                                                          Group.expires_at.is_not(None))).first()
+        if mine:
+            return {"slug": mine.slug}
+        return {"slug": create_sample(s, user["id"], me, dt.date.today()).slug}
 
 
 @app.get("/api/groups/{slug}")
@@ -223,6 +262,7 @@ def get_group(slug: str, request: Request, day: dt.date | None = None):
         return {
             "name": group.name, "slug": group.slug, "day": day.isoformat(), "joined": me is not None,
             "public": group.public, "me": me.id if me else None, "persona": group.persona,
+            "expires_at": group.expires_at.isoformat(timespec="minutes") if group.expires_at else None,
             "my_away_until": me.away_until.isoformat() if me and me.away_until and me.away_until >= day else None,
             "members": [{"id": m.id, "name": m.name, "spoken_name": m.spoken_name, "gender": m.gender,
                          "has_account": bool(m.user_id), "quiet_days": q["quiet_days"]}
@@ -270,6 +310,23 @@ def add_member(slug: str, body: Profile, user: dict = Depends(require_user)):
         return {"id": member.id}
 
 
+@app.delete("/api/groups/{slug}/members/{member_id}")
+def remove_member(slug: str, member_id: int, user: dict = Depends(require_user)):
+    """Take someone without an account out of the station, with their notes. People who have
+    signed in can't be removed by others."""
+    with Session() as s:
+        group = _group(s, slug)
+        me = _member_or_403(group, user)
+        target = next((m for m in group.members if m.id == member_id), None)
+        if not target:
+            raise HTTPException(404, "No such member")
+        if target.id == me.id or target.user_id:
+            raise HTTPException(403, "You can only remove people who aren't on the app yet")
+        delete_member(s, target)
+        s.commit()
+        return {"ok": True}
+
+
 @app.post("/api/groups/{slug}/settings")
 def station_settings(slug: str, body: Settings, user: dict = Depends(require_user)):
     """Who scolds the quiet ones: Mummy for a family, the group admin or warden for friends."""
@@ -299,7 +356,7 @@ def set_away(slug: str, body: Away, user: dict = Depends(require_user)):
 
 @app.post("/api/groups/{slug}/notes")
 async def upload_note(slug: str, file: UploadFile = File(...), day: dt.date | None = Form(None),
-                      user: dict = Depends(require_user)):
+                      for_member: int | None = Form(None), user: dict = Depends(require_user)):
     """A recorded voice note from the signed-in member: transcribe with Saaras, extract facts."""
     data = await file.read()
     if not data or len(data) > MAX_NOTE_BYTES:
@@ -307,7 +364,7 @@ async def upload_note(slug: str, file: UploadFile = File(...), day: dt.date | No
     day = day or dt.date.today()
     with Session() as s:
         group = _group(s, slug)
-        member = _member_or_403(group, user)
+        member = _author(group, user, for_member)
         suffix = Path(file.filename or "note.webm").suffix or ".webm"
         with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:  # Saaras wants a file
             tmp.write(data)
@@ -329,7 +386,7 @@ def typed_note(slug: str, body: TypedNote, user: dict = Depends(require_user)):
         raise HTTPException(400, "The note is empty")
     with Session() as s:
         group = _group(s, slug)
-        member = _member_or_403(group, user)
+        member = _author(group, user, body.for_member)
         return _save_note(s, member, body.day or dt.date.today(), body.text.strip()[:600], None, None)
 
 

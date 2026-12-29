@@ -1,0 +1,26 @@
+{
+  "about": "The sample family a guest starts with. Facts are written in advance, in the same form fact extraction returns, so starting a sample station costs no credits. Quotes are exact substrings of the notes.",
+  "name": "Sample Parivaar",
+  "members": [
+    {
+      "name": "Papa", "spoken_name": "पापा", "gender": "male",
+      "note": "आज मैंने पहली बार online grocery order की। धनिया free में माँगा तो app ने बोला item not available। फिर customer care को call किया, बीस मिनट hold पर रहा, और आख़िर में धनिया लेने ख़ुद बाज़ार चला गया।",
+      "facts": [
+        {"text": "Papa ordered groceries online for the first time today.", "topic": "shopping", "mood": "funny", "quote": "आज मैंने पहली बार online grocery order की।", "promise": false},
+        {"text": "Papa asked for free coriander and the app said item not available.", "topic": "shopping", "mood": "funny", "quote": "धनिया free में माँगा तो app ने बोला item not available।", "promise": false},
+        {"text": "Papa called customer care and stayed on hold for twenty minutes.", "topic": "shopping", "mood": "funny", "quote": "बीस मिनट hold पर रहा", "promise": false},
+        {"text": "In the end Papa went to the market himself to buy coriander.", "topic": "shopping", "mood": "funny", "quote": "आख़िर में धनिया लेने ख़ुद बाज़ार चला गया।", "promise": false}
+      ]
+    },
+    {
+      "name": "Mummy", "spoken_name": "मम्मी", "gender": "female",
+      "note": "आज मैंने yoga class join की। Instructor ने बोला आँखें बंद करके अपने अंदर की शांति ढूँढो। शांति तो नहीं मिली, पर याद आ गया कि गैस पर दूध रखा है। कल से पक्का, गैस बंद करके जाऊँगी।",
+      "facts": [
+        {"text": "Mummy joined a yoga class today.", "topic": "fitness", "mood": "funny", "quote": "आज मैंने yoga class join की।", "promise": false},
+        {"text": "The instructor told her to close her eyes and find the peace inside her.", "topic": "fitness", "mood": "funny", "quote": "आँखें बंद करके अपने अंदर की शांति ढूँढो।", "promise": false},
+        {"text": "Instead of finding peace, Mummy remembered that she had left milk on the gas.", "topic": "fitness", "mood": "funny", "quote": "शांति तो नहीं मिली, पर याद आ गया कि गैस पर दूध रखा है।", "promise": false},
+        {"text": "Mummy said that from tomorrow she will definitely switch off the gas before going.", "topic": "fitness", "mood": "funny", "quote": "कल से पक्का, गैस बंद करके जाऊँगी।", "promise": true}
+      ]
+    }
+  ]
+}

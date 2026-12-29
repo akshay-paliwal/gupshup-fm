@@ -38,6 +38,7 @@ class Group(Base):
     public: Mapped[bool] = mapped_column(Boolean, default=False)  # the demo family: readable without login
     persona: Mapped[str] = mapped_column(String(30), default="मम्मी")  # who scolds the quiet ones
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
+    expires_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)  # guests' sample stations
     members: Mapped[list["Member"]] = relationship(back_populates="group", order_by="Member.id")
 
 
@@ -156,7 +157,8 @@ Base.metadata.create_all(engine)
 def _add_missing_columns() -> None:
     """create_all doesn't add columns to existing tables; add the ones newer code expects."""
     from sqlalchemy import inspect, text
-    wanted = {"groups": [("public", "BOOLEAN DEFAULT FALSE"), ("persona", "VARCHAR(30) DEFAULT 'मम्मी'")],
+    wanted = {"groups": [("public", "BOOLEAN DEFAULT FALSE"), ("persona", "VARCHAR(30) DEFAULT 'मम्मी'"),
+                         ("expires_at", "TIMESTAMP")],
               "members": [("user_id", "VARCHAR(64)")]}
     with engine.begin() as conn:
         insp = inspect(conn)

@@ -29,7 +29,7 @@ def _lookup(token: str) -> dict | None:
     if r.status_code != 200:
         return None
     data = r.json()
-    user = {"id": data["id"], "email": data.get("email", "")}
+    user = {"id": data["id"], "email": data.get("email") or "", "guest": bool(data.get("is_anonymous"))}
     if len(_cache) > 2000:
         _cache.clear()
     _cache[token] = (time.time() + CACHE_SECONDS, user)
