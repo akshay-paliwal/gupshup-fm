@@ -47,10 +47,16 @@
   /* on air */
   .onair { display:inline-flex; align-items:center; gap:10px; background:var(--onair); color:#fff; font:800 22px Inter; letter-spacing:.12em; padding:10px 20px; border-radius:999px }
   .onair i { width:12px; height:12px; border-radius:50%; background:#fff; display:inline-block }
-  .script { width:880px; position:relative; height:330px }
+  .script { width:1180px; position:relative; height:360px }
+  .seg { display:flex; gap:28px }
+  .seg .lines { flex:1 }
+  .seg .srcs { width:360px; flex:none; padding-top:34px }
+  .src { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:15px; line-height:1.35; opacity:0 }
+  .src .k { display:block; font:700 11px Inter; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:3px }
+  .src.mem .k { color:var(--accent) } .src.note .k { color:var(--quote) }
   .seg { position:absolute; inset:0; opacity:0 }
   .seg h4 { margin:0 0 14px; font:700 16px Inter; color:var(--muted); letter-spacing:.06em; text-transform:uppercase }
-  .sline { display:flex; gap:18px; font-size:27px; line-height:1.4; margin-bottom:14px; opacity:.35; transition:none }
+  .sline { display:flex; gap:18px; font-size:24px; line-height:1.4; margin-bottom:14px; opacity:.35; transition:none }
   .sline .who { flex:none; width:80px; font:700 13px Inter; color:var(--muted); padding-top:12px; letter-spacing:.08em }
   .sline.howl { color:var(--mummy) } .sline.howl .who { color:var(--mummy) }
   /* board */
@@ -214,14 +220,6 @@
   </div>
 </section>
 
-<!-- 10 trust -->
-<section class="scene" id="s-trust" style="flex-direction:column;align-items:flex-start;padding-left:180px">
-  <div class="stat" id="t0">20 days <small>of test notes · 63 notes · 7 languages</small></div>
-  <div class="stat" id="t1"><span class="zero">0</span> <small>of 10 private notes went on air</small></div>
-  <div class="stat" id="t2"><span class="zero">0</span> <small>people left out of a show</small></div>
-  <div class="stat" id="t3"><span class="zero">0</span> <small>invented numbers</small></div>
-</section>
-
 <!-- 11 end -->
 <section class="scene" id="s-end" style="flex-direction:column">
   <div style="font-size:56px">📻</div>
@@ -277,12 +275,13 @@ for (const sub of T.subtitles) {
   [...document.querySelectorAll("#s-title .rings i")].forEach((r, i) => A(r, [{ opacity: .6, transform: "scale(.3)" }, { opacity: 0, transform: "scale(1.2)" }], s.start + i * 0.6, 1.8, { iterations: 4, fill: "none", easing: "linear" })); }
 
 // 4 notes: tap record, record, bubbles pop in
-{ const s = S.notes, t0 = s.start;
-  tap($("tap1"), t0 + 0.9); fadeIn($("recLive"), t0 + 1.1, 0.1); fadeOut($("recLive"), t0 + 3.4, 0.1);
-  [...$("bars").children].forEach((b, i) => A(b, [{ transform: "scaleY(.3)" }, { transform: "scaleY(1.3)" }, { transform: "scaleY(.5)" }], t0 + 1.1 + i * 0.05, 0.42, { iterations: 6, fill: "none" }));
+{ const s = S.notes, [r0, r1] = s.pre;
+  tap($("tap1"), r0 - 0.3); fadeIn($("recLive"), r0 - 0.05, 0.1); fadeOut($("recLive"), r1 + 0.1, 0.1);
+  const loops = Math.ceil((r1 - r0) / 0.42);
+  [...$("bars").children].forEach((b, i) => A(b, [{ transform: "scaleY(.3)" }, { transform: "scaleY(1.3)" }, { transform: "scaleY(.5)" }], r0 + i * 0.05, 0.42, { iterations: loops, fill: "none" }));
   const bs = [...$("bubbles").children];
-  pop(bs[0], t0 + 3.6);
-  bs.slice(1).forEach((b, i) => pop(b, s.narration[0] + 0.6 + i * 1.25)); }
+  pop(bs[0], r1 + 0.2);
+  bs.slice(1).forEach((b, i) => pop(b, s.narration[0] + 0.3 + i * 0.9)); }
 
 // 5 pipeline: stages light up with the narration
 { const s = S.pipeline, n0 = s.narration[0];
@@ -290,15 +289,27 @@ for (const sub of T.subtitles) {
 
 // 6 on air: karaoke over real excerpts
 { const s = S.onair, ls = linesOf("onair"), box = $("onairScript");
-  const segs = [{ title: "🍲 Akshay's dal", ids: [6, 7, 9] }, { title: "⚾ Chhotu's ball", ids: [13, 14] }];
+  const segs = [
+    { title: "🍲 Akshay's dal", ids: [6, 7, 9], uses: { 6: [0], 7: [1], 9: [0, 2] }, srcs: [
+      ["mem", "🧠 Memory · Tuesday", "Akshay: \"कल से दाल सीखूँगा, पक्का\""],
+      ["note", "🎙️ Akshay's note · today", "आज finally दाल बनाई, और जली भी नहीं!"],
+      ["mem", "🧠 Memory · 6 days ago", "Papa: \"कल से walk, पक्का\" · kept today"]] },
+    { title: "⚾ Chhotu's ball", ids: [13, 14], uses: { 13: [1], 14: [0, 1] }, srcs: [
+      ["note", "🎙️ Chhotu's note · today", "Balls वापस मिलते ही आज फिर एक ball शर्मा जी के घर चली गई"],
+      ["mem", "🧠 Running joke · counted in code", "Ball → Sharma ji's house: day 5 ●●●●●"]] }];
   A($("onairBadge"), [{ opacity: 1 }, { opacity: .55 }, { opacity: 1 }], s.start, 1.4, { iterations: 30, fill: "none" });
   segs.forEach((g, k) => {
-    const seg = document.createElement("div"); seg.className = "seg"; seg.innerHTML = `<h4>${g.title}</h4>`; box.append(seg);
+    const seg = document.createElement("div"); seg.className = "seg";
+    seg.innerHTML = `<div class="lines"><h4>${g.title}</h4></div><div class="srcs"><h4 style="margin:-34px 0 12px">Where it came from</h4></div>`; box.append(seg);
+    const linesBox = seg.querySelector(".lines"), srcBox = seg.querySelector(".srcs");
+    const cards = g.srcs.map(([cls, k, text]) => { const c = document.createElement("div"); c.className = "src " + cls; c.innerHTML = `<span class="k">${k}</span>${text}`; srcBox.append(c); return c; });
     const mine = ls.filter(l => g.ids.includes(l.i));
     const from = k ? mine[0].start - 0.3 : s.start + 0.6, to = k ? s.end : mine[mine.length - 1].end + 0.15;
     fadeIn(seg, from, 0.35); if (!k) fadeOut(seg, to, 0.3);
+    cards.forEach((c, j) => fadeIn(c, from + 0.2 + j * 0.25, 0.3));
     for (const l of mine) {
-      const p = document.createElement("div"); p.className = "sline"; p.innerHTML = `<span class="who">HOST</span><span>${l.text}</span>`; seg.append(p);
+      const p = document.createElement("div"); p.className = "sline"; p.innerHTML = `<span class="who">HOST</span><span>${l.text}</span>`; linesBox.append(p);
+      for (const j of g.uses[l.i] || []) A(cards[j], [{ borderColor: "#ffffff", boxShadow: "0 0 0 3px rgba(124,92,255,.55)" }, { borderColor: "#ffffff", boxShadow: "0 0 0 3px rgba(124,92,255,.55)" }], l.start, l.end - l.start, { fill: "none" });
       A(p, [{ opacity: 1, transform: "translateX(6px)", color: "#fff" }, { opacity: 1, transform: "translateX(6px)", color: "#fff" }], l.start, l.end - l.start, { fill: "none" });
     }
   }); }
@@ -306,7 +317,7 @@ for (const sub of T.subtitles) {
 // 7 board: notes get pinned one by one
 { const s = S.board; [...document.querySelectorAll("#s-board .sticky")].forEach((n, i) => {
     const rot = n.style.transform; n.style.transform = "";
-    A(n, [{ opacity: 0, transform: `${rot} translateY(-60px) scale(1.15)` }, { opacity: 1, transform: `${rot} translateY(0) scale(1)` }], s.start + 0.5 + i * 0.85, 0.45); }); }
+    A(n, [{ opacity: 0, transform: `${rot} translateY(-60px) scale(1.15)` }, { opacity: 1, transform: `${rot} translateY(0) scale(1)` }], s.start + 0.4 + i * 0.6, 0.45); }); }
 
 // 8 howler: bursts that shake, then the soft line
 { const s = S.howler, box = $("howlLines");
@@ -325,8 +336,6 @@ for (const sub of T.subtitles) {
   pop($("cta"), s.narration[0] + 3.0); fadeIn($("ctaSub"), s.narration[0] + 3.4); pop($("url1"), s.narration[0] + 3.9);
   A($("cta"), [{ boxShadow: "0 0 0 0 rgba(124,92,255,.7)" }, { boxShadow: "0 0 0 22px rgba(124,92,255,0)" }], s.narration[0] + 3.5, 1.2, { iterations: 4, fill: "none" }); }
 
-// 10 trust
-{ const s = S.trust; [0, 1.1, 2.0, 2.8].forEach((at, i) => pop($("t" + i), s.narration[0] + at)); }
 
 window.seek = (t) => { for (const a of anims) a.currentTime = t * 1000; };
 document.fonts.ready.then(() => { seek(0); window.ready = true; });

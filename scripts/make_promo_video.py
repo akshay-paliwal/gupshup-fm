@@ -1,6 +1,6 @@
 """The ~2 minute submission video: an animated walk through the app, with the host narrating
-(out/promo/n_*.wav, voiced once from scripts/promo/narration.json) and real excerpts of the
-demo episode. Everything is rendered here: no screen recording.
+(out/promo/n_*.wav, voiced once from scripts/promo/narration.json; v_akshay_note.wav is the
+member's note in the impression voice) and real excerpts of the demo episode. Everything is rendered here: no screen recording.
 
     python scripts/make_promo_video.py             # out/gupshup-fm-promo.mp4
     python scripts/make_promo_video.py --preview 0 30   # just seconds 0-30, quickly
@@ -38,17 +38,17 @@ W, H = 1280, 720
 # (scene, what it plays). Narration keys refer to out/promo/n_<key>.wav; numbers are lines of
 # the demo episode. lead/tail are seconds of animation before and after the audio.
 SCENES = [
-    ("hook", {"lines": [20], "lead": 0.8, "tail": 0.9}),
-    ("problem", {"narration": "problem", "lead": 0.6, "tail": 0.8}),
-    ("title", {"narration": "title", "lead": 0.4, "tail": 1.0}),
-    ("notes", {"narration": "notes", "lead": 4.2, "tail": 4.0}),
-    ("pipeline", {"narration": "pipeline", "lead": 0.6, "tail": 3.2}),
-    ("onair", {"lines": [6, 7, 9, 13, 14], "lead": 1.4, "tail": 0.8}),
-    ("board", {"narration": "board", "lead": 0.6, "tail": 3.0}),
-    ("howler", {"narration": "howler", "lines": [20, 21, 24, 25], "lead": 0.4, "tail": 1.0}),
-    ("share", {"narration": "share", "lead": 0.8, "tail": 2.2}),
-    ("trust", {"narration": "trust", "lead": 0.5, "tail": 1.6}),
-    ("end", {"narration": "end", "lead": 0.5, "tail": 3.0}),
+    ("hook", {"lines": [20], "lead": 0.5, "tail": 0.4}),
+    ("problem", {"narration": "problem", "lead": 0.3, "tail": 0.5}),
+    ("title", {"narration": "title", "lead": 0.2, "tail": 0.6}),
+    # the voice note itself plays while the phone records it, then the narration
+    ("notes", {"pre": "v_akshay_note", "pre_gap": 0.6, "narration": "notes", "lead": 0.5, "tail": 0.9}),
+    ("pipeline", {"narration": "pipeline", "lead": 0.3, "tail": 0.9}),
+    ("onair", {"lines": [6, 7, 9, 13, 14], "lead": 0.8, "tail": 0.5}),
+    ("board", {"narration": "board", "lead": 0.3, "tail": 0.8}),
+    ("howler", {"narration": "howler", "lines": [20, 21, 24, 25], "lead": 0.3, "tail": 0.6}),
+    ("share", {"narration": "share", "lead": 0.5, "tail": 0.9}),
+    ("end", {"narration": "end", "lead": 0.3, "tail": 2.5}),
 ]
 GAP = 0.25  # silence between episode excerpts
 
@@ -92,6 +92,12 @@ def build() -> tuple[dict, array.array]:
     for name, spec in SCENES:
         scene = {"name": name, "start": round(t, 3)}
         cursor = t + spec["lead"]
+        if key := spec.get("pre"):
+            clip = read_wav(str(OUT / f"{key}.wav"))
+            place(clip, cursor)
+            scene["pre"] = [round(cursor, 3), round(cursor + len(clip) / RATE, 3)]
+            timeline["subtitles"].append({"start": scene["pre"][0], "end": scene["pre"][1], "text": subs["clips"][key]})
+            cursor += len(clip) / RATE + spec.get("pre_gap", 0.5)
         if key := spec.get("narration"):
             voice = read_wav(str(OUT / f"n_{key}.wav"))
             place(voice, cursor)
