@@ -227,9 +227,10 @@
           <select id="mGender"><option value="female">Female voice</option><option value="male">Male voice</option></select>
           <button id="addMember" class="ghost">Add</button>
         </div>
-        <p class="muted" style="margin:8px 0 0">You can record or type their note for them below. When they sign in with the invite link, they can claim their spot.</p>
+        <p class="muted" style="margin:8px 0 0">When they sign in with the invite link, they can claim their spot.</p>
       </details>
-      <label class="muted" id="asWrap" hidden style="display:block;margin:0 0 8px">Recording as <select id="asWho"></select></label>
+      <label class="muted" id="asWrap" hidden style="display:block;margin:0 0 8px">Recording as <select id="asWho"></select>
+        <span style="display:block;font-size:13px;margin-top:2px">🧪 Test mode only: in a real station, everyone sends their own note.</span></label>
       <button id="recBtn" class="rec">● Record (up to 25 seconds)</button>
       <details style="margin-top:12px">
         <summary>Or type it instead</summary>
@@ -491,10 +492,10 @@ async function renderStation() {
     catch (e) { $("noteErr").textContent = e.message; }
   });
   const others = state.members.filter(m => !m.has_account && m.id !== state.me);
-  $("asWrap").hidden = readOnly || !others.length;
+  $("asWrap").hidden = readOnly || !others.length || !state.expires_at;  // sample stations only
   const asWas = $("asWho").value;
   $("asWho").innerHTML = [`<option value="">Me</option>`, ...others.map(m => `<option value="${m.id}">${esc(m.name)}</option>`)].join("");
-  if (others.some(m => String(m.id) === asWas)) $("asWho").value = asWas;
+  if (state.expires_at && others.some(m => String(m.id) === asWas)) $("asWho").value = asWas;
 
   $("memory").innerHTML = renderMemory(state.memory || []);
   $("notes").innerHTML = state.notes.map(n =>

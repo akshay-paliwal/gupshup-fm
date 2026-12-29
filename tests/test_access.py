@@ -109,6 +109,14 @@ def test_episode_audio_supports_byte_ranges_so_listeners_can_skip(client, monkey
 GUEST = {"tok-guest": {"id": "u-guest", "email": "", "guest": True}}
 
 
+def test_recording_for_someone_else_is_only_for_sample_stations(client):
+    slug = new_station(client)
+    dadi = client.post(f"/api/groups/{slug}/members", headers=h("tok-asha"),
+                       json={"name": "Dadi", "gender": "female"}).json()["id"]
+    r = client.post(f"/api/groups/{slug}/notes/text", headers=h("tok-asha"), json={"text": "TV", "for_member": dadi})
+    assert r.status_code == 403
+
+
 def test_a_guest_gets_a_sample_family_records_for_others_removes_people_and_it_expires(client, monkeypatch):
     import datetime as dt
     monkeypatch.setattr(auth, "_lookup", lambda token: {**USERS, **GUEST}.get(token))

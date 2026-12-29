@@ -112,10 +112,12 @@ def _member_or_403(group: Group, user: dict) -> Member:
 
 
 def _author(group: Group, user: dict, for_member: int | None) -> Member:
-    """Who a note is from: you, or someone you're recording for who has no account yet."""
+    """Who a note is from: you, or, in a sample station only, someone you're trying it out for."""
     me = _member_or_403(group, user)
     if not for_member or for_member == me.id:
         return me
+    if not group.expires_at:  # real stations: everyone sends their own note, in their own voice
+        raise HTTPException(403, "Recording for someone else is only for trying out a sample station")
     other = next((m for m in group.members if m.id == for_member), None)
     if not other or other.user_id:
         raise HTTPException(403, "You can only record for people who aren't on the app yet")
