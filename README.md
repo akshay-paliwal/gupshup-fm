@@ -23,7 +23,7 @@ mic, with a shouted howler written from your own history.
 Built for the [Sarvam AI Year-End Hackathon](https://sarvam-year-end-hackathon.vercel.app/),
 track **Call Family More**.
 
-**▶ Try it live: [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/)** (tap *"Try the demo family"*, no sign-up)  ·  [Watch the demo](https://youtu.be/ZzoF0Zu5IVY)
+**▶ Try it live: [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/)**, no sign-up needed (see [Try it](#try-it))  ·  [Watch the demo](https://youtu.be/ZzoF0Zu5IVY)
 
 <sub>Hosted on a free server: if nobody has visited for a while, the first load can take about a minute.</sub>
 
@@ -36,6 +36,31 @@ track **Call Family More**.
 **[Watch the demo on YouTube](https://youtu.be/ZzoF0Zu5IVY)** (86 seconds): three family voice notes go in,
 and the first episode plays with each line lighting up as it's spoken.
 
+## Try it
+
+No account or test login is needed. On [gupshup-fm.onrender.com](https://gupshup-fm.onrender.com/):
+
+1. **🎙️ Try it with your own voice.** Type your name and you get a private sample station
+   where Papa's and Mummy's notes for today are already in. Record your note, add or remove
+   people, and press *Make today's episode* (tick *with voices* to hear the cast). In sample
+   stations only, you can also record or type a note for someone else, so one person can try
+   a whole family. Sample stations delete themselves after 24 hours.
+2. **🎧 Hear the demo family's week.** A family with seven days of history: running jokes
+   with exact counts, promises followed up, and Mummy's howler at the quiet one. Read-only.
+3. **Sign in with any email** (a 6-digit code, no password) to start a real station and send
+   the invite link to your family or friends.
+
+## Sarvam products used
+
+| Product | What it does in Gupshup FM |
+|---|---|
+| **Saaras v4** (speech to text) | Transcribes every voice note, code-mixed, detecting the language on its own |
+| **Sarvam 105B** | Links today's news to memory (running jokes, promises), fact-checks the finished script, and is the fallback fact extractor |
+| **GLM 5.3, served by Sarvam** | Extracts facts and quotes, writes three versions of each segment, judges them, and translates episodes |
+| **Sarvam's latest TTS model** (beta) | Voices the cast with emotion tags: the host, Mummy's shouted howler, each member's quotes |
+| **Bulbul v3** (text to speech) | Voices quotes in languages the beta voices don't cover, and is the fallback cast |
+| **Mayura** (translation) | Fallback translation when a GLM translation fails its script check |
+
 ## Why
 
 Group chats fill up with forwards nobody reads, and a call needs everyone free at the same
@@ -45,16 +70,21 @@ the running joke gets a new number, and the person who went silent gets called o
 
 ## What an episode sounds like
 
-From one test day. The member lines are their real words, pasted in by code; the host
-writes everything around them.
+From day 7 of the demo family. Member lines are their real words, pasted in by code; the
+host writes everything around them, and the counts come from the memory, worked out in code.
 
-> **Host:** लेकिन dinner से पहले ही आधा हलवा गायब। मम्मी का बयान आया है:
-> **Mummy (own words):** पर dinner से पहले ही आधा गायब हो गया। पता नहीं कौन खा गया।
-> **Host:** वहीं पापा कह रहे हैं: उन्होंने बस दो चम्मच खाया।
-> **Host:** दो चम्मच। आधा हलवा। गणित आप खुद लगाइए।
+> **Host:** मंगलवार को वादा हुआ था — कल से दाल सीखूँगा, पक्का।
+> **Host:** आज, पाँच दिन बाद, दाल बनी। और ब्रेकिंग खबर — जली नहीं।
+> **Host:** अक्षय का 'कल' पाँच दिन में आया। पापा से एक दिन तेज़।
 > …
-> **Host:** एक हफ्ता। एक ही घर। तीन गेंदें। शर्मा जी का घर अब cricket का godown है।
-> **Host:** और अब... रिया। 2 दिन, कोई voice note नहीं। मम्मी, mic आपका है।
+> **Chhotu (own words):** Balls वापस मिलते ही आज फिर एक ball शर्मा जी के घर चली गई
+> **Host:** कैलेंडर निकालिए। ये पाँचवाँ दिन है जब ball शर्मा जी के घर गई है।
+> **Host:** छोटू का घर यहाँ है। Ball का घर शर्मा जी के पास।
+> …
+> **Host:** और अब... रिया। 3 दिन, कोई voice note नहीं। मम्मी, mic आपका है।
+> **Mummy:** रिया!! तीन दिन! पूरे तीन दिन से कोई voice note नहीं!
+> **Mummy:** Interview का result आया या नहीं, एक बार बता देती?!
+> **Mummy:** बेटा, बस एक छोटी सी voice note भेज दे, मम्मी तेरी आवाज़ सुनकर राहत महसूस करेगी।
 
 ## How it works
 
@@ -210,6 +240,8 @@ loudness.
 | Demo family with seven days of history (public, read-only) | Done |
 | Send to WhatsApp (suggested by another builder) | Done |
 | 20-day evaluation and fixes | Done |
+| Try it with no sign-up: guest sample stations that delete themselves after a day | Done |
+| Line-by-line highlighting while an episode plays | Done |
 
 ## Deploy
 
@@ -223,7 +255,7 @@ on episodes, voicings and translations stop a public link from draining the API 
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env      # add your Sarvam API key
+cp .env.example .env      # add your Sarvam API key (Supabase keys only for sign-in)
 python -m uvicorn gupshup.app:app --port 8000
 ```
 
@@ -243,10 +275,15 @@ GUPSHUP_OFFLINE=1 python scripts/write_show.py       # replay from cache only, n
 gupshup/
   sarvam.py     API client: Saaras, chat models, TTS; disk cache and usage log
   facts.py      voice note -> facts and quotes
-  show.py       segment writer, judge, code checks, fact check
+  history.py    memory: promises, follow-ups, running jokes, the notice board
+  silence.py    who has gone quiet, and which reminder they get
+  show.py       segment writer, judge, code checks, fact check, reminders and the howler
   audio.py      cast, deliveries, emotion tags, joining clips
-  pipeline.py   notes -> facts -> script -> audio
-  app.py, db.py web app and database
-data/           typed test days and the joke bank
-scripts/        command-line tools for testing
+  translate.py  reading an episode in another language
+  pipeline.py   notes -> facts -> script -> audio (with line timings)
+  stations.py   guest sample stations, removing members and stations
+  app.py, db.py, auth.py, storage.py   web app, database, sign-in, audio storage and spending caps
+data/           typed test days, the 20-day evaluation set, the sample family, the joke bank
+eval/           evaluation results, both runs
+scripts/        evaluation, demo seeding, demo and submission videos, live-database tools
 ```
