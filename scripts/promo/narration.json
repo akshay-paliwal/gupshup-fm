@@ -1,0 +1,11 @@
+{
+  "problem": ["host", "हर family का एक WhatsApp group होता है। Forwards बहुत आते हैं, पर अपनी खबर? कोई नहीं सुनाता।"],
+  "title": ["breaking", "तो पेश है गपशप FM। आपकी family का अपना radio station।"],
+  "notes": ["host", "सब अपने दिन की एक छोटी सी voice note भेजते हैं। किसी भी भाषा में।"],
+  "pipeline": ["host", "Host हर note से असली बातें निकालता है, पुराने वादे याद रखता है, तीन jokes लिखता है, और सबसे अच्छा चुनता है। हर बात fact check होती है।"],
+  "board": ["host", "और station कुछ नहीं भूलता। हर 'कल से पक्का' यहाँ pin होता है।"],
+  "howler": ["host", "कोई तीन दिन चुप रहे, तो mic मम्मी के हाथ में।"],
+  "share": ["host", "Episode सीधे family group में भेजिए। और खुद try करना है? Sign up की भी ज़रूरत नहीं।"],
+  "trust": ["host", "बीस दिन की testing। Private बातें, एक भी on air नहीं।"],
+  "end": ["breaking", "गपशप FM। सुनने वाले ही खबर हैं।"]
+}

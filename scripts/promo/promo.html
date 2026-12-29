@@ -1,0 +1,334 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Kalam:wght@400;700&family=Bungee&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#060608; --card:#121219; --card2:#1b1b26; --line:#24243a; --ink:#eef0ff; --muted:#9aa0c8;
+          --accent:#7c5cff; --onair:#ff3b6b; --quote:#ffb84d; --mummy:#ff5c8a; --ok:#6ee7b7; --wa:#25d366; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:1280px; height:720px; overflow:hidden; background:var(--bg); color:var(--ink);
+               font: 18px/1.45 Inter, "Noto Sans Devanagari", sans-serif; }
+  .scene { position:absolute; inset:0; opacity:0; display:flex; align-items:center; justify-content:center; }
+  .brand { position:absolute; top:22px; left:30px; font:800 20px Inter; letter-spacing:-.01em; z-index:5; opacity:.9 }
+  .brand span { color:var(--accent) }
+  #subs { position:absolute; left:0; right:0; bottom:26px; text-align:center; z-index:10; pointer-events:none }
+  #subs div { position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:1060px; opacity:0;
+              font: 500 21px/1.35 Inter; color:#fff; text-shadow:0 2px 8px #000 }
+  #subs div span { background:rgba(0,0,0,.62); padding:4px 12px; border-radius:8px; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+  h1.big { font: 800 64px/1.05 Inter; margin:0; letter-spacing:-.02em }
+  .muted { color:var(--muted) }
+  /* phone */
+  .phone { width:310px; height:600px; border-radius:42px; background:#0d0d14; border:10px solid #1f1f2c;
+           box-shadow: 0 30px 80px rgba(124,92,255,.18), 0 0 0 2px #2c2c3d; position:relative; overflow:hidden; flex:none }
+  .phone .notch { position:absolute; top:0; left:50%; transform:translateX(-50%); width:120px; height:24px; background:#1f1f2c; border-radius:0 0 14px 14px; z-index:3 }
+  .screen { position:absolute; inset:0; padding:34px 14px 14px; }
+  .app-h { font:800 18px Inter; margin:0 0 10px } .app-h span { color:var(--accent) }
+  .acard { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px; font-size:13px }
+  .rec { width:100%; border:0; border-radius:999px; padding:12px; font:700 14px Inter; color:#fff; background:var(--onair); position:relative }
+  .rec .live { position:absolute; inset:0; border-radius:999px; background:#c2184b; display:flex; align-items:center; justify-content:center; gap:3px; opacity:0 }
+  .bars i { display:inline-block; width:4px; height:16px; background:#fff; border-radius:2px; margin:0 1px; transform-origin:center }
+  .tap { position:absolute; width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,.35); border:2px solid #fff; opacity:0; z-index:4 }
+  .chip { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--card2); border:1px solid var(--line); font-size:12px; margin:2px }
+  /* bubbles */
+  .bubbles { width:520px; margin-left:60px; display:flex; flex-direction:column; gap:12px }
+  .bubble { background:var(--card); border:1px solid var(--line); border-radius:18px 18px 18px 6px; padding:12px 14px; opacity:0; font-size:17px }
+  .bubble b { color:var(--accent); font:700 13px Inter; text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:4px }
+  .bubble .wave { color:var(--muted); font-size:13px; margin-bottom:4px; letter-spacing:1px }
+  .bubble.me { border-color:var(--accent); background:#1a1533 }
+  .bubble.quiet { background:transparent; border-style:dashed; color:var(--muted); font-size:15px }
+  /* pipeline */
+  .pipe { display:flex; align-items:center; gap:10px; padding:0 20px; margin-top:-30px }
+  .stage { width:168px; opacity:0 }
+  .stage h3 { margin:0 0 10px; font:700 13px Inter; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); text-align:center }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:14px; margin-bottom:8px; line-height:1.3 }
+  .tile.win { border-color:var(--ok); box-shadow:0 0 0 2px rgba(110,231,183,.25) }
+  .tile.dim { opacity:.45 }
+  .arrow { color:var(--accent); font-size:22px; opacity:0 }
+  .stamp { display:inline-block; border:3px solid var(--ok); color:var(--ok); font:800 18px Inter; padding:6px 12px; border-radius:8px; transform:rotate(-8deg) }
+  /* on air */
+  .onair { display:inline-flex; align-items:center; gap:10px; background:var(--onair); color:#fff; font:800 22px Inter; letter-spacing:.12em; padding:10px 20px; border-radius:999px }
+  .onair i { width:12px; height:12px; border-radius:50%; background:#fff; display:inline-block }
+  .script { width:880px; position:relative; height:330px }
+  .seg { position:absolute; inset:0; opacity:0 }
+  .seg h4 { margin:0 0 14px; font:700 16px Inter; color:var(--muted); letter-spacing:.06em; text-transform:uppercase }
+  .sline { display:flex; gap:18px; font-size:27px; line-height:1.4; margin-bottom:14px; opacity:.35; transition:none }
+  .sline .who { flex:none; width:80px; font:700 13px Inter; color:var(--muted); padding-top:12px; letter-spacing:.08em }
+  .sline.howl { color:var(--mummy) } .sline.howl .who { color:var(--mummy) }
+  /* board */
+  .board { width:1000px; height:470px; border-radius:20px; background:#3b2a1d; position:relative; margin-top:-20px;
+           background-image: radial-gradient(rgba(0,0,0,.25) 1px, transparent 1px); background-size: 9px 9px; box-shadow: inset 0 0 40px rgba(0,0,0,.6) }
+  .sticky { position:absolute; width:210px; padding:22px 16px 16px; font-family:Kalam, cursive; color:#2a1d10; box-shadow:0 10px 18px rgba(0,0,0,.45); opacity:0 }
+  .sticky .k { font:700 11px Inter; letter-spacing:.1em; text-transform:uppercase; opacity:.7 }
+  .sticky .n { font:400 44px Bungee; line-height:1; margin:6px 0 }
+  .sticky .t { font-weight:700; font-size:19px; line-height:1.2 }
+  .sticky .l { font-size:15px; margin-top:6px }
+  .sticky .st { position:absolute; right:10px; bottom:10px; transform:rotate(-12deg); border:2px solid #4b2fd0; color:#4b2fd0; font:800 11px Inter; padding:3px 6px; border-radius:5px; letter-spacing:.08em }
+  .pin { position:absolute; top:-9px; left:50%; width:18px; height:18px; margin-left:-9px; border-radius:50%; box-shadow:0 3px 4px rgba(0,0,0,.4) }
+  /* howler */
+  .howl-bg { position:absolute; inset:0; background: radial-gradient(circle at 50% 45%, #3a0a1d 0%, #060608 70%); opacity:0 }
+  .hline { font: 700 40px/1.3 "Noto Sans Devanagari", Inter; color:var(--mummy); text-align:center; position:absolute; left:80px; right:80px; top:250px; opacity:0 }
+  .hline.soft { color:#ffd3e0; font-weight:600; font-size:34px }
+  /* share */
+  .wa-h { background:#1f2c34; margin:-34px -14px 10px; padding:40px 14px 10px; font:700 15px Inter; color:#e9edef }
+  .wa-msg { background:#005c4b; color:#e9edef; border-radius:12px 12px 4px 12px; padding:10px 12px; font-size:13px; margin-left:40px; opacity:0 }
+  .sheet { position:absolute; left:0; right:0; bottom:0; background:#1b1b26; border-radius:20px 20px 0 0; padding:16px; opacity:0; z-index:2 }
+  .sheet .apps { display:flex; gap:14px; justify-content:center; margin-top:10px }
+  .sheet .apps div { width:50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; background:#2a2a38 }
+  .cta { display:inline-block; background:var(--accent); color:#fff; font:700 22px Inter; padding:16px 26px; border-radius:999px; opacity:0 }
+  /* trust */
+  .stat { font:800 52px Inter; letter-spacing:-.02em; opacity:0; margin:6px 0 }
+  .stat small { font:500 22px Inter; color:var(--muted); letter-spacing:0 }
+  .zero { color:var(--ok) }
+  .rings { position:absolute; width:520px; height:520px; left:50%; top:50%; margin:-260px 0 0 -260px }
+  .rings i { position:absolute; inset:0; border:2px solid var(--accent); border-radius:50%; opacity:0 }
+</style></head>
+<body>
+<div class="brand" id="brand">Gupshup <span>FM</span></div>
+
+<!-- 1 hook -->
+<section class="scene" id="s-hook" style="background:#000">
+  <div class="hline" id="hookLine" style="top:270px;font-size:46px"></div>
+  <div style="position:absolute;top:200px;left:0;right:0;text-align:center;opacity:0" id="hookWho"><span class="chip" style="background:var(--mummy);color:#fff;border:0;font:700 14px Inter">📢 MUMMY</span></div>
+</section>
+
+<!-- 2 problem -->
+<section class="scene" id="s-problem">
+  <div class="phone"><div class="notch"></div><div class="screen" id="waScreen" style="background:#0b141a">
+    <div class="wa-h">👨‍👩‍👧‍👦 Sharma Family <span style="float:right;background:var(--wa);color:#000;border-radius:999px;padding:0 8px;font-size:12px" id="unread">127</span></div>
+  </div></div>
+  <div style="margin-left:80px;width:520px">
+    <div class="stat" id="fw" style="font-size:46px">Forwards 📨 <span class="muted">127</span></div>
+    <div class="stat" id="news" style="font-size:46px">Apni khabar 🗞️ <span style="color:var(--onair)">0</span></div>
+  </div>
+</section>
+
+<!-- 3 title -->
+<section class="scene" id="s-title">
+  <div class="rings"><i></i><i></i><i></i></div>
+  <div style="text-align:center;position:relative">
+    <div style="font-size:64px" id="radio">📻</div>
+    <h1 class="big" style="font-size:96px">Gupshup <span style="color:var(--accent)">FM</span></h1>
+    <p style="font:600 30px 'Noto Sans Devanagari';margin:14px 0 0">आपकी family का अपना radio station</p>
+  </div>
+</section>
+
+<!-- 4 notes -->
+<section class="scene" id="s-notes">
+  <div class="phone"><div class="notch"></div><div class="screen">
+    <div class="app-h">Gupshup <span>FM</span></div>
+    <div class="acard"><b>Sharma Parivaar</b><div class="muted" style="font-size:12px">5 members · ON AIR tonight</div></div>
+    <div class="acard"><b>Your note for today</b><br>
+      <span class="chip">Papa ✓</span><span class="chip">Mummy</span><span class="chip">Chhotu</span><span class="chip" style="border-color:var(--accent)">Akshay (you)</span><span class="chip">Riya</span>
+      <div style="margin-top:12px;position:relative">
+        <button class="rec" id="recBtn">● Record (up to 25 seconds)
+          <span class="live" id="recLive"><span class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></button>
+      </div>
+      <div class="muted" style="margin-top:10px;font-size:12px">Or type it instead</div>
+    </div>
+    <div class="acard" style="opacity:.6"><b>Tonight's show</b><div class="muted">Once everyone's in, the host writes the episode.</div></div>
+    <div class="tap" id="tap1" style="left:118px;top:268px"></div>
+  </div></div>
+  <div class="bubbles" id="bubbles">
+    <div class="bubble me"><b>Akshay · you</b><div class="wave">▶ ▂▅▇▅▃▆▇▄▂▅▇▃ 0:08</div>आज finally दाल बनाई, और जली भी नहीं! Video call पर मम्मी को दिखाई।</div>
+    <div class="bubble"><b>Papa</b><div class="wave">▶ ▃▆▇▄▂▅▇▅▃ 0:06</div>आज लगातार दूसरे दिन walk की। आज मम्मी भी साथ चलीं।</div>
+    <div class="bubble"><b>Chhotu</b><div class="wave">▶ ▅▇▃▆▂▅▇▄ 0:05</div>Balls वापस मिलते ही आज फिर एक ball शर्मा जी के घर चली गई।</div>
+    <div class="bubble"><b>Mummy</b><div class="wave">▶ ▂▄▇▅▃▆▄ 0:05</div>आज अक्षय ने दाल बना ली, मुझे अब तक यकीन नहीं हो रहा।</div>
+    <div class="bubble quiet">🤐 Riya · 3 din se chup</div>
+  </div>
+</section>
+
+<!-- 5 pipeline -->
+<section class="scene" id="s-pipeline">
+  <div style="position:absolute;top:70px;left:0;right:0;text-align:center"><h1 class="big" style="font-size:38px">How tonight's show gets made</h1></div>
+  <div class="pipe">
+    <div class="stage" id="st0"><h3>🎙️ Notes</h3>
+      <div class="tile">Akshay · 0:08</div><div class="tile">Papa · 0:06</div><div class="tile">Chhotu · 0:05</div><div class="tile">Mummy · 0:05</div></div>
+    <div class="arrow" id="ar0">➜</div>
+    <div class="stage" id="st1"><h3>🔍 Facts</h3>
+      <div class="tile">Akshay made dal. It didn't burn.</div><div class="tile">Chhotu's ball went into Sharma ji's house.</div><div class="tile">Papa walked, with Mummy.</div></div>
+    <div class="arrow" id="ar1">➜</div>
+    <div class="stage" id="st2"><h3>🧠 Memory</h3>
+      <div class="tile">🍲 Akshay promised dal "from tomorrow": <b>5 days ago</b></div><div class="tile">⚾ Ball → Sharma ji: <b>day 5</b></div></div>
+    <div class="arrow" id="ar2">➜</div>
+    <div class="stage" id="st3"><h3>✍️ 3 drafts</h3>
+      <div class="tile dim">Draft 1</div><div class="tile win">★ Draft 2: "Akshay's 'kal' came in 5 days. One day faster than Papa."</div><div class="tile dim">Draft 3</div></div>
+    <div class="arrow" id="ar3">➜</div>
+    <div class="stage" id="st4" style="width:118px;text-align:center"><h3>🔎 Fact check</h3><span class="stamp">✓ TRUE</span></div>
+    <div class="arrow" id="ar4">➜</div>
+    <div class="stage" id="st5" style="width:150px"><h3>🎭 The cast</h3>
+      <div class="tile">🎙️ Host</div><div class="tile" style="color:var(--mummy)">📢 Mummy</div><div class="tile" style="color:var(--quote)">🎭 Everyone's quotes</div></div>
+  </div>
+</section>
+
+<!-- 6 on air -->
+<section class="scene" id="s-onair" style="flex-direction:column">
+  <div style="margin:-10px 0 26px;display:flex;align-items:center;gap:20px"><span class="onair" id="onairBadge"><i></i>ON AIR</span><span class="muted" style="font-size:20px">Tonight's show · Sharma Parivaar</span></div>
+  <div class="script" id="onairScript"></div>
+</section>
+
+<!-- 7 board -->
+<section class="scene" id="s-board" style="flex-direction:column">
+  <h1 class="big" style="font-size:36px;margin:30px 0 16px">📌 Ghar Ka Notice Board</h1>
+  <div class="board">
+    <div class="sticky" style="left:40px;top:40px;background:#ffe066;transform:rotate(-4deg)"><div class="pin" style="background:#e63946"></div><div class="k">⚾ Scoreboard · Chhotu</div><div class="n">5</div><div class="t">Chhotu's ball goes into Sharma ji's house</div><div class="l">5 baar. Station ab record rakh raha hai.</div></div>
+    <div class="sticky" style="left:280px;top:70px;background:#ffc2d1;transform:rotate(3deg)"><div class="pin" style="background:#2a9d8f"></div><div class="k">🤞 Vaada meter · Akshay</div><div class="n">Day 5</div><div class="t">"From tomorrow I'll learn dal, pakka"</div><div class="l">On air ho chuka hai. Ab bachne ka koi rasta nahi.</div><div class="st">CASE CLOSED</div></div>
+    <div class="sticky" style="left:520px;top:36px;background:#bde0fe;transform:rotate(-2deg)"><div class="pin" style="background:#7c5cff"></div><div class="k">🤞 Vaada meter · Papa</div><div class="n">Day 6</div><div class="t">"Kal se walk, pakka"</div><div class="l">6 din lage. Par walk hui.</div><div class="st">CASE CLOSED</div></div>
+    <div class="sticky" style="left:760px;top:80px;background:#caffbf;transform:rotate(4deg)"><div class="pin" style="background:#f4a261"></div><div class="k">🍜 Scoreboard · Akshay</div><div class="n">4</div><div class="t">Akshay's Maggi for dinner</div><div class="l">4 baar. Pattern hai ye.</div></div>
+    <div class="sticky" style="left:400px;top:270px;background:#e0c3fc;transform:rotate(-3deg)"><div class="pin" style="background:#e63946"></div><div class="k">📡 Breaking soon · Riya</div><div class="t">Riya's interview result</div><div class="l">Hum nazar rakhe hue hain. 👀</div></div>
+  </div>
+</section>
+
+<!-- 8 howler -->
+<section class="scene" id="s-howler">
+  <div class="howl-bg" id="howlBg"></div>
+  <div style="position:absolute;top:110px;left:0;right:0;text-align:center" id="howlHead">
+    <span class="chip" style="font-size:16px;padding:6px 14px">🤐 Riya · 3 din se chup</span>
+    <div style="font:700 26px 'Noto Sans Devanagari';margin-top:14px">मम्मी, mic आपका है 🎤</div>
+  </div>
+  <div id="howlLines"></div>
+</section>
+
+<!-- 9 share -->
+<section class="scene" id="s-share">
+  <div class="phone"><div class="notch"></div>
+    <div class="screen" id="shareApp">
+      <div class="app-h">Gupshup <span>FM</span></div>
+      <div class="acard"><span class="onair" style="font-size:11px;padding:4px 10px"><i style="width:7px;height:7px"></i>ON AIR</span><br><b style="font-size:15px">Tonight's show</b>
+        <div style="background:#22222e;border-radius:999px;height:30px;margin:10px 0;display:flex;align-items:center;padding:0 12px;font-size:12px" class="muted">▶ 0:00 ━━━━━━━━ 1:57</div>
+        <div style="border:1px solid var(--line);border-radius:999px;padding:8px;text-align:center;font-weight:600" id="waBtn">💬 Send to WhatsApp</div>
+        <div class="muted" style="margin-top:10px;font-size:12px">पापा का 'कल' छह दिन में आया…</div>
+      </div>
+      <div class="sheet" id="sheet"><b>Share episode</b><div class="apps"><div style="background:var(--wa)">💬</div><div>✉️</div><div>📋</div><div>⋯</div></div></div>
+      <div class="tap" id="tap2" style="left:118px;top:206px"></div>
+      <div class="tap" id="tap3" style="left:62px;top:500px"></div>
+    </div>
+    <div class="screen" id="waChat" style="background:#0b141a;opacity:0;z-index:5">
+      <div class="wa-h">👨‍👩‍👧‍👦 Sharma Family</div>
+      <div class="wa-msg" id="waMsg">🎙️ <b>gupshup-fm-27-dec.mp3</b><br>▶ ▂▅▇▅▃▆▇▄▂▅▇▃▅▇ 1:57<br><span style="font-size:11px;opacity:.7">📻 Sharma Parivaar · Gupshup FM</span> <span style="float:right;color:#53bdeb">✓✓</span></div>
+      <div style="margin:8px 0 0 40px;opacity:0" id="waReact"><span class="chip" style="background:#1f2c34">😂 4</span><span class="chip" style="background:#1f2c34">❤️ 2</span></div>
+    </div>
+  </div>
+  <div style="margin-left:80px;width:520px;text-align:center">
+    <div class="cta" id="cta">🎙️ Try it with your own voice</div>
+    <p class="muted" style="font-size:20px;opacity:0" id="ctaSub">No sign-up · a sample family is waiting</p>
+    <p style="font:700 26px Inter;opacity:0" id="url1">gupshup-fm.onrender.com</p>
+  </div>
+</section>
+
+<!-- 10 trust -->
+<section class="scene" id="s-trust" style="flex-direction:column;align-items:flex-start;padding-left:180px">
+  <div class="stat" id="t0">20 days <small>of test notes · 63 notes · 7 languages</small></div>
+  <div class="stat" id="t1"><span class="zero">0</span> <small>of 10 private notes went on air</small></div>
+  <div class="stat" id="t2"><span class="zero">0</span> <small>people left out of a show</small></div>
+  <div class="stat" id="t3"><span class="zero">0</span> <small>invented numbers</small></div>
+</section>
+
+<!-- 11 end -->
+<section class="scene" id="s-end" style="flex-direction:column">
+  <div style="font-size:56px">📻</div>
+  <h1 class="big" style="font-size:88px">Gupshup <span style="color:var(--accent)">FM</span></h1>
+  <p style="font:600 28px 'Noto Sans Devanagari';margin:10px 0 24px">सुनने वाले ही खबर हैं।</p>
+  <p style="font:700 30px Inter;margin:0">gupshup-fm.onrender.com</p>
+  <p class="muted" style="font-size:18px;margin:16px 0 0">Built with Saaras · Sarvam 105B · Sarvam TTS · GLM 5.3 via Sarvam</p>
+  <p class="muted" style="font-size:16px;margin:6px 0 0">github.com/akshay-paliwal/gupshup-fm · Sarvam AI Year-End Hackathon · Call Family More</p>
+</section>
+
+<div id="subs"></div>
+
+<script>
+const T = /*TIMELINE*/null;
+const $ = (id) => document.getElementById(id);
+const S = Object.fromEntries(T.scenes.map(s => [s.name, s]));
+const anims = [];
+function A(el, frames, start, dur, opts = {}) {
+  const a = el.animate(frames, { delay: start * 1000, duration: Math.max(dur, 0.01) * 1000, fill: opts.fill || "both",
+                                 easing: opts.easing || "cubic-bezier(.2,.8,.2,1)", iterations: opts.iterations || 1 });
+  a.pause(); anims.push(a); return a;
+}
+const pop = (el, t, d = 0.45) => A(el, [{ opacity: 0, transform: "translateY(18px) scale(.96)" }, { opacity: 1, transform: "none" }], t, d);
+const fadeIn = (el, t, d = 0.4) => A(el, [{ opacity: 0 }, { opacity: 1 }], t, d);
+const fadeOut = (el, t, d = 0.4) => A(el, [{ opacity: 1 }, { opacity: 0 }], t, d, { fill: "forwards" });
+const tap = (el, t) => A(el, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)", offset: .35 }, { opacity: 0, transform: "scale(1.6)" }], t, 0.6);
+const shake = (el, t) => A(el, [{ transform: "translate(0,0)" }, { transform: "translate(-9px,2px)" }, { transform: "translate(8px,-2px)" },
+                                { transform: "translate(-6px,1px)" }, { transform: "translate(4px,0)" }, { transform: "translate(0,0)" }], t, 0.45, { fill: "none" });
+const linesOf = (name) => T.lines.filter(l => l.scene === name);
+
+// every scene fades in and out at its edges
+for (const s of T.scenes) { const el = $("s-" + s.name); fadeIn(el, s.start, 0.35); fadeOut(el, s.end - 0.35, 0.35); }
+fadeOut($("brand"), S.hook.start, 0.01); fadeIn($("brand"), S.problem.start + 0.2); fadeOut($("brand"), S.end.start, 0.3);
+
+// subtitles
+for (const sub of T.subtitles) {
+  const d = document.createElement("div"); d.innerHTML = `<span>${sub.text}</span>`; $("subs").append(d);
+  A(d, [{ opacity: 1 }, { opacity: 1 }], sub.start, sub.end - sub.start, { fill: "none" });
+}
+
+// 1 hook: Mummy's first burst, shaking
+{ const l = linesOf("hook")[0]; $("hookLine").textContent = l.text; fadeIn($("hookLine"), l.start - 0.05, 0.15); shake($("hookLine"), l.start); shake($("hookLine"), l.start + 1.4);
+  fadeIn($("hookWho"), l.start); }
+
+// 2 problem: forwards pile up
+{ const s = S.problem, scr = $("waScreen");
+  const msgs = ["🌄 Good morning! 🙏", "Forwarded: 10 health tips 🍋", "☀️ Suprabhat", "🙏 Forward as received", "Forwarded: Must watch 😱", "🌸 Good morning ji", "Forwarded: Share with 10 groups"];
+  msgs.forEach((m, i) => { const d = document.createElement("div"); d.className = "wa-msg"; d.style.cssText = "background:#202c33;margin:0 40px 8px 0;border-radius:12px 12px 12px 4px"; d.textContent = m; scr.append(d); pop(d, s.start + 0.3 + i * 0.55, 0.3); });
+  pop($("fw"), s.narration[0] + 1.2); pop($("news"), s.narration[0] + 3.6); shake($("news"), s.narration[0] + 4.1); }
+
+// 3 title
+{ const s = S.title; pop($("radio"), s.start + 0.2);
+  [...document.querySelectorAll("#s-title .rings i")].forEach((r, i) => A(r, [{ opacity: .6, transform: "scale(.3)" }, { opacity: 0, transform: "scale(1.2)" }], s.start + i * 0.6, 1.8, { iterations: 4, fill: "none", easing: "linear" })); }
+
+// 4 notes: tap record, record, bubbles pop in
+{ const s = S.notes, t0 = s.start;
+  tap($("tap1"), t0 + 0.9); fadeIn($("recLive"), t0 + 1.1, 0.1); fadeOut($("recLive"), t0 + 3.4, 0.1);
+  [...$("bars").children].forEach((b, i) => A(b, [{ transform: "scaleY(.3)" }, { transform: "scaleY(1.3)" }, { transform: "scaleY(.5)" }], t0 + 1.1 + i * 0.05, 0.42, { iterations: 6, fill: "none" }));
+  const bs = [...$("bubbles").children];
+  pop(bs[0], t0 + 3.6);
+  bs.slice(1).forEach((b, i) => pop(b, s.narration[0] + 0.6 + i * 1.25)); }
+
+// 5 pipeline: stages light up with the narration
+{ const s = S.pipeline, n0 = s.narration[0];
+  [0, 1.4, 3.0, 4.8, 7.0, 8.4].forEach((at, i) => { pop($("st" + i), n0 + at); if (i) fadeIn($("ar" + (i - 1)), n0 + at - 0.2, 0.3); }); }
+
+// 6 on air: karaoke over real excerpts
+{ const s = S.onair, ls = linesOf("onair"), box = $("onairScript");
+  const segs = [{ title: "🍲 Akshay's dal", ids: [6, 7, 9] }, { title: "⚾ Chhotu's ball", ids: [13, 14] }];
+  A($("onairBadge"), [{ opacity: 1 }, { opacity: .55 }, { opacity: 1 }], s.start, 1.4, { iterations: 30, fill: "none" });
+  segs.forEach((g, k) => {
+    const seg = document.createElement("div"); seg.className = "seg"; seg.innerHTML = `<h4>${g.title}</h4>`; box.append(seg);
+    const mine = ls.filter(l => g.ids.includes(l.i));
+    const from = k ? mine[0].start - 0.3 : s.start + 0.6, to = k ? s.end : mine[mine.length - 1].end + 0.15;
+    fadeIn(seg, from, 0.35); if (!k) fadeOut(seg, to, 0.3);
+    for (const l of mine) {
+      const p = document.createElement("div"); p.className = "sline"; p.innerHTML = `<span class="who">HOST</span><span>${l.text}</span>`; seg.append(p);
+      A(p, [{ opacity: 1, transform: "translateX(6px)", color: "#fff" }, { opacity: 1, transform: "translateX(6px)", color: "#fff" }], l.start, l.end - l.start, { fill: "none" });
+    }
+  }); }
+
+// 7 board: notes get pinned one by one
+{ const s = S.board; [...document.querySelectorAll("#s-board .sticky")].forEach((n, i) => {
+    const rot = n.style.transform; n.style.transform = "";
+    A(n, [{ opacity: 0, transform: `${rot} translateY(-60px) scale(1.15)` }, { opacity: 1, transform: `${rot} translateY(0) scale(1)` }], s.start + 0.5 + i * 0.85, 0.45); }); }
+
+// 8 howler: bursts that shake, then the soft line
+{ const s = S.howler, box = $("howlLines");
+  fadeIn($("howlBg"), s.narration[1] - 0.4, 0.8); pop($("howlHead"), s.start + 0.3);
+  fadeOut($("howlHead"), linesOf("howler")[0].start - 0.2, 0.2);
+  for (const l of linesOf("howler")) {
+    const d = document.createElement("div"); d.className = "hline" + (l.delivery === "soft" ? " soft" : ""); d.textContent = l.text; box.append(d);
+    fadeIn(d, l.start - 0.05, 0.12); fadeOut(d, l.end + 0.05, 0.12);
+    if (l.delivery !== "soft") { shake(d, l.start); shake($("s-howler"), l.start + 0.1); }
+  } }
+
+// 9 share: tap send, share sheet, lands in the family group; then try it yourself
+{ const s = S.share, t0 = s.start;
+  tap($("tap2"), t0 + 0.7); A($("sheet"), [{ opacity: 0, transform: "translateY(100%)" }, { opacity: 1, transform: "none" }], t0 + 1.0, 0.35);
+  tap($("tap3"), t0 + 1.7); fadeIn($("waChat"), t0 + 2.1, 0.3); fadeOut($("sheet"), t0 + 2.3, 0.2); pop($("waMsg"), t0 + 2.5); pop($("waReact"), t0 + 3.3);
+  pop($("cta"), s.narration[0] + 3.0); fadeIn($("ctaSub"), s.narration[0] + 3.4); pop($("url1"), s.narration[0] + 3.9);
+  A($("cta"), [{ boxShadow: "0 0 0 0 rgba(124,92,255,.7)" }, { boxShadow: "0 0 0 22px rgba(124,92,255,0)" }], s.narration[0] + 3.5, 1.2, { iterations: 4, fill: "none" }); }
+
+// 10 trust
+{ const s = S.trust; [0, 1.1, 2.0, 2.8].forEach((at, i) => pop($("t" + i), s.narration[0] + at)); }
+
+window.seek = (t) => { for (const a of anims) a.currentTime = t * 1000; };
+document.fonts.ready.then(() => { seek(0); window.ready = true; });
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "narration": {
+    "problem": "Every family has a WhatsApp group. Plenty of forwards, but your own news? Nobody shares it.",
+    "title": "Presenting Gupshup FM: your family's own radio station.",
+    "notes": "Everyone sends one short voice note about their day, in any language.",
+    "pipeline": "The host pulls the real facts out of every note, remembers old promises, writes three jokes and picks the best. Every line is fact-checked.",
+    "board": "And the station never forgets. Every \"from tomorrow, for sure\" gets pinned here.",
+    "howler": "If someone goes quiet for three days, Mummy takes the mic.",
+    "share": "Send the episode straight to the family group. Want to try it yourself? No sign-up needed.",
+    "trust": "Twenty days of testing. Private news: not a single line on air.",
+    "end": "Gupshup FM. Where the listeners are the news."
+  },
+  "lines": {
+    "6": "On Tuesday came the promise: \"From tomorrow I'll learn to make dal, for sure.\"",
+    "7": "Today, five days later, the dal got made. And breaking news: it didn't burn.",
+    "9": "Akshay's \"tomorrow\" arrived in five days. One day faster than Papa's.",
+    "13": "Get your calendars out. This is the fifth day the ball has gone into Sharma ji's house.",
+    "14": "Chhotu's home is here. The ball's home is at Sharma ji's.",
+    "20": "Riya!! Three days! Not one voice note in three whole days!",
+    "21": "Did the interview result come or not? Couldn't you tell me just once?!",
+    "24": "Just send one little note, Mummy will listen!",
+    "25": "Beta, just send one small voice note. Hearing your voice will put my mind at ease."
+  }
+}
